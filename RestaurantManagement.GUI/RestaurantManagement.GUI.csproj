@@ -46,14 +46,32 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Form1.cs">
+    <Compile Include="MainForm.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Form1.Designer.cs">
-      <DependentUpon>Form1.cs</DependentUpon>
+    <Compile Include="MainForm.Designer.cs">
+      <DependentUpon>MainForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="BanAnControl.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="BanAnControl.Designer.cs">
+      <DependentUpon>BanAnControl.cs</DependentUpon>
+    </Compile>
+    <Compile Include="DatBanControl.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="DatBanControl.Designer.cs">
+      <DependentUpon>DatBanControl.cs</DependentUpon>
     </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <EmbeddedResource Include="DatBanControl.resx">
+      <DependentUpon>DatBanControl.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="MainForm.resx">
+      <DependentUpon>MainForm.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>

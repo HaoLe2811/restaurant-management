@@ -1,0 +1,186 @@
+using System.Drawing;
+using System.Windows.Forms;
+
+namespace RestaurantManagement.GUI
+{
+    partial class DatBanControl
+    {
+        private TextBox textTenKhach;
+        private TextBox textSoDienThoai;
+        private DateTimePicker dateGioHen;
+        private NumericUpDown numericSoKhach;
+        private ComboBox comboBan;
+        private Button buttonLuu;
+        private DataGridView gridPhieu;
+        private Label nhan0;
+        private Label nhan1;
+        private Label nhan2;
+        private Label nhan3;
+        private Label nhan4;
+
+        private void InitializeComponent()
+        {
+            this.textTenKhach = new System.Windows.Forms.TextBox();
+            this.textSoDienThoai = new System.Windows.Forms.TextBox();
+            this.dateGioHen = new System.Windows.Forms.DateTimePicker();
+            this.numericSoKhach = new System.Windows.Forms.NumericUpDown();
+            this.comboBan = new System.Windows.Forms.ComboBox();
+            this.buttonLuu = new System.Windows.Forms.Button();
+            this.gridPhieu = new System.Windows.Forms.DataGridView();
+            this.nhan0 = new System.Windows.Forms.Label();
+            this.nhan1 = new System.Windows.Forms.Label();
+            this.nhan2 = new System.Windows.Forms.Label();
+            this.nhan3 = new System.Windows.Forms.Label();
+            this.nhan4 = new System.Windows.Forms.Label();
+            ((System.ComponentModel.ISupportInitialize)(this.numericSoKhach)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.gridPhieu)).BeginInit();
+            this.SuspendLayout();
+            // 
+            // textTenKhach
+            // 
+            this.textTenKhach.Location = new System.Drawing.Point(150, 24);
+            this.textTenKhach.MaxLength = 80;
+            this.textTenKhach.Name = "textTenKhach";
+            this.textTenKhach.Size = new System.Drawing.Size(220, 26);
+            this.textTenKhach.TabIndex = 0;
+            // 
+            // textSoDienThoai
+            // 
+            this.textSoDienThoai.Location = new System.Drawing.Point(150, 59);
+            this.textSoDienThoai.MaxLength = 25;
+            this.textSoDienThoai.Name = "textSoDienThoai";
+            this.textSoDienThoai.Size = new System.Drawing.Size(220, 26);
+            this.textSoDienThoai.TabIndex = 1;
+            // 
+            // dateGioHen
+            // 
+            this.dateGioHen.CustomFormat = "dd/MM/yyyy HH:mm";
+            this.dateGioHen.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
+            this.dateGioHen.Location = new System.Drawing.Point(150, 94);
+            this.dateGioHen.Name = "dateGioHen";
+            this.dateGioHen.Size = new System.Drawing.Size(220, 26);
+            this.dateGioHen.TabIndex = 2;
+            // 
+            // numericSoKhach
+            // 
+            this.numericSoKhach.Location = new System.Drawing.Point(150, 129);
+            this.numericSoKhach.Maximum = new decimal(new int[] {
+            50,
+            0,
+            0,
+            0});
+            this.numericSoKhach.Minimum = new decimal(new int[] {
+            1,
+            0,
+            0,
+            0});
+            this.numericSoKhach.Name = "numericSoKhach";
+            this.numericSoKhach.Size = new System.Drawing.Size(220, 26);
+            this.numericSoKhach.TabIndex = 3;
+            this.numericSoKhach.Value = new decimal(new int[] {
+            1,
+            0,
+            0,
+            0});
+            // 
+            // comboBan
+            // 
+            this.comboBan.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.comboBan.Location = new System.Drawing.Point(150, 164);
+            this.comboBan.Name = "comboBan";
+            this.comboBan.Size = new System.Drawing.Size(220, 28);
+            this.comboBan.TabIndex = 4;
+            // 
+            // buttonLuu
+            // 
+            this.buttonLuu.Location = new System.Drawing.Point(150, 199);
+            this.buttonLuu.Name = "buttonLuu";
+            this.buttonLuu.Size = new System.Drawing.Size(120, 30);
+            this.buttonLuu.TabIndex = 5;
+            this.buttonLuu.Text = "Lưu đặt bàn";
+            this.buttonLuu.UseVisualStyleBackColor = true;
+            this.buttonLuu.Click += new System.EventHandler(this.ButtonLuu_Click);
+            // 
+            // gridPhieu
+            // 
+            this.gridPhieu.AllowUserToAddRows = false;
+            this.gridPhieu.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.gridPhieu.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
+            this.gridPhieu.ColumnHeadersHeight = 34;
+            this.gridPhieu.Location = new System.Drawing.Point(16, 239);
+            this.gridPhieu.Name = "gridPhieu";
+            this.gridPhieu.ReadOnly = true;
+            this.gridPhieu.RowHeadersVisible = false;
+            this.gridPhieu.RowHeadersWidth = 62;
+            this.gridPhieu.Size = new System.Drawing.Size(648, 205);
+            this.gridPhieu.TabIndex = 6;
+            // 
+            // nhan0
+            // 
+            this.nhan0.Location = new System.Drawing.Point(16, 24);
+            this.nhan0.Name = "nhan0";
+            this.nhan0.Size = new System.Drawing.Size(125, 24);
+            this.nhan0.TabIndex = 7;
+            this.nhan0.Text = "Tên khách";
+            // 
+            // nhan1
+            // 
+            this.nhan1.Location = new System.Drawing.Point(16, 59);
+            this.nhan1.Name = "nhan1";
+            this.nhan1.Size = new System.Drawing.Size(125, 24);
+            this.nhan1.TabIndex = 8;
+            this.nhan1.Text = "Số điện thoại";
+            // 
+            // nhan2
+            // 
+            this.nhan2.Location = new System.Drawing.Point(16, 94);
+            this.nhan2.Name = "nhan2";
+            this.nhan2.Size = new System.Drawing.Size(125, 24);
+            this.nhan2.TabIndex = 9;
+            this.nhan2.Text = "Ngày giờ hẹn";
+            // 
+            // nhan3
+            // 
+            this.nhan3.Location = new System.Drawing.Point(16, 129);
+            this.nhan3.Name = "nhan3";
+            this.nhan3.Size = new System.Drawing.Size(125, 24);
+            this.nhan3.TabIndex = 10;
+            this.nhan3.Text = "Số khách";
+            // 
+            // nhan4
+            // 
+            this.nhan4.Location = new System.Drawing.Point(16, 164);
+            this.nhan4.Name = "nhan4";
+            this.nhan4.Size = new System.Drawing.Size(125, 24);
+            this.nhan4.TabIndex = 11;
+            this.nhan4.Text = "Bàn";
+            // 
+            // DatBanControl
+            // 
+            this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.Controls.Add(this.textTenKhach);
+            this.Controls.Add(this.textSoDienThoai);
+            this.Controls.Add(this.dateGioHen);
+            this.Controls.Add(this.numericSoKhach);
+            this.Controls.Add(this.comboBan);
+            this.Controls.Add(this.buttonLuu);
+            this.Controls.Add(this.gridPhieu);
+            this.Controls.Add(this.nhan0);
+            this.Controls.Add(this.nhan1);
+            this.Controls.Add(this.nhan2);
+            this.Controls.Add(this.nhan3);
+            this.Controls.Add(this.nhan4);
+            this.Name = "DatBanControl";
+            this.Size = new System.Drawing.Size(680, 460);
+            this.Load += new System.EventHandler(this.DatBanControl_Load);
+            ((System.ComponentModel.ISupportInitialize)(this.numericSoKhach)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.gridPhieu)).EndInit();
+            this.ResumeLayout(false);
+            this.PerformLayout();
+
+        }
+    }
+}

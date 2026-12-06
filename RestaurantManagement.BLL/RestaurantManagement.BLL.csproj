@@ -41,8 +41,9 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Class1.cs" />
+    <Compile Include="BanAnBLL.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="DatBanBLL.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\RestaurantManagement.DAL\RestaurantManagement.DAL.csproj">
