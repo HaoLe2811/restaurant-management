@@ -42,8 +42,17 @@ namespace RestaurantManagement.GUI
         {
             DateTime hen = dateGioHen.Value;
             hen = new DateTime(hen.Year, hen.Month, hen.Day, hen.Hour, hen.Minute, 0);
-            string loi = datBan.DatBan(textTenKhach.Text, textSoDienThoai.Text, hen,
-                (int)numericSoKhach.Value, comboBan.SelectedItem as BanAnDTO);
+            string loi = null;
+            try
+            {
+                loi = datBan.DatBan(textTenKhach.Text, textSoDienThoai.Text, hen,
+                    (int)numericSoKhach.Value, comboBan.SelectedItem as BanAnDTO);
+            }
+            catch (Exception ngoaiLe)
+            {
+                ThongBao.HienThiLoi(this, ngoaiLe);
+                return;
+            }
             if (loi != null)
             {
                 MessageBox.Show(loi);

@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Data.SqlClient;
 using System.Linq;
@@ -10,7 +10,7 @@ namespace RestaurantManagement.GUI
 {
     public partial class BanAnControl : UserControl
     {
-        private readonly BanAnBLL banAnBLL = new BanAnBLL();
+        private BanAnBLL banAnBLL;
         private List<BanAnDTO> danhSachBan;
         private DatBanBLL datBan;
 
@@ -19,10 +19,13 @@ namespace RestaurantManagement.GUI
             InitializeComponent();
         }
 
-        public BanAnControl(List<BanAnDTO> danhSachBan, DatBanBLL datBan) : this()
+        public BanAnControl(List<BanAnDTO> danhSachBan, DatBanBLL datBan, PhienDangNhap phien) : this()
         {
             this.danhSachBan = danhSachBan;
             this.datBan = datBan;
+            banAnBLL = new BanAnBLL(phien);
+            bool quanLy = phien.TaiKhoan.TenVaiTro == "Quản lý";
+            buttonThem.Enabled = buttonSua.Enabled = buttonXoa.Enabled = quanLy;
             gridBanAn.AutoGenerateColumns = false;
             XuLy(() =>
             {
@@ -111,7 +114,7 @@ namespace RestaurantManagement.GUI
                     ex.Number == 2601 || ex.Number == 2627 ? "Tên bàn đã tồn tại." : ex.Message;
                 MessageBox.Show(loi, "Quản lý bàn", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
-            catch (Exception ex) when (ex is ArgumentException || ex is InvalidOperationException)
+            catch (Exception ex) when (ex is ArgumentException || ex is InvalidOperationException || ex is UnauthorizedAccessException)
             {
                 MessageBox.Show(ex.Message, "Quản lý bàn", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }

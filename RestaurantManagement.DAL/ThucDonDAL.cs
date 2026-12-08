@@ -1,4 +1,4 @@
-﻿ using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Data.SqlClient;
 using RestaurantManagement.DTO;
@@ -7,22 +7,12 @@ namespace RestaurantManagement.DAL
 {
     public class ThucDonDAL
     {
-        private readonly string chuoiKetNoi;
-
-        public ThucDonDAL()
-        {
-            string bienMoiTruong = Environment.GetEnvironmentVariable("RESTAURANT_DB");
-            chuoiKetNoi = string.IsNullOrWhiteSpace(bienMoiTruong)
-                ? @"Data Source=DESKTOP-N6KPR6K;Initial Catalog=RestaurantManagement;Integrated Security=True;"
-                : bienMoiTruong;
-        }
-
         public List<NhomMonDTO> LayDanhSachNhomMon()
         {
             var ketQua = new List<NhomMonDTO>();
             const string sql = "SELECT MaNhomMon, TenNhom FROM dbo.NhomMon ORDER BY TenNhom";
 
-            using (var conn = new SqlConnection(chuoiKetNoi))
+            using (var conn = KetNoi.Tao())
             using (var cmd = new SqlCommand(sql, conn))
             {
                 conn.Open();
@@ -50,7 +40,7 @@ namespace RestaurantManagement.DAL
                 WHERE LOWER(LTRIM(RTRIM(TenNhom))) = LOWER(LTRIM(RTRIM(@TenNhom)))
                   AND (@MaNhomBoQua IS NULL OR MaNhomMon <> @MaNhomBoQua)";
 
-            using (var conn = new SqlConnection(chuoiKetNoi))
+            using (var conn = KetNoi.Tao())
             using (var cmd = new SqlCommand(sql, conn))
             {
                 cmd.Parameters.AddWithValue("@TenNhom", tenNhom);
@@ -64,7 +54,7 @@ namespace RestaurantManagement.DAL
         {
             const string sql = "INSERT INTO dbo.NhomMon (TenNhom) VALUES (@TenNhom)";
 
-            using (var conn = new SqlConnection(chuoiKetNoi))
+            using (var conn = KetNoi.Tao())
             using (var cmd = new SqlCommand(sql, conn))
             {
                 cmd.Parameters.AddWithValue("@TenNhom", tenNhom);
@@ -77,7 +67,7 @@ namespace RestaurantManagement.DAL
         {
             const string sql = "UPDATE dbo.NhomMon SET TenNhom = @TenNhom WHERE MaNhomMon = @MaNhomMon";
 
-            using (var conn = new SqlConnection(chuoiKetNoi))
+            using (var conn = KetNoi.Tao())
             using (var cmd = new SqlCommand(sql, conn))
             {
                 cmd.Parameters.AddWithValue("@TenNhom", tenNhom);
@@ -91,7 +81,7 @@ namespace RestaurantManagement.DAL
         {
             const string sql = "SELECT COUNT(1) FROM dbo.MonAn WHERE MaNhomMon = @MaNhomMon";
 
-            using (var conn = new SqlConnection(chuoiKetNoi))
+            using (var conn = KetNoi.Tao())
             using (var cmd = new SqlCommand(sql, conn))
             {
                 cmd.Parameters.AddWithValue("@MaNhomMon", maNhomMon);
@@ -104,7 +94,7 @@ namespace RestaurantManagement.DAL
         {
             const string sql = "DELETE FROM dbo.NhomMon WHERE MaNhomMon = @MaNhomMon";
 
-            using (var conn = new SqlConnection(chuoiKetNoi))
+            using (var conn = KetNoi.Tao())
             using (var cmd = new SqlCommand(sql, conn))
             {
                 cmd.Parameters.AddWithValue("@MaNhomMon", maNhomMon);
@@ -124,7 +114,7 @@ namespace RestaurantManagement.DAL
                   AND (@MaNhomMon IS NULL OR m.MaNhomMon = @MaNhomMon)
                 ORDER BY n.TenNhom, m.TenMon";
 
-            using (var conn = new SqlConnection(chuoiKetNoi))
+            using (var conn = KetNoi.Tao())
             using (var cmd = new SqlCommand(sql, conn))
             {
                 string khoa = string.IsNullOrWhiteSpace(tuKhoa) ? null : tuKhoa.Trim();
@@ -158,7 +148,7 @@ namespace RestaurantManagement.DAL
                 INSERT INTO dbo.MonAn (MaNhomMon, TenMon, GiaBan, TinhTrangBan)
                 VALUES (@MaNhomMon, @TenMon, @GiaBan, @TinhTrangBan)";
 
-            using (var conn = new SqlConnection(chuoiKetNoi))
+            using (var conn = KetNoi.Tao())
             using (var cmd = new SqlCommand(sql, conn))
             {
                 cmd.Parameters.AddWithValue("@MaNhomMon", mon.MaNhomMon);
@@ -180,7 +170,7 @@ namespace RestaurantManagement.DAL
                     TinhTrangBan = @TinhTrangBan
                 WHERE MaMon = @MaMon";
 
-            using (var conn = new SqlConnection(chuoiKetNoi))
+            using (var conn = KetNoi.Tao())
             using (var cmd = new SqlCommand(sql, conn))
             {
                 cmd.Parameters.AddWithValue("@MaNhomMon", mon.MaNhomMon);
@@ -197,7 +187,7 @@ namespace RestaurantManagement.DAL
         {
             const string sql = "SELECT COUNT(1) FROM dbo.ChiTietDon WHERE MaMon = @MaMon";
 
-            using (var conn = new SqlConnection(chuoiKetNoi))
+            using (var conn = KetNoi.Tao())
             using (var cmd = new SqlCommand(sql, conn))
             {
                 cmd.Parameters.AddWithValue("@MaMon", maMon);
@@ -210,7 +200,7 @@ namespace RestaurantManagement.DAL
         {
             const string sql = "DELETE FROM dbo.MonAn WHERE MaMon = @MaMon";
 
-            using (var conn = new SqlConnection(chuoiKetNoi))
+            using (var conn = KetNoi.Tao())
             using (var cmd = new SqlCommand(sql, conn))
             {
                 cmd.Parameters.AddWithValue("@MaMon", maMon);
@@ -223,7 +213,7 @@ namespace RestaurantManagement.DAL
         {
             const string sql = "UPDATE dbo.MonAn SET TinhTrangBan = @TinhTrangBan WHERE MaMon = @MaMon";
 
-            using (var conn = new SqlConnection(chuoiKetNoi))
+            using (var conn = KetNoi.Tao())
             using (var cmd = new SqlCommand(sql, conn))
             {
                 cmd.Parameters.AddWithValue("@TinhTrangBan", tinhTrangBan);

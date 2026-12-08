@@ -16,7 +16,16 @@ namespace RestaurantManagement.GUI
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            Application.Run(new MainForm());
+            while (true)
+            {
+                using (var dangNhap = new DangNhapForm())
+                {
+                    if (dangNhap.ShowDialog() != DialogResult.OK) break;
+                    using (var main = new MainForm(dangNhap.Phien)) Application.Run(main);
+                    dangNhap.Phien.DangXuat();
+                    if (!MainForm.YeuCauDangNhapLai) break;
+                }
+            }
         }
     }
 }

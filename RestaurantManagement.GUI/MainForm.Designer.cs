@@ -5,6 +5,8 @@ namespace RestaurantManagement.GUI
 {
     partial class MainForm
     {
+        private Button buttonDangXuat;
+        private Button buttonDoiMatKhau;
         private Panel panelMenu;
         private Label textTenUngDung;
         private Label textTieuDe;
@@ -21,6 +23,22 @@ namespace RestaurantManagement.GUI
         private void InitializeComponent()
         {
             this.panelMenu = new System.Windows.Forms.Panel();
+            this.buttonDangXuat = new Button();
+            this.buttonDangXuat.Name = "buttonDangXuat";
+            this.buttonDangXuat.Text = "Đăng xuất";
+            this.buttonDangXuat.UseVisualStyleBackColor = true;
+            this.buttonDangXuat.Location = new Point(16, 468);
+            this.buttonDangXuat.Size = new Size(181, 39);
+            this.buttonDangXuat.Click += new System.EventHandler(this.buttonDangXuat_Click);
+            this.panelMenu.Controls.Add(this.buttonDangXuat);
+            this.buttonDoiMatKhau = new Button();
+            this.buttonDoiMatKhau.Name = "buttonDoiMatKhau";
+            this.buttonDoiMatKhau.Text = "Đổi mật khẩu";
+            this.buttonDoiMatKhau.UseVisualStyleBackColor = true;
+            this.buttonDoiMatKhau.Location = new Point(16, 420);
+            this.buttonDoiMatKhau.Size = new Size(181, 39);
+            this.buttonDoiMatKhau.Click += new System.EventHandler(this.buttonDoiMatKhau_Click);
+            this.panelMenu.Controls.Add(this.buttonDoiMatKhau);
             this.textTenUngDung = new System.Windows.Forms.Label();
             this.buttonBanAn = new System.Windows.Forms.Button();
             this.buttonDatBan = new System.Windows.Forms.Button();
@@ -165,7 +183,7 @@ namespace RestaurantManagement.GUI
             this.panelNoiDung.BackColor = System.Drawing.Color.White;
             this.panelNoiDung.Location = new System.Drawing.Point(244, 84);
             this.panelNoiDung.Name = "panelNoiDung";
-            this.panelNoiDung.Size = new System.Drawing.Size(732, 512);
+            this.panelNoiDung.Size = new System.Drawing.Size(932, 742);
             this.panelNoiDung.TabIndex = 0;
             // 
             // MainForm
@@ -173,12 +191,12 @@ namespace RestaurantManagement.GUI
             this.AutoScaleDimensions = new System.Drawing.SizeF(11F, 28F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(243)))), ((int)(((byte)(247)))), ((int)(((byte)(247)))));
-            this.ClientSize = new System.Drawing.Size(1000, 620);
+            this.ClientSize = new System.Drawing.Size(1200, 850);
             this.Controls.Add(this.panelNoiDung);
             this.Controls.Add(this.textTieuDe);
             this.Controls.Add(this.panelMenu);
             this.Font = new System.Drawing.Font("Segoe UI", 10F);
-            this.MinimumSize = new System.Drawing.Size(760, 460);
+            this.MinimumSize = new System.Drawing.Size(1200, 850);
             this.Name = "MainForm";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Quản lý nhà hàng";
