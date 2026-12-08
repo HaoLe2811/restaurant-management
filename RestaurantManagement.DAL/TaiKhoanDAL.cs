@@ -10,125 +10,149 @@ namespace RestaurantManagement.DAL
     {
         private const string Cot = "t.MaTaiKhoan,t.TenDangNhap,t.HoTen,t.LienHe,v.TenVaiTro,t.DangHoatDong,t.PhaiDoiMatKhau";
 
-        private TaiKhoanDTO Doc(SqlDataReader r)
+        private TaiKhoanDTO Doc(SqlDataReader doc)
         {
-            return new TaiKhoanDTO { MaTaiKhoan = r.GetInt32(0), TenDangNhap = r.GetString(1),
-                HoTen = r.GetString(2), LienHe = r.GetString(3), TenVaiTro = r.GetString(4),
-                DangHoatDong = r.GetBoolean(5), PhaiDoiMatKhau = r.GetBoolean(6) };
+            return new TaiKhoanDTO
+            {
+                MaTaiKhoan = doc.GetInt32(0),
+                TenDangNhap = doc.GetString(1),
+                HoTen = doc.GetString(2),
+                LienHe = doc.GetString(3),
+                TenVaiTro = doc.GetString(4),
+                DangHoatDong = doc.GetBoolean(5),
+                PhaiDoiMatKhau = doc.GetBoolean(6)
+            };
         }
 
         public List<TaiKhoanDTO> LayDanhSach()
         {
-            var ds = new List<TaiKhoanDTO>();
-            using (var cn = KetNoi.Tao())
-            using (var cmd = new SqlCommand("SELECT " + Cot + " FROM dbo.TaiKhoan t JOIN dbo.VaiTro v ON v.MaVaiTro=t.MaVaiTro ORDER BY t.TenDangNhap", cn))
+            var danhSach = new List<TaiKhoanDTO>();
+            using (var ketNoi = KetNoi.Tao())
+            using (var lenh = new SqlCommand("SELECT " + Cot + " FROM dbo.TaiKhoan t JOIN dbo.VaiTro v ON v.MaVaiTro=t.MaVaiTro ORDER BY t.TenDangNhap", ketNoi))
             {
-                cn.Open();
-                using (var r = cmd.ExecuteReader()) while (r.Read()) ds.Add(Doc(r));
+                ketNoi.Open();
+                using (var doc = lenh.ExecuteReader())
+                    while (doc.Read())
+                        danhSach.Add(Doc(doc));
             }
-            return ds;
+            return danhSach;
         }
 
-        public TaiKhoanDTO Tim(string ten, out string bam)
+        public TaiKhoanDTO Tim(string ten, out string matKhauBam)
         {
-            bam = null;
-            using (var cn = KetNoi.Tao())
-            using (var cmd = new SqlCommand("SELECT " + Cot + ",t.MatKhauBam FROM dbo.TaiKhoan t JOIN dbo.VaiTro v ON v.MaVaiTro=t.MaVaiTro WHERE t.TenDangNhap=@ten", cn))
+            matKhauBam = null;
+            using (var ketNoi = KetNoi.Tao())
+            using (var lenh = new SqlCommand("SELECT " + Cot + ",t.MatKhauBam FROM dbo.TaiKhoan t JOIN dbo.VaiTro v ON v.MaVaiTro=t.MaVaiTro WHERE t.TenDangNhap=@ten", ketNoi))
             {
-                cmd.Parameters.Add("@ten", SqlDbType.NVarChar, 50).Value = ten;
-                cn.Open();
-                using (var r = cmd.ExecuteReader())
+                lenh.Parameters.Add("@ten", SqlDbType.NVarChar, 50).Value = ten;
+                ketNoi.Open();
+                using (var doc = lenh.ExecuteReader())
                 {
-                    if (!r.Read()) return null;
-                    bam = r.GetString(7);
-                    return Doc(r);
+                    if (!doc.Read())
+                        return null;
+                    matKhauBam = doc.GetString(7);
+                    return Doc(doc);
                 }
             }
         }
 
         public TaiKhoanDTO TimTheoMa(int ma)
         {
-            using (var cn = KetNoi.Tao())
-            using (var cmd = new SqlCommand("SELECT " + Cot + " FROM dbo.TaiKhoan t JOIN dbo.VaiTro v ON v.MaVaiTro=t.MaVaiTro WHERE t.MaTaiKhoan=@ma", cn))
+            using (var ketNoi = KetNoi.Tao())
+            using (var lenh = new SqlCommand("SELECT " + Cot + " FROM dbo.TaiKhoan t JOIN dbo.VaiTro v ON v.MaVaiTro=t.MaVaiTro WHERE t.MaTaiKhoan=@ma", ketNoi))
             {
-                cmd.Parameters.Add("@ma", SqlDbType.Int).Value = ma;
-                cn.Open();
-                using (var r = cmd.ExecuteReader()) return r.Read() ? Doc(r) : null;
+                lenh.Parameters.Add("@ma", SqlDbType.Int).Value = ma;
+                ketNoi.Open();
+                using (var doc = lenh.ExecuteReader())
+                    return doc.Read() ? Doc(doc) : null;
             }
         }
 
-        public void TaoQuanLyDauTien(string ten, string hoTen, string bam)
+        public void TaoQuanLyDauTien(string ten, string hoTen, string matKhauBam)
         {
-            using (var cn = KetNoi.Tao())
+            using (var ketNoi = KetNoi.Tao())
             {
-                cn.Open();
-                using (var tx = cn.BeginTransaction(IsolationLevel.Serializable))
-                using (var cmd = new SqlCommand(@"IF EXISTS(SELECT 1 FROM dbo.TaiKhoan WITH(UPDLOCK,HOLDLOCK))
+                ketNoi.Open();
+                using (var giaoDich = ketNoi.BeginTransaction(IsolationLevel.Serializable))
+                using (var lenh = new SqlCommand(@"IF EXISTS(SELECT 1 FROM dbo.TaiKhoan WITH(UPDLOCK,HOLDLOCK))
                     THROW 50001,N'Đã có tài khoản. Vui lòng đăng nhập.',1;
                     INSERT dbo.TaiKhoan(MaVaiTro,TenDangNhap,HoTen,MatKhauBam)
-                    SELECT MaVaiTro,@ten,@hoten,@bam FROM dbo.VaiTro WHERE TenVaiTro=N'Quản lý';
-                    IF @@ROWCOUNT<>1 THROW 50001,N'Chưa có vai trò Quản lý. Hãy chạy script database.',1;", cn, tx))
+                    SELECT MaVaiTro,@ten,@hoten,@matKhauBam FROM dbo.VaiTro WHERE TenVaiTro=N'Quản lý';
+                    IF @@ROWCOUNT<>1 THROW 50001,N'Chưa có vai trò Quản lý. Hãy chạy script database.',1;", ketNoi, giaoDich))
                 {
-                    cmd.Parameters.Add("@ten", SqlDbType.NVarChar, 50).Value = ten;
-                    cmd.Parameters.Add("@hoten", SqlDbType.NVarChar, 100).Value = hoTen;
-                    cmd.Parameters.Add("@bam", SqlDbType.NVarChar, 255).Value = bam;
-                    cmd.ExecuteNonQuery();
-                    tx.Commit();
+                    lenh.Parameters.Add("@ten", SqlDbType.NVarChar, 50).Value = ten;
+                    lenh.Parameters.Add("@hoten", SqlDbType.NVarChar, 100).Value = hoTen;
+                    lenh.Parameters.Add("@matKhauBam", SqlDbType.NVarChar, 255).Value = matKhauBam;
+                    lenh.ExecuteNonQuery();
+                    giaoDich.Commit();
                 }
             }
         }
 
         public bool CoTaiKhoan()
         {
-            using (var cn = KetNoi.Tao())
-            using (var cmd = new SqlCommand("SELECT COUNT(*) FROM dbo.TaiKhoan", cn))
-            { cn.Open(); return (int)cmd.ExecuteScalar() > 0; }
+            using (var ketNoi = KetNoi.Tao())
+            using (var lenh = new SqlCommand("SELECT COUNT(*) FROM dbo.TaiKhoan", ketNoi))
+            {
+                ketNoi.Open();
+                return (int)lenh.ExecuteScalar() > 0;
+            }
         }
 
-        public void Luu(TaiKhoanDTO t, string bam)
+        public void Luu(TaiKhoanDTO t, string matKhauBam)
         {
-            using (var cn = KetNoi.Tao())
-            using (var cmd = new SqlCommand(t.MaTaiKhoan == 0
-                ? @"INSERT dbo.TaiKhoan(MaVaiTro,TenDangNhap,HoTen,LienHe,MatKhauBam,PhaiDoiMatKhau)
-                    SELECT MaVaiTro,@ten,@hoten,@lienhe,@bam,1 FROM dbo.VaiTro WHERE TenVaiTro=@vaitro"
-                : @"UPDATE dbo.TaiKhoan SET HoTen=@hoten,LienHe=@lienhe,MaVaiTro=v.MaVaiTro
-                    FROM dbo.TaiKhoan t JOIN dbo.VaiTro v ON v.TenVaiTro=@vaitro WHERE t.MaTaiKhoan=@ma", cn))
+            string cauLenh;
+            if (t.MaTaiKhoan == 0)
             {
-                cmd.Parameters.Add("@ma", SqlDbType.Int).Value = t.MaTaiKhoan;
-                cmd.Parameters.Add("@ten", SqlDbType.NVarChar, 50).Value = t.TenDangNhap;
-                cmd.Parameters.Add("@hoten", SqlDbType.NVarChar, 100).Value = t.HoTen;
-                cmd.Parameters.Add("@lienhe", SqlDbType.NVarChar, 100).Value = t.LienHe;
-                cmd.Parameters.Add("@vaitro", SqlDbType.NVarChar, 50).Value = t.TenVaiTro;
-                cmd.Parameters.Add("@bam", SqlDbType.NVarChar, 255).Value = (object)bam ?? DBNull.Value;
-                cn.Open();
-                if (cmd.ExecuteNonQuery() != 1) throw new InvalidOperationException("Không tìm thấy tài khoản hoặc vai trò.");
+                cauLenh = @"INSERT dbo.TaiKhoan(MaVaiTro,TenDangNhap,HoTen,LienHe,MatKhauBam,PhaiDoiMatKhau)
+                    SELECT MaVaiTro,@ten,@hoten,@lienhe,@matKhauBam,1 FROM dbo.VaiTro WHERE TenVaiTro=@vaitro";
+            }
+            else
+            {
+                cauLenh = @"UPDATE dbo.TaiKhoan SET HoTen=@hoten,LienHe=@lienhe,MaVaiTro=v.MaVaiTro
+                    FROM dbo.TaiKhoan t JOIN dbo.VaiTro v ON v.TenVaiTro=@vaitro WHERE t.MaTaiKhoan=@ma";
+            }
+            using (var ketNoi = KetNoi.Tao())
+            using (var lenh = new SqlCommand(cauLenh, ketNoi))
+            {
+                lenh.Parameters.Add("@ma", SqlDbType.Int).Value = t.MaTaiKhoan;
+                lenh.Parameters.Add("@ten", SqlDbType.NVarChar, 50).Value = t.TenDangNhap;
+                lenh.Parameters.Add("@hoten", SqlDbType.NVarChar, 100).Value = t.HoTen;
+                lenh.Parameters.Add("@lienhe", SqlDbType.NVarChar, 100).Value = t.LienHe;
+                lenh.Parameters.Add("@vaitro", SqlDbType.NVarChar, 50).Value = t.TenVaiTro;
+                lenh.Parameters.Add("@matKhauBam", SqlDbType.NVarChar, 255).Value = (object)matKhauBam ?? DBNull.Value;
+                ketNoi.Open();
+                if (lenh.ExecuteNonQuery() != 1)
+                    throw new InvalidOperationException("Không tìm thấy tài khoản hoặc vai trò.");
             }
         }
 
         public void DatHoatDong(int ma, bool hoatDong)
         {
-            using (var cn = KetNoi.Tao())
-            using (var cmd = new SqlCommand("UPDATE dbo.TaiKhoan SET DangHoatDong=@hd WHERE MaTaiKhoan=@ma", cn))
+            using (var ketNoi = KetNoi.Tao())
+            using (var lenh = new SqlCommand("UPDATE dbo.TaiKhoan SET DangHoatDong=@hd WHERE MaTaiKhoan=@ma", ketNoi))
             {
-                cmd.Parameters.Add("@ma", SqlDbType.Int).Value = ma;
-                cmd.Parameters.Add("@hd", SqlDbType.Bit).Value = hoatDong;
-                cn.Open();
-                if (cmd.ExecuteNonQuery() != 1) throw new InvalidOperationException("Tài khoản không còn tồn tại.");
+                lenh.Parameters.Add("@ma", SqlDbType.Int).Value = ma;
+                lenh.Parameters.Add("@hd", SqlDbType.Bit).Value = hoatDong;
+                ketNoi.Open();
+                if (lenh.ExecuteNonQuery() != 1)
+                    throw new InvalidOperationException("Tài khoản không còn tồn tại.");
             }
         }
 
-        public void DatMatKhau(int ma, string bam, bool tam, string bamCu = null)
+        public void DatMatKhau(int ma, string matKhauBam, bool tam, string bamCu = null)
         {
-            using (var cn = KetNoi.Tao())
-            using (var cmd = new SqlCommand(@"UPDATE dbo.TaiKhoan SET MatKhauBam=@bam,PhaiDoiMatKhau=@tam
-                WHERE MaTaiKhoan=@ma AND DangHoatDong=1 AND (@cu IS NULL OR MatKhauBam=@cu)", cn))
+            using (var ketNoi = KetNoi.Tao())
+            using (var lenh = new SqlCommand(@"UPDATE dbo.TaiKhoan SET MatKhauBam=@matKhauBam,PhaiDoiMatKhau=@tam
+                WHERE MaTaiKhoan=@ma AND DangHoatDong=1 AND (@cu IS NULL OR MatKhauBam=@cu)", ketNoi))
             {
-                cmd.Parameters.Add("@ma", SqlDbType.Int).Value = ma;
-                cmd.Parameters.Add("@bam", SqlDbType.NVarChar, 255).Value = bam;
-                cmd.Parameters.Add("@tam", SqlDbType.Bit).Value = tam;
-                cmd.Parameters.Add("@cu", SqlDbType.NVarChar, 255).Value = (object)bamCu ?? DBNull.Value;
-                cn.Open();
-                if (cmd.ExecuteNonQuery() != 1) throw new InvalidOperationException("Tài khoản đã thay đổi hoặc bị khóa. Hãy đăng nhập lại.");
+                lenh.Parameters.Add("@ma", SqlDbType.Int).Value = ma;
+                lenh.Parameters.Add("@matKhauBam", SqlDbType.NVarChar, 255).Value = matKhauBam;
+                lenh.Parameters.Add("@tam", SqlDbType.Bit).Value = tam;
+                lenh.Parameters.Add("@cu", SqlDbType.NVarChar, 255).Value = (object)bamCu ?? DBNull.Value;
+                ketNoi.Open();
+                if (lenh.ExecuteNonQuery() != 1)
+                    throw new InvalidOperationException("Tài khoản đã thay đổi hoặc bị khóa. Hãy đăng nhập lại.");
             }
         }
     }

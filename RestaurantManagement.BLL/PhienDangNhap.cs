@@ -1,34 +1,75 @@
 using System;
-using System.Diagnostics;
-using System.Linq;
 using RestaurantManagement.DAL;
 using RestaurantManagement.DTO;
 
 namespace RestaurantManagement.BLL
 {
-    // Không nhận mã người dùng từ control. Phiên chỉ được tạo sau khi xác thực mật khẩu.
-    public sealed class PhienDangNhap
+    // Phiên giữ thông tin của người đang dùng ứng dụng sau khi đăng nhập thành công.
+    public class PhienDangNhap
     {
-        public TaiKhoanDTO TaiKhoan { get; private set; }
-        private readonly int ma;
-        private bool daKetThuc;
-        internal PhienDangNhap(TaiKhoanDTO taiKhoan) { ma = taiKhoan.MaTaiKhoan; TaiKhoan = taiKhoan; }
-
-        public void KiemTra(params string[] vaiTro)
+        public TaiKhoanDTO TaiKhoan
         {
-            var hienTai = new TaiKhoanDAL().TimTheoMa(ma);
-            if (daKetThuc || hienTai == null || !hienTai.DangHoatDong)
-                throw new UnauthorizedAccessException("Phiên đã kết thúc hoặc tài khoản bị khóa. Hãy đăng nhập lại.");
-            TaiKhoan = hienTai;
-            if (hienTai.PhaiDoiMatKhau) throw new UnauthorizedAccessException("Bạn phải đổi mật khẩu tạm trước khi sử dụng.");
-            if (vaiTro.Length > 0 && !vaiTro.Contains(hienTai.TenVaiTro))
+            get; private set;
+        }
+        private readonly int maTaiKhoan;
+        private bool daDangXuat;
+
+        internal PhienDangNhap(TaiKhoanDTO taiKhoan)
+        {
+            maTaiKhoan = taiKhoan.MaTaiKhoan;
+            TaiKhoan = taiKhoan;
+        }
+
+        // params cho phép truyền một hoặc nhiều vai trò, ví dụ KiemTra("Phục vụ", "Thu ngân").
+        public void KiemTra(params string[] cacVaiTro)
+        {
+            if (daDangXuat)
             {
-                Trace.TraceWarning("Tu choi quyen tai khoan {0}", ma);
-                throw new UnauthorizedAccessException("Bạn không có quyền thực hiện thao tác này.");
+                throw new UnauthorizedAccessException("Phiên đã kết thúc. Hãy đăng nhập lại.");
+            }
+
+            // Đọc lại để nhận thay đổi khi Quản lý khóa tài khoản hoặc đổi vai trò.
+            TaiKhoanDAL taiKhoanDAL = new TaiKhoanDAL();
+            TaiKhoanDTO taiKhoan = taiKhoanDAL.TimTheoMa(maTaiKhoan);
+            if (taiKhoan == null || !taiKhoan.DangHoatDong)
+            {
+                throw new UnauthorizedAccessException("Tài khoản không tồn tại hoặc bị khóa.");
+            }
+            TaiKhoan = taiKhoan;
+            if (taiKhoan.PhaiDoiMatKhau)
+            {
+                throw new UnauthorizedAccessException("Bạn phải đổi mật khẩu tạm trước khi sử dụng.");
+            }
+
+            if (cacVaiTro.Length == 0)
+            {
+                return;
+            }
+            foreach (string vaiTro in cacVaiTro)
+            {
+                if (taiKhoan.TenVaiTro == vaiTro)
+                {
+                    return;
+                }
+            }
+            throw new UnauthorizedAccessException("Bạn không có quyền thực hiện thao tác này.");
+        }
+
+        internal int Ma
+        {
+            get
+            {
+                if (daDangXuat)
+                {
+                    throw new UnauthorizedAccessException("Phiên đã kết thúc.");
+                }
+                return maTaiKhoan;
             }
         }
 
-        internal int Ma { get { if (daKetThuc) throw new UnauthorizedAccessException("Phiên đã kết thúc."); return ma; } }
-        public void DangXuat() { daKetThuc = true; }
+        public void DangXuat()
+        {
+            daDangXuat = true;
+        }
     }
 }

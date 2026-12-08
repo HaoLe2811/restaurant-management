@@ -13,7 +13,7 @@ C# WinForms, .NET Framework 4.8, SQL Server. Mở `RestaurantManagement.sln` b�
 
 Quản lý tạo tài khoản, sửa họ tên/liên hệ/vai trò, khóa/mở khóa, đặt lại mật khẩu sau khi xác minh nhân viên. Tên đăng nhập không đổi khi sửa. Mật khẩu tạm sinh ngẫu nhiên chỉ hiện sau khi tạo/đặt lại; nhân viên phải đổi khi đăng nhập. Mật khẩu từ 8 ký tự đến 72 byte UTF-8; lưu BCrypt cost 12 và salt riêng. Người dùng có thể đổi mật khẩu hiện tại và đăng xuất.
 
-BLL đọc lại trạng thái và vai trò tài khoản mỗi lần kiểm tra quyền, nên khóa hoặc đổi vai trò áp dụng cho phiên đang mở. Không cho tự khóa hoặc tự bỏ quyền Quản lý. Sau 5 lần đăng nhập sai, tiến trình tạm chặn thử lại trong 1 phút. Đây là giới hạn trong ứng dụng desktop, không phải cơ chế chống tấn công qua truy cập SQL trực tiếp.
+BLL đọc lại trạng thái và vai trò tài khoản mỗi lần kiểm tra quyền, nên khóa hoặc đổi vai trò áp dụng cho phiên đang mở. Không cho tự khóa hoặc tự bỏ quyền Quản lý. Bản nhập môn kiểm tra tên đăng nhập và mật khẩu trực tiếp, không thêm bộ đếm khóa thử sai theo thời gian.
 
 Menu Phục vụ có Bàn ăn, Đặt bàn và Gọi món; Thu ngân có Bàn ăn và Thanh toán; Quản lý có Bàn ăn, Thực đơn, Tài khoản, Báo cáo. Các chức năng do thành viên khác phụ trách vẫn giữ trang chờ. Màn hình bếp dùng chung do phần việc Bếp tích hợp riêng, không cấp quyền qua phiên phục vụ.
 
@@ -34,3 +34,46 @@ Mỗi bàn có tối đa một đơn mở. Gọi thêm lưu dòng mới trong c�
 Tạm tính không gồm món hủy/từ chối; màn hình thanh toán cần tính các món Đã phục vụ và xử lý hết món đang chờ trước khi đóng đơn. Các câu lệnh cập nhật kiểm tra lại trạng thái ngay tại SQL để tránh ghi đè thay đổi từ bếp. Không sửa/gửi thêm vào đơn đã đóng.
 
 Nhánh `tinhnanggoimon` dựa trên `tinhnangtaikhoan` để dùng phiên đăng nhập. Khi review, xem commit gọi món riêng; tích hợp PR tài khoản trước rồi PR gọi món. Không cần thay đổi schema gọi món so với script gốc.
+
+## Đọc code phần tài khoản để giải thích trên lớp
+
+Đọc theo thứ tự: `DangNhapForm.buttonDangNhap_Click` → `TaiKhoanBLL.DangNhap` → `TaiKhoanDAL.Tim` → SQL Server. DAL trả tài khoản và mật khẩu đã băm; BLL kiểm tra tài khoản, trạng thái khóa và mật khẩu; GUI nhận kết quả để mở màn hình chính.
+
+Các luồng nên đặt breakpoint:
+
+- **Đăng nhập:** `DangNhapForm.buttonDangNhap_Click` và `TaiKhoanBLL.DangNhap`. Theo dõi biến `taiKhoan`, `matKhauBam`, `dungMatKhau` và `phienMoi`.
+- **Tạo/sửa tài khoản:** `TaiKhoanControl.buttonLuu_Click` → `TaiKhoanBLL.Luu` → `TaiKhoanDAL.Luu`. Mã tài khoản bằng 0 thì thêm mới, khác 0 thì cập nhật.
+- **Phân quyền:** `PhienDangNhap.KiemTra`. So sánh vai trò tài khoản với các vai trò được phép bằng vòng lặp `foreach`. Không có vai trò phù hợp thì báo lỗi.
+- **Đổi mật khẩu:** `DoiMatKhauForm.buttonLuu_Click` → `TaiKhoanBLL.DoiMatKhau` → `TaiKhoanDAL.DatMatKhau`.
+
+Những ý cần hiểu khi thầy hỏi:
+
+- GUI nhận dữ liệu từ control; BLL kiểm tra nghiệp vụ; DAL chạy SQL; DTO mang dữ liệu giữa các lớp.
+- `if` kiểm tra điều kiện, `foreach` duyệt danh sách, `return` kết thúc hàm hoặc trả kết quả.
+- `try/catch` giúp báo lỗi cho người dùng; `throw` ở BLL báo một thao tác không hợp lệ.
+- `using` đóng kết nối và giải phóng tài nguyên sau khi dùng xong, kể cả khi có lỗi.
+- `@ten`, `@ma` là tham số SQL. Giá trị nhập được gán qua `Parameters`, không ghép trực tiếp vào câu SQL.
+- `out matKhauBam` giúp hàm tìm tài khoản trả thêm chuỗi băm bên cạnh DTO trả về.
+- BCrypt là thư viện băm/kiểm tra mật khẩu. Chỉ cần hiểu hai lời gọi `HashPassword` và `Verify`, không cần tự viết thuật toán.
+- Phiên đăng nhập giữ thông tin người đang dùng ứng dụng. Kiểm tra quyền ở BLL giúp không chỉ phụ thuộc vào việc ẩn nút trên GUI.
+
+## Đọc code phần gọi món để giải thích trên lớp
+
+Đọc `GoiMonControl.cs` trước, sau đó lần theo hàm cùng tên ở `GoiMonBLL.cs` và `GoiMonDAL.cs`.
+
+| Thao tác trên màn hình | GUI | BLL và DAL |
+|---|---|---|
+| Mở hoặc tiếp tục đơn | `buttonMoDon_Click` | `MoDon` |
+| Thêm vào danh sách tạm | `buttonThem_Click` | Chưa gọi DAL, chưa lưu SQL |
+| Gửi bếp | `buttonGui_Click` | `GuiBep` |
+| Sửa số lượng đã gửi | `buttonSua_Click` | `SuaSoLuong` |
+| Hủy món | `buttonHuy_Click` | `HuyMon` |
+| Xác nhận đã mang ra bàn | `buttonPhucVu_Click` | `XacNhanPhucVu` |
+
+Ví dụ giải thích nút **Gửi bếp**: GUI lấy danh sách món đang chọn → BLL kiểm tra quyền, số lượng và ghi chú → DAL đọc lại giá/tình trạng bán, thêm từng dòng vào `ChiTietDon` → GUI xóa danh sách tạm và tải chi tiết đã lưu. Đặt breakpoint ở ba hàm `buttonGui_Click`, `GoiMonBLL.GuiBep`, `GoiMonDAL.GuiBep` để xem lần lượt.
+
+`TongTamTinh` dùng `foreach`: đi qua từng dòng, nếu không bị hủy hoặc từ chối thì cộng số lượng nhân đơn giá. `LocMon` cũng dùng `foreach` để chọn các món đúng nhóm và tên. Không dùng chuỗi LINQ hoặc lambda trong hai luồng này.
+
+`BindingList` là danh sách thông báo cho bảng khi thêm/bỏ món. `Dictionary` ở `MainForm` giữ danh sách món chưa gửi theo mã đơn; khi quay lại trang thì lấy đúng danh sách đó. `as` chuyển đối tượng được chọn trên bảng về kiểu DTO; nếu chưa chọn thì kiểm tra `null` trước khi đọc dữ liệu.
+
+Transaction trong `GuiBep` nghĩa là lưu cả lượt cùng thành công. `Commit` xác nhận lưu; nếu một món lỗi thì thoát khỏi transaction mà chưa Commit, SQL hoàn tác cả lượt. Phần sửa/hủy/phục vụ viết thành ba câu UPDATE riêng, mỗi câu kiểm tra trạng thái bằng WHERE để dễ đọc.

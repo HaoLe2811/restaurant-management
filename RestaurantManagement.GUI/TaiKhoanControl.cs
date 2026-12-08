@@ -7,43 +7,126 @@ namespace RestaurantManagement.GUI
 {
     public partial class TaiKhoanControl : UserControl
     {
-        private TaiKhoanBLL bll;
-        private int ma;
-        public TaiKhoanControl() { InitializeComponent(); }
-        public TaiKhoanControl(PhienDangNhap phien) : this() { bll = new TaiKhoanBLL(phien); TaiLai(); }
-        private void TaiLai() { ThongBao.ThucHien(this, () => { gridTaiKhoan.DataSource = bll.LayDanhSach(); }); }
-        private TaiKhoanDTO DangChon { get { return gridTaiKhoan.CurrentRow == null ? null : gridTaiKhoan.CurrentRow.DataBoundItem as TaiKhoanDTO; } }
+        private TaiKhoanBLL taiKhoanBLL;
+        private int maTaiKhoan;
+        public TaiKhoanControl()
+        {
+            InitializeComponent();
+        }
+        public TaiKhoanControl(PhienDangNhap phien) : this()
+        {
+            taiKhoanBLL = new TaiKhoanBLL(phien);
+            TaiLai();
+        }
+        private void TaiLai()
+        {
+            try
+            {
+                gridTaiKhoan.DataSource = taiKhoanBLL.LayDanhSach();
+            }
+            catch (Exception loi)
+            {
+                ThongBao.HienThiLoi(this, loi);
+            }
+        }
+        private TaiKhoanDTO DangChon
+        {
+            get
+            {
+                if (gridTaiKhoan.CurrentRow == null)
+                {
+                    return null;
+                }
+                return gridTaiKhoan.CurrentRow.DataBoundItem as TaiKhoanDTO;
+            }
+        }
         private void gridTaiKhoan_SelectionChanged(object sender, EventArgs e)
         {
-            var t = DangChon;
-            if (t == null) return;
-            ma = t.MaTaiKhoan; textTen.Text = t.TenDangNhap; textTen.ReadOnly = true;
-            textHoTen.Text = t.HoTen; textLienHe.Text = t.LienHe; comboVaiTro.SelectedItem = t.TenVaiTro;
+            TaiKhoanDTO taiKhoan = DangChon;
+            if (taiKhoan == null)
+                return;
+            maTaiKhoan = taiKhoan.MaTaiKhoan;
+            textTen.Text = taiKhoan.TenDangNhap;
+            textTen.ReadOnly = true;
+            textHoTen.Text = taiKhoan.HoTen;
+            textLienHe.Text = taiKhoan.LienHe;
+            comboVaiTro.SelectedItem = taiKhoan.TenVaiTro;
         }
         private void buttonMoi_Click(object sender, EventArgs e)
-        { ma = 0; textTen.Clear(); textHoTen.Clear(); textLienHe.Clear(); textTen.ReadOnly = false; comboVaiTro.SelectedIndex = 1; textTen.Focus(); }
+        {
+            maTaiKhoan = 0;
+            textTen.Clear();
+            textHoTen.Clear();
+            textLienHe.Clear();
+            textTen.ReadOnly = false;
+            comboVaiTro.SelectedIndex = 1;
+            textTen.Focus();
+        }
         private void buttonLuu_Click(object sender, EventArgs e)
         {
-            ThongBao.ThucHien(this, () =>
+            try
             {
-                string tam = bll.Luu(new TaiKhoanDTO { MaTaiKhoan = ma, TenDangNhap = textTen.Text.Trim(),
-                    HoTen = textHoTen.Text.Trim(), LienHe = textLienHe.Text.Trim(), TenVaiTro = comboVaiTro.SelectedItem as string });
+                string matKhauTam = taiKhoanBLL.Luu(new TaiKhoanDTO
+                {
+                    MaTaiKhoan = maTaiKhoan,
+                    TenDangNhap = textTen.Text.Trim(),
+                    HoTen = textHoTen.Text.Trim(),
+                    LienHe = textLienHe.Text.Trim(),
+                    TenVaiTro = comboVaiTro.SelectedItem as string
+                });
                 TaiLai();
-                MessageBox.Show(this, tam == null ? "Đã lưu tài khoản." : "Đã tạo tài khoản. Mật khẩu tạm (chỉ hiện lần này):\n" + tam + "\nYêu cầu nhân viên đổi khi đăng nhập.");
-            });
+                if (matKhauTam == null)
+                {
+                    MessageBox.Show(this, "Đã lưu tài khoản.");
+                }
+                else
+                {
+                    MessageBox.Show(this, "Mật khẩu tạm của tài khoản mới: " + matKhauTam + "\nYêu cầu nhân viên đổi khi đăng nhập.");
+                }
+            }
+            catch (Exception loi)
+            {
+                ThongBao.HienThiLoi(this, loi);
+            }
         }
         private void buttonKhoa_Click(object sender, EventArgs e)
         {
-            var t = DangChon; if (t == null) return;
-            if (MessageBox.Show(this, (t.DangHoatDong ? "Khóa " : "Mở khóa ") + t.TenDangNhap + "?", "Xác nhận", MessageBoxButtons.YesNo) != DialogResult.Yes) return;
-            ThongBao.ThucHien(this, () => { bll.DatHoatDong(t.MaTaiKhoan, !t.DangHoatDong); TaiLai(); });
+            TaiKhoanDTO taiKhoan = DangChon;
+            if (taiKhoan == null)
+                return;
+            if (MessageBox.Show(this, (taiKhoan.DangHoatDong ? "Khóa " : "Mở khóa ") + taiKhoan.TenDangNhap + "?", "Xác nhận", MessageBoxButtons.YesNo) != DialogResult.Yes)
+                return;
+            try
+            {
+                taiKhoanBLL.DatHoatDong(taiKhoan.MaTaiKhoan, !taiKhoan.DangHoatDong);
+                TaiLai();
+            }
+            catch (Exception loi)
+            {
+                ThongBao.HienThiLoi(this, loi);
+            }
         }
         private void buttonDatLai_Click(object sender, EventArgs e)
         {
-            var t = DangChon; if (t == null) return;
-            if (MessageBox.Show(this, "Đã xác minh yêu cầu của " + t.TenDangNhap + " và đặt lại mật khẩu?", "Xác nhận", MessageBoxButtons.YesNo) != DialogResult.Yes) return;
-            ThongBao.ThucHien(this, () => { string tam = bll.DatLaiMatKhau(t.MaTaiKhoan); TaiLai(); MessageBox.Show(this, "Mật khẩu tạm (chỉ hiện lần này):\n" + tam); });
+            TaiKhoanDTO taiKhoan = DangChon;
+            if (taiKhoan == null)
+                return;
+            if (MessageBox.Show(this, "Đã xác minh yêu cầu của " + taiKhoan.TenDangNhap + " và đặt lại mật khẩu?", "Xác nhận", MessageBoxButtons.YesNo) != DialogResult.Yes)
+                return;
+            try
+            {
+                string matKhauTam = taiKhoanBLL.DatLaiMatKhau(taiKhoan.MaTaiKhoan);
+                TaiLai();
+                MessageBox.Show(this, "Mật khẩu tạm (chỉ hiện lần này):\n" + matKhauTam);
+            }
+            catch (Exception loi)
+            {
+                ThongBao.HienThiLoi(this, loi);
+            }
         }
-        private void buttonTaiLai_Click(object sender, EventArgs e) { TaiLai(); }
+        private void buttonTaiLai_Click(object sender, EventArgs e)
+        {
+            TaiLai();
+        }
     }
 }

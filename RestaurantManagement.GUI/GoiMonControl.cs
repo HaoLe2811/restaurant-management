@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
-using System.Linq;
 using System.Windows.Forms;
 using RestaurantManagement.BLL;
 using RestaurantManagement.DTO;
@@ -10,123 +9,272 @@ namespace RestaurantManagement.GUI
 {
     public partial class GoiMonControl : UserControl
     {
-        private GoiMonBLL bll;
+        private GoiMonBLL goiMonBLL;
         private Dictionary<int, BindingList<ChiTietDonDTO>> cacLuot;
         private List<MonAnDTO> danhSachMon = new List<MonAnDTO>();
-        private DonGoiMonDTO don;
-        private BindingList<ChiTietDonDTO> luot;
-        public GoiMonControl() { InitializeComponent(); }
+        private DonGoiMonDTO donHienTai;
+        private BindingList<ChiTietDonDTO> luotChuaGui;
+        public GoiMonControl()
+        {
+            InitializeComponent();
+        }
         public GoiMonControl(PhienDangNhap phien, Dictionary<int, BindingList<ChiTietDonDTO>> cacLuot) : this()
         {
-            bll = new GoiMonBLL(phien); this.cacLuot = cacLuot;
-            ThongBao.ThucHien(this, () => { TaiDanhMuc(); });
+            goiMonBLL = new GoiMonBLL(phien);
+            this.cacLuot = cacLuot;
+            try
+            {
+                TaiDanhMuc();
+            }
+            catch (Exception loi)
+            {
+                ThongBao.HienThiLoi(this, loi);
+            }
             CapNhatNut();
         }
 
         private void TaiDanhMuc()
         {
-            int? maBan = (comboBan.SelectedItem as BanAnDTO)?.MaBan;
+            int maBan = 0;
+            BanAnDTO banDangChon = comboBan.SelectedItem as BanAnDTO;
+            if (banDangChon != null)
+            {
+                maBan = banDangChon.MaBan;
+            }
             comboBan.DisplayMember = "TenBan";
-            comboBan.DataSource = bll.LayBan();
-            if (maBan.HasValue)
-                foreach (BanAnDTO ban in comboBan.Items) if (ban.MaBan == maBan) { comboBan.SelectedItem = ban; break; }
-            danhSachMon = bll.LayMon();
+            comboBan.DataSource = goiMonBLL.LayBan();
+            foreach (BanAnDTO ban in comboBan.Items)
+            {
+                if (ban.MaBan == maBan)
+                {
+                    comboBan.SelectedItem = ban;
+                    break;
+                }
+            }
+            danhSachMon = goiMonBLL.LayMon();
             string nhom = comboNhom.SelectedItem as string;
-            comboNhom.Items.Clear(); comboNhom.Items.Add("Tất cả nhóm");
-            foreach (string ten in danhSachMon.Select(m => m.TenNhom).Distinct()) comboNhom.Items.Add(ten);
-            comboNhom.SelectedItem = nhom != null && comboNhom.Items.Contains(nhom) ? nhom : "Tất cả nhóm";
+            comboNhom.Items.Clear();
+            comboNhom.Items.Add("Tất cả nhóm");
+            foreach (MonAnDTO mon in danhSachMon)
+            {
+                if (!comboNhom.Items.Contains(mon.TenNhom))
+                {
+                    comboNhom.Items.Add(mon.TenNhom);
+                }
+            }
+            comboNhom.SelectedIndex = 0;
+            if (nhom != null && comboNhom.Items.Contains(nhom))
+            {
+                comboNhom.SelectedItem = nhom;
+            }
             LocMon();
         }
 
         private void buttonMoDon_Click(object sender, EventArgs e)
         {
-            var ban = comboBan.SelectedItem as BanAnDTO;
-            if (ban == null) { MessageBox.Show(this, "Chưa có bàn Đang phục vụ. Hãy bố trí khách tại màn hình Bàn ăn trước."); return; }
-            ThongBao.ThucHien(this, () =>
+            BanAnDTO ban = comboBan.SelectedItem as BanAnDTO;
+            if (ban == null)
             {
-                var moi = bll.MoDon(ban.MaBan);
-                don = moi;
-                if (!cacLuot.TryGetValue(don.MaDon, out luot))
-                { luot = new BindingList<ChiTietDonDTO>(); cacLuot.Add(don.MaDon, luot); }
-                gridLuot.DataSource = luot;
+                MessageBox.Show(this, "Chưa có bàn Đang phục vụ. Hãy bố trí khách tại màn hình Bàn ăn trước.");
+                return;
+            }
+            try
+            {
+                donHienTai = goiMonBLL.MoDon(ban.MaBan);
+                // Mỗi mã đơn có một danh sách món chưa gửi riêng.
+                if (!cacLuot.ContainsKey(donHienTai.MaDon))
+                {
+                    cacLuot.Add(donHienTai.MaDon, new BindingList<ChiTietDonDTO>());
+                }
+                luotChuaGui = cacLuot[donHienTai.MaDon];
+                gridLuot.DataSource = luotChuaGui;
                 TaiChiTiet();
-            });
+            }
+            catch (Exception loi)
+            {
+                ThongBao.HienThiLoi(this, loi);
+            }
         }
 
         private void TaiChiTiet()
         {
-            if (don == null) return;
-            don = bll.LayDon(don.MaDon);
-            var ds = bll.LayChiTiet(don.MaDon);
-            gridChiTiet.DataSource = ds;
-            labelDon.Text = "Đơn " + don.MaDon + " - " + don.TenBan + (don.ThoiDiemDong.HasValue ? " (Đã đóng)" : " (Đang mở)");
-            labelTong.Text = "Tạm tính đã gửi: " + bll.TongTamTinh(ds).ToString("N0") + " đ";
+            if (donHienTai == null)
+                return;
+            donHienTai = goiMonBLL.LayDon(donHienTai.MaDon);
+            List<ChiTietDonDTO> danhSachChiTiet = goiMonBLL.LayChiTiet(donHienTai.MaDon);
+            gridChiTiet.DataSource = danhSachChiTiet;
+            string trangThaiDon = "Đang mở";
+            if (donHienTai.ThoiDiemDong.HasValue)
+            {
+                trangThaiDon = "Đã đóng";
+            }
+            labelDon.Text = "Đơn " + donHienTai.MaDon + " - " + donHienTai.TenBan + " (" + trangThaiDon + ")";
+            labelTong.Text = "Tạm tính đã gửi: " + goiMonBLL.TongTamTinh(danhSachChiTiet).ToString("N0") + " đ";
             CapNhatNut();
+        }
+
+        private ChiTietDonDTO LayDongDaGui()
+        {
+            if (gridChiTiet.CurrentRow == null)
+            {
+                return null;
+            }
+            return gridChiTiet.CurrentRow.DataBoundItem as ChiTietDonDTO;
+        }
+
+        private MonAnDTO LayMonDangChon()
+        {
+            if (gridMon.CurrentRow == null)
+            {
+                return null;
+            }
+            return gridMon.CurrentRow.DataBoundItem as MonAnDTO;
         }
 
         private void CapNhatNut()
         {
-            bool mo = don != null && !don.ThoiDiemDong.HasValue;
-            buttonThem.Enabled = buttonBo.Enabled = buttonGui.Enabled = mo;
-            var ct = gridChiTiet.CurrentRow?.DataBoundItem as ChiTietDonDTO;
-            buttonSua.Enabled = buttonHuy.Enabled = mo && ct != null && ct.TrangThaiMon == "Đã gửi bếp";
-            buttonPhucVu.Enabled = mo && ct != null && ct.TrangThaiMon == "Sẵn sàng phục vụ";
+            bool donDangMo = donHienTai != null && !donHienTai.ThoiDiemDong.HasValue;
+            buttonThem.Enabled = donDangMo;
+            buttonBo.Enabled = donDangMo;
+            buttonGui.Enabled = donDangMo;
+            ChiTietDonDTO chiTiet = LayDongDaGui();
+            buttonSua.Enabled = buttonHuy.Enabled = donDangMo && chiTiet != null && chiTiet.TrangThaiMon == "Đã gửi bếp";
+            buttonPhucVu.Enabled = donDangMo && chiTiet != null && chiTiet.TrangThaiMon == "Sẵn sàng phục vụ";
         }
 
         private void LocMon()
         {
             string nhom = comboNhom.SelectedItem as string;
-            gridMon.DataSource = danhSachMon.Where(m => (nhom == null || nhom == "Tất cả nhóm" || m.TenNhom == nhom)
-                && m.TenMon.IndexOf(textTim.Text.Trim(), StringComparison.CurrentCultureIgnoreCase) >= 0).ToList();
+            List<MonAnDTO> ketQua = new List<MonAnDTO>();
+            foreach (MonAnDTO mon in danhSachMon)
+            {
+                bool dungNhom = nhom == null || nhom == "Tất cả nhóm" || mon.TenNhom == nhom;
+                bool dungTen = mon.TenMon.IndexOf(textTim.Text.Trim(), StringComparison.CurrentCultureIgnoreCase) >= 0;
+                if (dungNhom && dungTen)
+                {
+                    ketQua.Add(mon);
+                }
+            }
+            gridMon.DataSource = ketQua;
         }
-        private void textTim_TextChanged(object sender, EventArgs e) { LocMon(); }
-        private void comboNhom_SelectedIndexChanged(object sender, EventArgs e) { LocMon(); }
-        private void gridChiTiet_SelectionChanged(object sender, EventArgs e) { CapNhatNut(); }
+        private void textTim_TextChanged(object sender, EventArgs e)
+        {
+            LocMon();
+        }
+        private void comboNhom_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            LocMon();
+        }
+        private void gridChiTiet_SelectionChanged(object sender, EventArgs e)
+        {
+            CapNhatNut();
+        }
         private void buttonThem_Click(object sender, EventArgs e)
         {
-            var mon = gridMon.CurrentRow?.DataBoundItem as MonAnDTO;
-            if (don == null || don.ThoiDiemDong.HasValue || mon == null) return;
-            if (mon.TinhTrangBan != "Đang bán") { MessageBox.Show(this, "Món này hiện " + mon.TinhTrangBan + ". Hãy chọn món khác."); return; }
-            luot.Add(new ChiTietDonDTO { MaMon = mon.MaMon, TenMon = mon.TenMon, SoLuong = (int)numericSoLuong.Value,
-                DonGiaLucGoi = mon.GiaBan, GhiChu = textGhiChu.Text.Trim(), TrangThaiMon = "Chưa gửi" });
+            MonAnDTO mon = LayMonDangChon();
+            if (donHienTai == null || donHienTai.ThoiDiemDong.HasValue || mon == null)
+                return;
+            if (mon.TinhTrangBan != "Đang bán")
+            {
+                MessageBox.Show(this, "Món này hiện " + mon.TinhTrangBan + ". Hãy chọn món khác.");
+                return;
+            }
+            luotChuaGui.Add(new ChiTietDonDTO
+            {
+                MaMon = mon.MaMon,
+                TenMon = mon.TenMon,
+                SoLuong = (int)numericSoLuong.Value,
+                DonGiaLucGoi = mon.GiaBan,
+                GhiChu = textGhiChu.Text.Trim(),
+                TrangThaiMon = "Chưa gửi"
+            });
             textGhiChu.Clear();
         }
         private void buttonBo_Click(object sender, EventArgs e)
         {
-            var dong = gridLuot.CurrentRow?.DataBoundItem as ChiTietDonDTO;
-            if (dong != null) luot.Remove(dong);
+            if (gridLuot.CurrentRow == null)
+            {
+                return;
+            }
+            ChiTietDonDTO dong = gridLuot.CurrentRow.DataBoundItem as ChiTietDonDTO;
+            if (dong != null)
+                luotChuaGui.Remove(dong);
         }
+        // Gửi thành công mới xóa danh sách tạm và đọc lại những dòng đã lưu trong SQL.
         private void buttonGui_Click(object sender, EventArgs e)
         {
-            if (don == null) return;
-            ThongBao.ThucHien(this, () =>
+            if (donHienTai == null)
+                return;
+            try
             {
-                bll.GuiBep(don.MaDon, luot.ToList());
-                luot.Clear();
+                goiMonBLL.GuiBep(donHienTai.MaDon, new List<ChiTietDonDTO>(luotChuaGui));
+                luotChuaGui.Clear();
                 TaiChiTiet();
                 MessageBox.Show(this, "Đã gửi lượt gọi xuống bếp.");
-            });
+            }
+            catch (Exception loi)
+            {
+                ThongBao.HienThiLoi(this, loi);
+            }
         }
         private void buttonSua_Click(object sender, EventArgs e)
         {
-            var ct = gridChiTiet.CurrentRow?.DataBoundItem as ChiTietDonDTO;
-            if (don == null || ct == null) return;
-            ThongBao.ThucHien(this, () => { bll.SuaSoLuong(don.MaDon, ct.MaChiTiet, (int)numericSua.Value); TaiChiTiet(); });
+            ChiTietDonDTO chiTiet = LayDongDaGui();
+            if (donHienTai == null || chiTiet == null)
+                return;
+            try
+            {
+                goiMonBLL.SuaSoLuong(donHienTai.MaDon, chiTiet.MaChiTiet, (int)numericSua.Value);
+                TaiChiTiet();
+            }
+            catch (Exception loi)
+            {
+                ThongBao.HienThiLoi(this, loi);
+            }
         }
         private void buttonHuy_Click(object sender, EventArgs e)
         {
-            var ct = gridChiTiet.CurrentRow?.DataBoundItem as ChiTietDonDTO;
-            if (don == null || ct == null) return;
-            if (MessageBox.Show(this, "Hủy món " + ct.TenMon + "?", "Xác nhận", MessageBoxButtons.YesNo) != DialogResult.Yes) return;
-            ThongBao.ThucHien(this, () => { bll.HuyMon(don.MaDon, ct.MaChiTiet); TaiChiTiet(); });
+            ChiTietDonDTO chiTiet = LayDongDaGui();
+            if (donHienTai == null || chiTiet == null)
+                return;
+            if (MessageBox.Show(this, "Hủy món " + chiTiet.TenMon + "?", "Xác nhận", MessageBoxButtons.YesNo) != DialogResult.Yes)
+                return;
+            try
+            {
+                goiMonBLL.HuyMon(donHienTai.MaDon, chiTiet.MaChiTiet);
+                TaiChiTiet();
+            }
+            catch (Exception loi)
+            {
+                ThongBao.HienThiLoi(this, loi);
+            }
         }
         private void buttonPhucVu_Click(object sender, EventArgs e)
         {
-            var ct = gridChiTiet.CurrentRow?.DataBoundItem as ChiTietDonDTO;
-            if (don == null || ct == null) return;
-            ThongBao.ThucHien(this, () => { bll.XacNhanPhucVu(don.MaDon, ct.MaChiTiet); TaiChiTiet(); });
+            ChiTietDonDTO chiTiet = LayDongDaGui();
+            if (donHienTai == null || chiTiet == null)
+                return;
+            try
+            {
+                goiMonBLL.XacNhanPhucVu(donHienTai.MaDon, chiTiet.MaChiTiet);
+                TaiChiTiet();
+            }
+            catch (Exception loi)
+            {
+                ThongBao.HienThiLoi(this, loi);
+            }
         }
         private void buttonTaiLai_Click(object sender, EventArgs e)
-        { ThongBao.ThucHien(this, () => { TaiDanhMuc(); TaiChiTiet(); }); }
+        {
+            try
+            {
+                TaiDanhMuc();
+                TaiChiTiet();
+            }
+            catch (Exception loi)
+            {
+                ThongBao.HienThiLoi(this, loi);
+            }
+        }
     }
 }

@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Drawing;
@@ -13,7 +14,10 @@ namespace RestaurantManagement.GUI
         private DatBanBLL datBan;
         private PhienDangNhap phien;
         private readonly Dictionary<int, BindingList<ChiTietDonDTO>> cacLuot = new Dictionary<int, BindingList<ChiTietDonDTO>>();
-        public static bool YeuCauDangNhapLai { get; private set; }
+        public static bool YeuCauDangNhapLai
+        {
+            get; private set;
+        }
         private List<BanAnDTO> danhSachBan = new List<BanAnDTO>();
 
         public MainForm()
@@ -42,7 +46,8 @@ namespace RestaurantManagement.GUI
 
         private void buttonDatBan_Click(object sender, System.EventArgs e)
         {
-            if (!CoQuyen("Phục vụ")) return;
+            if (!CoQuyen("Phục vụ"))
+                return;
             var trangDatBan = new DatBanControl(datBan, danhSachBan);
             trangDatBan.Dock = DockStyle.Fill;
             DoiTrang("Đặt bàn", trangDatBan);
@@ -50,13 +55,15 @@ namespace RestaurantManagement.GUI
 
         private void buttonThucDon_Click(object sender, System.EventArgs e)
         {
-            if (!CoQuyen("Quản lý")) return;
+            if (!CoQuyen("Quản lý"))
+                return;
             HienThiTrangCho("Thực đơn");
         }
 
         private void buttonGoiMon_Click(object sender, System.EventArgs e)
         {
-            if (!CoQuyen("Phục vụ")) return;
+            if (!CoQuyen("Phục vụ"))
+                return;
             DoiTrang("Gọi món", new GoiMonControl(phien, cacLuot) { Dock = DockStyle.Fill });
         }
 
@@ -67,19 +74,22 @@ namespace RestaurantManagement.GUI
 
         private void buttonThanhToan_Click(object sender, System.EventArgs e)
         {
-            if (!CoQuyen("Thu ngân")) return;
+            if (!CoQuyen("Thu ngân"))
+                return;
             HienThiTrangCho("Thanh toán");
         }
 
         private void buttonBaoCao_Click(object sender, System.EventArgs e)
         {
-            if (!CoQuyen("Quản lý")) return;
+            if (!CoQuyen("Quản lý"))
+                return;
             HienThiTrangCho("Báo cáo");
         }
 
         private void buttonTaiKhoan_Click(object sender, System.EventArgs e)
         {
-            if (!CoQuyen("Quản lý")) return;
+            if (!CoQuyen("Quản lý"))
+                return;
             DoiTrang("Tài khoản", new TaiKhoanControl(phien) { Dock = DockStyle.Fill });
         }
 
@@ -109,7 +119,8 @@ namespace RestaurantManagement.GUI
 
         private void HienThiBanAn()
         {
-            if (!CoQuyen("Quản lý", "Phục vụ", "Thu ngân")) return;
+            if (!CoQuyen("Quản lý", "Phục vụ", "Thu ngân"))
+                return;
             string tenTrang = "Danh sách bàn ăn";
             try
             {
@@ -135,13 +146,27 @@ namespace RestaurantManagement.GUI
 
         private bool CoQuyen(params string[] vaiTro)
         {
-            bool duoc = false;
-            ThongBao.ThucHien(this, () => { phien.KiemTra(vaiTro); duoc = true; });
-            return duoc;
+            try
+            {
+                phien.KiemTra(vaiTro);
+                return true;
+            }
+            catch (Exception loi)
+            {
+                ThongBao.HienThiLoi(this, loi);
+                return false;
+            }
         }
         private void buttonDangXuat_Click(object sender, System.EventArgs e)
-        { phien.DangXuat(); YeuCauDangNhapLai = true; Close(); }
+        {
+            phien.DangXuat();
+            YeuCauDangNhapLai = true;
+            Close();
+        }
         private void buttonDoiMatKhau_Click(object sender, System.EventArgs e)
-        { using (var f = new DoiMatKhauForm(phien)) f.ShowDialog(this); }
+        {
+            using (var f = new DoiMatKhauForm(phien))
+                f.ShowDialog(this);
+        }
     }
 }
