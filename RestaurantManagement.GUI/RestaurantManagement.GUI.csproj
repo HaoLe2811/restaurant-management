@@ -64,6 +64,12 @@
     <Compile Include="DatBanControl.Designer.cs">
       <DependentUpon>DatBanControl.cs</DependentUpon>
     </Compile>
+    <Compile Include="ThucDonControl.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="ThucDonControl.Designer.cs">
+      <DependentUpon>ThucDonControl.cs</DependentUpon>
+    </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <EmbeddedResource Include="DatBanControl.resx">

@@ -48,6 +48,8 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="BanAnDTO.cs" />
+    <Compile Include="MonAnDTO.cs" />
+    <Compile Include="NhomMonDTO.cs" />
     <Compile Include="PhieuDatBanDTO.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>

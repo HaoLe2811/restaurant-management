@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Drawing;
 using System.Data.SqlClient;
 using System.Windows.Forms;
@@ -31,7 +31,9 @@ namespace RestaurantManagement.GUI
 
         private void buttonThucDon_Click(object sender, System.EventArgs e)
         {
-            HienThiTrangCho("Thực đơn");
+            var trangThucDon = new ThucDonControl();
+            trangThucDon.Dock = DockStyle.Fill;
+            DoiTrang("Thực đơn", trangThucDon);
         }
 
         private void buttonGoiMon_Click(object sender, System.EventArgs e)
@@ -85,7 +87,7 @@ namespace RestaurantManagement.GUI
 
         private void HienThiBanAn()
         {
-            string tenTrang = "Danh sách bàn ăn";
+            string tenTrang = "Quản lý bàn";
             try
             {
                 danhSachBan = new BanAnBLL().LayDanhSachBan();
@@ -98,7 +100,7 @@ namespace RestaurantManagement.GUI
                     "Kết nối SQL Server", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
 
-            var trangBanAn = new BanAnControl(danhSachBan);
+            var trangBanAn = new BanAnControl(danhSachBan, datBan);
             trangBanAn.Dock = DockStyle.Fill;
             DoiTrang(tenTrang, trangBanAn);
         }

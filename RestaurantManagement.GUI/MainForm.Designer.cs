@@ -1,4 +1,4 @@
-using System.Drawing;
+﻿using System.Drawing;
 using System.Windows.Forms;
 
 namespace RestaurantManagement.GUI
@@ -71,7 +71,7 @@ namespace RestaurantManagement.GUI
             this.buttonBanAn.Name = "buttonBanAn";
             this.buttonBanAn.Size = new System.Drawing.Size(181, 39);
             this.buttonBanAn.TabIndex = 0;
-            this.buttonBanAn.Text = "Bàn ăn";
+            this.buttonBanAn.Text = "Bàn";
             this.buttonBanAn.UseVisualStyleBackColor = true;
             // 
             // buttonDatBan
@@ -153,7 +153,7 @@ namespace RestaurantManagement.GUI
             this.textTieuDe.Name = "textTieuDe";
             this.textTieuDe.Size = new System.Drawing.Size(732, 58);
             this.textTieuDe.TabIndex = 1;
-            this.textTieuDe.Text = "Danh sách bàn ăn";
+            this.textTieuDe.Text = "Quản lý bàn";
             this.textTieuDe.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.textTieuDe.Click += new System.EventHandler(this.tieuDe_Click);
             // 
