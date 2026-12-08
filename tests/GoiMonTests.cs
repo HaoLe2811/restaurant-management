@@ -1,0 +1,130 @@
+using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data.SqlClient;
+using System.Linq;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+using RestaurantManagement.BLL;
+using RestaurantManagement.DAL;
+using RestaurantManagement.DTO;
+using RestaurantManagement.GUI;
+
+internal static class GoiMonTests
+{
+    private static int count;
+    private static void Dung(bool ok, string ten)
+    { if (!ok) throw new Exception("FAIL: " + ten); count++; Console.WriteLine("PASS: " + ten); }
+    private static void Chan(Action viec, string ten)
+    {
+        bool blocked = false;
+        try { viec(); }
+        catch (InvalidOperationException) { blocked = true; }
+        catch (UnauthorizedAccessException) { blocked = true; }
+        Dung(blocked, ten);
+    }
+    // Chỉ dùng cho fixture kiểm thử trên database có hậu tố Test, giả lập màn hình Bàn/Bếp/Thanh toán của nhóm.
+    private static object Sql(string sql, int ma = 0)
+    {
+        var cs = Environment.GetEnvironmentVariable("RESTAURANT_DB");
+        if (!new SqlConnectionStringBuilder(cs).InitialCatalog.StartsWith("RestaurantManagement_Test_"))
+            throw new Exception("Chỉ chạy fixture trên database thử riêng.");
+        using (var cn = new SqlConnection(cs))
+        using (var cmd = new SqlCommand(sql, cn))
+        { cmd.Parameters.AddWithValue("@ma", ma); cn.Open(); return cmd.ExecuteScalar(); }
+    }
+    private static ChiTietDonDTO Dong(int mon, int sl = 1)
+    { return new ChiTietDonDTO { MaMon = mon, SoLuong = sl, GhiChu = "ít cay", DonGiaLucGoi = 0 }; }
+
+    internal static int Run(PhienDangNhap admin, PhienDangNhap phucVu)
+    {
+        var bll = new GoiMonBLL(phucVu);
+        int ban = new BanAnDAL().LayDanhSachBan().First().MaBan;
+        var mon = bll.LayMon().First(m => m.TenMon == "Cơm gà");
+        Chan(() => bll.MoDon(ban), "Không mở đơn khi bàn còn Sẵn sàng");
+        Sql("UPDATE dbo.BanAn SET TrangThai=N'Đang phục vụ' WHERE MaBan=@ma", ban);
+        var tasks = Enumerable.Range(0, 6).Select(i => Task.Run(() => new GoiMonBLL(phucVu).MoDon(ban).MaDon)).ToArray();
+        Task.WaitAll(tasks);
+        int don = tasks[0].Result;
+        Dung(tasks.All(t => t.Result == don), "Sáu lượt mở đồng thời dùng cùng một đơn");
+        Dung(bll.LayDon(don).MaNguoiMoDon == phucVu.TaiKhoan.MaTaiKhoan, "Người mở đơn lấy từ phiên đăng nhập");
+        Chan(() => bll.GuiBep(don, new List<ChiTietDonDTO>()), "Chặn gửi lượt rỗng");
+        Chan(() => bll.GuiBep(don, new[] { Dong(mon.MaMon, 0) }), "Chặn số lượng bằng 0");
+        var ghiDai = Dong(mon.MaMon); ghiDai.GhiChu = new string('a', 251);
+        Chan(() => bll.GuiBep(don, new[] { ghiDai }), "Chặn ghi chú quá 250 ký tự");
+        Chan(() => bll.GuiBep(don, new[] { Dong(mon.MaMon), Dong(int.MaxValue) }), "Lỗi giữa lượt gửi được báo");
+        Dung(bll.LayChiTiet(don).Count == 0, "Transaction hoàn tác cả lượt khi một món không hợp lệ");
+        Sql("UPDATE dbo.MonAn SET TinhTrangBan=N'Tạm hết' WHERE MaMon=@ma", mon.MaMon);
+        Chan(() => bll.GuiBep(don, new[] { Dong(mon.MaMon) }), "Kiểm tra lại món Tạm hết tại lúc gửi");
+        Sql("UPDATE dbo.MonAn SET TinhTrangBan=N'Ngừng bán' WHERE MaMon=@ma", mon.MaMon);
+        Chan(() => bll.GuiBep(don, new[] { Dong(mon.MaMon) }), "Chặn món Ngừng bán");
+        Sql("UPDATE dbo.MonAn SET TinhTrangBan=N'Đang bán' WHERE MaMon=@ma", mon.MaMon);
+        bll.GuiBep(don, new[] { Dong(mon.MaMon, 2) });
+        var ct = bll.LayChiTiet(don).Single();
+        Dung(ct.DonGiaLucGoi == mon.GiaBan && ct.SoLuong == 2 && ct.TrangThaiMon == "Đã gửi bếp", "Lưu đúng số lượng, trạng thái và giá SQL thay vì giá từ GUI");
+        bll.SuaSoLuong(don, ct.MaChiTiet, 3);
+        Dung(bll.LayChiTiet(don).Single().SoLuong == 3, "Sửa số lượng khi chưa chế biến");
+        Sql("UPDATE dbo.MonAn SET GiaBan=70000 WHERE MaMon=@ma", mon.MaMon);
+        bll.GuiBep(don, new[] { Dong(mon.MaMon) });
+        var ds = bll.LayChiTiet(don);
+        Dung(ds.Count == 2 && ds[0].DonGiaLucGoi == mon.GiaBan && ds[1].DonGiaLucGoi == 70000, "Gọi thêm cùng đơn giữ giá cũ, lấy giá mới cho lượt mới");
+        int ctHuy = ds[1].MaChiTiet;
+        bll.HuyMon(don, ctHuy);
+        Dung(bll.LayChiTiet(don)[1].TrangThaiMon == "Đã hủy", "Hủy giữ lại dòng lịch sử");
+        Dung((int)Sql("SELECT COUNT(*) FROM dbo.ChiTietDon WHERE MaChiTiet=@ma AND ThoiDiemHuyHoacTuChoi IS NOT NULL", ctHuy) == 1, "Ghi thời điểm hủy phục vụ báo cáo");
+        Dung(bll.TongTamTinh(bll.LayChiTiet(don)) == 3 * mon.GiaBan, "Tổng tạm tính loại món hủy");
+        Sql("UPDATE dbo.ChiTietDon SET TrangThaiMon=N'Đang chế biến' WHERE MaChiTiet=@ma", ct.MaChiTiet);
+        Chan(() => bll.SuaSoLuong(don, ct.MaChiTiet, 4), "Không sửa khi bếp đã bắt đầu");
+        Chan(() => bll.HuyMon(don, ct.MaChiTiet), "Không hủy khi bếp đã bắt đầu");
+        Chan(() => bll.XacNhanPhucVu(don, ct.MaChiTiet), "Không xác nhận phục vụ khi chưa sẵn sàng");
+        Sql("UPDATE dbo.ChiTietDon SET TrangThaiMon=N'Sẵn sàng phục vụ' WHERE MaChiTiet=@ma", ct.MaChiTiet);
+        bll.XacNhanPhucVu(don, ct.MaChiTiet);
+        Dung(bll.LayChiTiet(don)[0].TrangThaiMon == "Đã phục vụ", "Xác nhận món đã mang ra bàn");
+        Chan(() => bll.XacNhanPhucVu(don, ct.MaChiTiet), "Không xác nhận phục vụ hai lần");
+        bll.GuiBep(don, new[] { Dong(mon.MaMon) });
+        int tuChoi = bll.LayChiTiet(don).Last().MaChiTiet;
+        Sql("UPDATE dbo.ChiTietDon SET TrangThaiMon=N'Bị từ chối',LyDoTuChoi=N'Hết nguyên liệu',ThoiDiemHuyHoacTuChoi=SYSDATETIME() WHERE MaChiTiet=@ma", tuChoi);
+        Dung(bll.LayChiTiet(don).Last().LyDoTuChoi == "Hết nguyên liệu" && bll.TongTamTinh(bll.LayChiTiet(don)) == 3 * mon.GiaBan, "Hiện lý do từ chối và loại khỏi tạm tính");
+        int ban2 = new BanAnDAL().LayDanhSachBan().Last().MaBan;
+        Sql("UPDATE dbo.BanAn SET TrangThai=N'Đang phục vụ' WHERE MaBan=@ma", ban2);
+        int don2 = bll.MoDon(ban2).MaDon;
+        Chan(() => bll.HuyMon(don2, ct.MaChiTiet), "Không cập nhật dòng của đơn khác");
+        // Giả lập hai thao tác cạnh tranh trên cùng dòng, cả hai đều phải có điều kiện trạng thái.
+        bll.GuiBep(don, new[] { Dong(mon.MaMon) });
+        int tranhChap = bll.LayChiTiet(don).Last().MaChiTiet;
+        var bep = Task.Run(() => Sql("UPDATE dbo.ChiTietDon SET TrangThaiMon=N'Đang chế biến' WHERE MaChiTiet=@ma AND TrangThaiMon=N'Đã gửi bếp'", tranhChap));
+        var huy = Task.Run(() => { try { bll.HuyMon(don, tranhChap); } catch (InvalidOperationException) { } });
+        Task.WaitAll(bep, huy);
+        string trangThai = bll.LayChiTiet(don).Last().TrangThaiMon;
+        Dung(trangThai == "Đang chế biến" || trangThai == "Đã hủy", "Bếp và hủy đồng thời không ghi đè trạng thái đã đổi");
+        var nhap = new Dictionary<int, BindingList<ChiTietDonDTO>>();
+        using (var trang = new GoiMonControl(phucVu, nhap))
+        using (var host = new Form())
+        {
+            host.ClientSize = new System.Drawing.Size(950, 770); trang.Dock = DockStyle.Fill; host.Controls.Add(trang);
+            host.Show(); Application.DoEvents();
+            ((Button)trang.Controls.Find("buttonMoDon", true)[0]).PerformClick(); Application.DoEvents();
+            ((Button)trang.Controls.Find("buttonThem", true)[0]).PerformClick();
+            Dung(nhap[don].Count == 1, "Thêm món bằng sự kiện giao diện vào lượt chưa gửi");
+            using (var anh = new System.Drawing.Bitmap(host.Width, host.Height))
+            { host.DrawToBitmap(anh, new System.Drawing.Rectangle(0, 0, host.Width, host.Height)); anh.Save("tests/order-preview.png"); }
+            Dung(((Label)trang.Controls.Find("labelDon", true)[0]).Text.Contains("Đơn"), "Mở trang Gọi món, chọn bàn và tải chi tiết thực tế");
+            host.Close();
+        }
+        using (var trang = new GoiMonControl(phucVu, nhap))
+        using (var host = new Form())
+        {
+            host.Controls.Add(trang); host.Show(); Application.DoEvents();
+            ((Button)trang.Controls.Find("buttonMoDon", true)[0]).PerformClick();
+            Dung(((DataGridView)trang.Controls.Find("gridLuot", true)[0]).Rows.Count == 1, "Quay lại trang vẫn giữ lượt chưa gửi của đúng đơn");
+            host.Close();
+        }
+        Sql("UPDATE dbo.DonGoiMon SET ThoiDiemDong=SYSDATETIME() WHERE MaDon=@ma", don);
+        Chan(() => bll.GuiBep(don, new[] { Dong(mon.MaMon) }), "Không gọi thêm vào đơn đã đóng");
+        Chan(() => bll.SuaSoLuong(don, ct.MaChiTiet, 1), "Không sửa đơn đã đóng");
+        Chan(() => bll.HuyMon(don, ctHuy), "Không hủy món của đơn đã đóng");
+        Chan(() => new GoiMonBLL(admin).MoDon(ban), "Quản lý không dùng quyền gọi món của Phục vụ");
+        Chan(() => new GoiMonBLL(null).LayMon(), "Không có phiên đăng nhập không đọc nghiệp vụ");
+        return count;
+    }
+}

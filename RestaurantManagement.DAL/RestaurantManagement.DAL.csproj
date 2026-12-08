@@ -51,4 +51,8 @@
     </ProjectReference>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
-<ItemGroup><Compile Include="KetNoi.cs" /><Compile Include="TaiKhoanDAL.cs" /></ItemGroup></Project>
+<ItemGroup><Compile Include="KetNoi.cs" /><Compile Include="TaiKhoanDAL.cs" /></ItemGroup>
+  <ItemGroup>
+    <Compile Include="GoiMonDAL.cs"></Compile>
+  </ItemGroup>
+</Project>

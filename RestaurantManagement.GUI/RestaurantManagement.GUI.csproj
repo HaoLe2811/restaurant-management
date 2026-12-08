@@ -105,4 +105,9 @@
     </ProjectReference>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
-<ItemGroup><Compile Include="ThongBao.cs"><SubType>Form</SubType></Compile><Compile Include="DangNhapForm.cs"><SubType>Form</SubType></Compile><Compile Include="DangNhapForm.Designer.cs"><DependentUpon>DangNhapForm.cs</DependentUpon></Compile><Compile Include="DoiMatKhauForm.cs"><SubType>Form</SubType></Compile><Compile Include="DoiMatKhauForm.Designer.cs"><DependentUpon>DoiMatKhauForm.cs</DependentUpon></Compile><Compile Include="TaiKhoanControl.cs"><SubType>UserControl</SubType></Compile><Compile Include="TaiKhoanControl.Designer.cs"><DependentUpon>TaiKhoanControl.cs</DependentUpon></Compile></ItemGroup></Project>
+<ItemGroup><Compile Include="ThongBao.cs"><SubType>Form</SubType></Compile><Compile Include="DangNhapForm.cs"><SubType>Form</SubType></Compile><Compile Include="DangNhapForm.Designer.cs"><DependentUpon>DangNhapForm.cs</DependentUpon></Compile><Compile Include="DoiMatKhauForm.cs"><SubType>Form</SubType></Compile><Compile Include="DoiMatKhauForm.Designer.cs"><DependentUpon>DoiMatKhauForm.cs</DependentUpon></Compile><Compile Include="TaiKhoanControl.cs"><SubType>UserControl</SubType></Compile><Compile Include="TaiKhoanControl.Designer.cs"><DependentUpon>TaiKhoanControl.cs</DependentUpon></Compile></ItemGroup>
+  <ItemGroup>
+    <Compile Include="GoiMonControl.cs"><SubType>UserControl</SubType></Compile>
+    <Compile Include="GoiMonControl.Designer.cs"><DependentUpon>GoiMonControl.cs</DependentUpon></Compile>
+  </ItemGroup>
+</Project>

@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Drawing;
 using System.Data.SqlClient;
 using System.Windows.Forms;
@@ -11,6 +12,7 @@ namespace RestaurantManagement.GUI
     {
         private DatBanBLL datBan;
         private PhienDangNhap phien;
+        private readonly Dictionary<int, BindingList<ChiTietDonDTO>> cacLuot = new Dictionary<int, BindingList<ChiTietDonDTO>>();
         public static bool YeuCauDangNhapLai { get; private set; }
         private List<BanAnDTO> danhSachBan = new List<BanAnDTO>();
 
@@ -55,7 +57,7 @@ namespace RestaurantManagement.GUI
         private void buttonGoiMon_Click(object sender, System.EventArgs e)
         {
             if (!CoQuyen("Phục vụ")) return;
-            HienThiTrangCho("Gọi món");
+            DoiTrang("Gọi món", new GoiMonControl(phien, cacLuot) { Dock = DockStyle.Fill });
         }
 
         private void buttonBep_Click(object sender, System.EventArgs e)

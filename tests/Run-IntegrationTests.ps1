@@ -29,6 +29,7 @@ $refs += "$out\RestaurantManagement.GUI.exe"
 $argsCsc = @('/nologo','/out:RestaurantManagement.GUI\bin\Debug\IntegrationTests.exe')
 $argsCsc += $refs | ForEach-Object { '/r:' + $_ }
 $argsCsc += 'tests\IntegrationTests.cs'
+$argsCsc += 'tests\GoiMonTests.cs'
 & "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe" @argsCsc
 if ($LASTEXITCODE -ne 0) { throw 'Test compile failed' }
 & "$out\IntegrationTests.exe"

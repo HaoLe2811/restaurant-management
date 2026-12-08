@@ -62,6 +62,7 @@ internal static class IntegrationTests
             form.Close();
             Dung(true, "Mở MainForm bằng tài khoản quản lý");
         }
+        soKiemTra += GoiMonTests.Run(admin, reset);
         admin.DangXuat();
         Chan(() => bll.LayDanhSach(), "Đăng xuất vô hiệu hóa phiên");
         // Kiểm tra giới hạn thử sai cuối cùng để không ảnh hưởng các kiểm tra khác.

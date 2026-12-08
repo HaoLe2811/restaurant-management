@@ -56,4 +56,8 @@
     </ProjectReference>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
-<ItemGroup><Compile Include="PhienDangNhap.cs" /><Compile Include="TaiKhoanBLL.cs" /></ItemGroup><ItemGroup><Reference Include="BCrypt.Net-Next"><HintPath>..\packages\BCrypt.Net-Next.4.0.3\lib\net20\BCrypt.Net-Next.dll</HintPath><Private>True</Private></Reference><None Include="packages.config" /></ItemGroup></Project>
+<ItemGroup><Compile Include="PhienDangNhap.cs" /><Compile Include="TaiKhoanBLL.cs" /></ItemGroup><ItemGroup><Reference Include="BCrypt.Net-Next"><HintPath>..\packages\BCrypt.Net-Next.4.0.3\lib\net20\BCrypt.Net-Next.dll</HintPath><Private>True</Private></Reference><None Include="packages.config" /></ItemGroup>
+  <ItemGroup>
+    <Compile Include="GoiMonBLL.cs"></Compile>
+  </ItemGroup>
+</Project>
