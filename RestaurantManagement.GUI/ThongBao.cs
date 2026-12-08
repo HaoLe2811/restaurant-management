@@ -6,19 +6,29 @@ namespace RestaurantManagement.GUI
 {
     internal static class ThongBao
     {
-        public static void ThucHien(IWin32Window chu, Action viec)
+        // GUI bắt lỗi bằng try/catch và gọi hàm này để hiện thông báo dễ hiểu.
+        public static void HienThiLoi(IWin32Window chu, Exception loi)
         {
-            try { viec(); }
-            catch (SqlException ex)
+            SqlException loiSql = loi as SqlException;
+            if (loiSql != null)
             {
-                string noiDung = ex.Number == 2601 || ex.Number == 2627
-                    ? "Dữ liệu bị trùng. Hãy tải lại và kiểm tra tên đăng nhập hoặc đơn đang mở."
-                    : ex.Number >= 50000 ? ex.Message
-                    : "Không thực hiện được thao tác SQL Server. Kiểm tra kết nối RESTAURANT_DB và chạy script database trước khi thử lại.";
+                string noiDung;
+                if (loiSql.Number == 2601 || loiSql.Number == 2627)
+                {
+                    noiDung = "Dữ liệu bị trùng. Hãy tải lại và kiểm tra tên đăng nhập hoặc đơn đang mở.";
+                }
+                else if (loiSql.Number >= 50000)
+                {
+                    noiDung = loiSql.Message;
+                }
+                else
+                {
+                    noiDung = "Không thực hiện được thao tác SQL Server. Kiểm tra kết nối RESTAURANT_DB và chạy script database trước khi thử lại.";
+                }
                 MessageBox.Show(chu, noiDung, "SQL Server", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
             }
-            catch (UnauthorizedAccessException ex) { MessageBox.Show(chu, ex.Message, "Quyền truy cập"); }
-            catch (InvalidOperationException ex) { MessageBox.Show(chu, ex.Message, "Kiểm tra dữ liệu"); }
+            MessageBox.Show(chu, loi.Message, "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
         }
     }
 }

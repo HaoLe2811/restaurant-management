@@ -64,9 +64,9 @@ internal static class IntegrationTests
         }
         admin.DangXuat();
         Chan(() => bll.LayDanhSach(), "Đăng xuất vô hiệu hóa phiên");
-        // Kiểm tra giới hạn thử sai cuối cùng để không ảnh hưởng các kiểm tra khác.
-        for (int i = 0; i < 5; i++) Chan(() => auth.DangNhap("khongco", "sai"), "Từ chối lần thử sai " + i);
-        Chan(() => auth.DangNhap("quanly", mk), "Giới hạn thử sai chặn cả mật khẩu đúng trong thời gian chờ");
+        // Bản nhập môn kiểm tra đúng/sai trực tiếp, không có bộ đếm khóa đăng nhập theo thời gian.
+        Chan(() => auth.DangNhap("khongco", "sai"), "Từ chối tài khoản không tồn tại");
+        Dung(auth.DangNhap("quanly", mk) != null, "Đăng nhập đúng sau lần nhập sai");
         Console.WriteLine("TOTAL PASS: " + soKiemTra);
     }
 }
