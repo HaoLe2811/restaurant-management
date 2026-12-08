@@ -7,6 +7,9 @@ namespace RestaurantManagement.BLL
 {
     public class DatBanBLL
     {
+        private readonly PhienDangNhap phien;
+        public DatBanBLL() { }
+        public DatBanBLL(PhienDangNhap phien) { this.phien = phien; }
         private readonly BindingList<PhieuDatBanDTO> danhSachPhieu = new BindingList<PhieuDatBanDTO>();
 
         public BindingList<PhieuDatBanDTO> DanhSachPhieu
@@ -16,6 +19,8 @@ namespace RestaurantManagement.BLL
 
         public string DatBan(string tenKhach, string soDienThoai, DateTime gioHen, int soKhach, BanAnDTO ban)
         {
+            if (phien == null) return "Vui lòng đăng nhập.";
+            phien.KiemTra("Phục vụ");
             if (string.IsNullOrWhiteSpace(tenKhach) || string.IsNullOrWhiteSpace(soDienThoai))
                 return "Vui lòng nhập tên khách và số điện thoại.";
 

@@ -9,10 +9,8 @@ namespace RestaurantManagement.DAL
     {
         public List<BanAnDTO> LayDanhSachBan()
         {
-            string chuoiKetNoi = Environment.GetEnvironmentVariable("RESTAURANT_DB")
-                ?? @"Data Source=DESKTOP-N6KPR6K;Initial Catalog=RestaurantManagement;Integrated Security=True;TrustServerCertificate=True;Connect Timeout=3";
             var danhSach = new List<BanAnDTO>();
-            using (var ketNoi = new SqlConnection(chuoiKetNoi))
+            using (var ketNoi = KetNoi.Tao())
             using (var lenh = new SqlCommand("SELECT TenBan, SucChua, TrangThai FROM dbo.BanAn ORDER BY TenBan", ketNoi))
             {
                 ketNoi.Open();

@@ -5,6 +5,8 @@ namespace RestaurantManagement.GUI
 {
     partial class MainForm
     {
+        private Button buttonDangXuat;
+        private Button buttonDoiMatKhau;
         private Panel panelMenu;
         private Label textTenUngDung;
         private Label textTieuDe;
@@ -21,6 +23,22 @@ namespace RestaurantManagement.GUI
         private void InitializeComponent()
         {
             this.panelMenu = new System.Windows.Forms.Panel();
+            this.buttonDangXuat = new Button();
+            this.buttonDangXuat.Name = "buttonDangXuat";
+            this.buttonDangXuat.Text = "Đăng xuất";
+            this.buttonDangXuat.UseVisualStyleBackColor = true;
+            this.buttonDangXuat.Location = new Point(16, 468);
+            this.buttonDangXuat.Size = new Size(181, 39);
+            this.buttonDangXuat.Click += new System.EventHandler(this.buttonDangXuat_Click);
+            this.panelMenu.Controls.Add(this.buttonDangXuat);
+            this.buttonDoiMatKhau = new Button();
+            this.buttonDoiMatKhau.Name = "buttonDoiMatKhau";
+            this.buttonDoiMatKhau.Text = "Đổi mật khẩu";
+            this.buttonDoiMatKhau.UseVisualStyleBackColor = true;
+            this.buttonDoiMatKhau.Location = new Point(16, 420);
+            this.buttonDoiMatKhau.Size = new Size(181, 39);
+            this.buttonDoiMatKhau.Click += new System.EventHandler(this.buttonDoiMatKhau_Click);
+            this.panelMenu.Controls.Add(this.buttonDoiMatKhau);
             this.textTenUngDung = new System.Windows.Forms.Label();
             this.buttonBanAn = new System.Windows.Forms.Button();
             this.buttonDatBan = new System.Windows.Forms.Button();
