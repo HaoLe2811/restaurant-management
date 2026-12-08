@@ -54,5 +54,10 @@ namespace RestaurantManagement.GUI
         {
             MessageBox.Show(this, "Liên hệ Quản lý để xác minh và đặt lại mật khẩu. Sau đó đăng nhập bằng mật khẩu tạm và đổi mật khẩu.");
         }
+
+        private void DangNhapForm_Load(object sender, EventArgs e)
+        {
+
+        }
     }
 }

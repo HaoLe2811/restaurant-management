@@ -1,0 +1,163 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Drawing;
+using System.Globalization;
+using System.Windows.Forms;
+using RestaurantManagement.BLL;
+using RestaurantManagement.DTO;
+using QRCoder;
+
+namespace RestaurantManagement.GUI
+{
+    public partial class ThanhToanControl : UserControl
+    {
+        private ThanhToanBLL bll;
+        private HoaDonDTO hoaDon;
+        private GiaoDichThanhToanDTO giaoDich;
+        private bool dangXuLy;
+        private bool dangTai;
+        public ThanhToanControl() { InitializeComponent(); }
+        public ThanhToanControl(int maTaiKhoan) : this()
+        {
+            bll = new ThanhToanBLL(maTaiKhoan);
+            try
+            {
+                checkCong.Checked = CongThanhToanMoPhong.DangHoatDong;
+                string vaiTro = bll.VaiTro;
+                if (vaiTro != "Thu ngân") tabChinh.TabPages.Remove(tabThanhToan);
+                if (vaiTro != "Quản lý") tabChinh.TabPages.Remove(tabCaiDat);
+                if (!ThanhToanBLL.CheDoDemo || vaiTro != "Thu ngân") tabChinh.TabPages.Remove(tabMoPhong);
+                if (vaiTro != "Thu ngân" && vaiTro != "Quản lý") { tabChinh.Enabled = false; BaoLoi(new InvalidOperationException("Chưa có tài khoản Thu ngân hoặc Quản lý. Xem HUONG_DAN_THANH_TOAN.md.")); return; }
+                dateTu.Value = DateTime.Today.AddDays(-7);
+                dateDen.Value = DateTime.Today;
+                if (vaiTro == "Thu ngân") { TaiDanhSach(); timerGiaoDich.Start(); }
+                else { numericHanQR.Value = bll.LayHanQR(); TaiLichSu(); }
+            }
+            catch (Exception ex) { BaoLoi(ex); }
+        }
+        private void BaoLoi(Exception ex)
+        {
+            if (!IsDisposed) MessageBox.Show(ex.Message, "Thanh toán", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+        }
+        private string Tien(decimal n) { return n.ToString("#,##0.##", CultureInfo.GetCultureInfo("vi-VN")) + " đ"; }
+        private void TaiDanhSach()
+        {
+            dangTai = true;
+            try { comboBan.DisplayMember = "HienThi"; comboBan.DataSource = bll.LayDonDangMo(); comboBan.SelectedIndex = -1; }
+            finally { dangTai = false; }
+            hoaDon = null; giaoDich = null; HienThiHoaDon();
+        }
+        private void TaiHoaDon()
+        {
+            var don = comboBan.SelectedItem as DonThanhToanDTO;
+            hoaDon = null; giaoDich = null; HienThiHoaDon();
+            if (don == null) return;
+            hoaDon = bll.MoHoaDon(don.MaDon);
+            giaoDich = bll.LayGiaoDichMo(hoaDon);
+            if (giaoDich != null) textMaMoPhong.Text = giaoDich.MaGiaoDich.ToString();
+            numericTien.Value = 0; checkTraCoc.Checked = false; HienThiHoaDon();
+        }
+        private void HienThiHoaDon()
+        {
+            gridMon.DataSource = hoaDon == null ? null : hoaDon.DanhSachMon;
+            textHoaDon.Text = hoaDon == null ? "Chọn bàn đang phục vụ." : (hoaDon.MaHoaDon == 0 ? "Chưa đủ điều kiện chốt hóa đơn" : "Hóa đơn #" + hoaDon.MaHoaDon + " - " + hoaDon.TrangThai);
+            textTong.Text = Tien(hoaDon == null ? 0 : hoaDon.TongTien);
+            textCoc.Text = Tien(hoaDon == null ? 0 : hoaDon.TienCoc);
+            textCanThu.Text = Tien(hoaDon == null ? 0 : hoaDon.CanThu);
+            checkTraCoc.Text = "Đã trả cọc dư: " + Tien(hoaDon == null ? 0 : hoaDon.CocDu);
+            checkTraCoc.Visible = hoaDon != null && hoaDon.CocDu > 0;
+            textGiaoDich.Text = giaoDich == null ? "Chưa có giao dịch ví đang chờ." : "Mã: " + giaoDich.MaGiaoDich + "\nHạn: " + giaoDich.HetHan.ToString("HH:mm:ss dd/MM") + " - " + giaoDich.TrangThai;
+            if (pictureQR.Image != null) { var cu = pictureQR.Image; pictureQR.Image = null; cu.Dispose(); }
+            if (giaoDich != null)
+            {
+                string payload = "RESTAURANT-DEMO|" + giaoDich.MaGiaoDich.ToString("D") + "|" + giaoDich.SoTien.ToString("F2", CultureInfo.InvariantCulture);
+                using (var gen = new QRCodeGenerator())
+                using (var data = gen.CreateQrCode(payload, QRCodeGenerator.ECCLevel.M))
+                using (var qr = new QRCode(data)) pictureQR.Image = qr.GetGraphic(5);
+            }
+            CapNhatNut();
+        }
+        private void CapNhatNut()
+        {
+            bool hopLe = !dangXuLy && hoaDon != null && hoaDon.MaHoaDon > 0;
+            comboBan.Enabled = !dangXuLy; buttonTai.Enabled = !dangXuLy;
+            buttonTienMat.Enabled = hopLe && giaoDich == null;
+            buttonTaoQR.Enabled = hopLe && giaoDich == null && hoaDon.CanThu > 0 && ThanhToanBLL.CheDoDemo;
+            buttonKiemTra.Enabled = hopLe && giaoDich != null;
+            numericTien.Enabled = hopLe && giaoDich == null && hoaDon.CanThu > 0;
+            checkTraCoc.Enabled = hopLe && giaoDich == null;
+            textThua.Text = Tien(bll == null ? 0 : bll.TinhTienThua(hoaDon, numericTien.Value));
+        }
+        private void comboBan_SelectedIndexChanged(object sender, EventArgs e) { if (bll == null || dangTai || dangXuLy) return; try { TaiHoaDon(); } catch (Exception ex) { BaoLoi(ex); } }
+        private void buttonTai_Click(object sender, EventArgs e) { try { var don = comboBan.SelectedItem as DonThanhToanDTO; TaiDanhSach(); if (don != null) { foreach (DonThanhToanDTO d in comboBan.Items) if (d.MaDon == don.MaDon) { comboBan.SelectedItem = d; break; } } } catch (Exception ex) { BaoLoi(ex); } }
+        private void numericTien_ValueChanged(object sender, EventArgs e) { CapNhatNut(); }
+        private void buttonTienMat_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                if (hoaDon == null) return;
+                decimal tien = hoaDon.CanThu == 0 ? 0 : numericTien.Value;
+                if (MessageBox.Show("Xác nhận đã nhận đủ tiền và trả lại tiền thừa/cọc dư (nếu có)?", "Xác nhận", MessageBoxButtons.YesNo) != DialogResult.Yes) return;
+                int ma = bll.ThanhToanTienMat(hoaDon, tien, checkTraCoc.Checked);
+                MessageBox.Show("Đã thanh toán hóa đơn #" + ma + ". Bàn chuyển sang Chờ dọn."); TaiDanhSach();
+            }
+            catch (Exception ex) { BaoLoi(ex); }
+        }
+        private async void buttonTaoQR_Click(object sender, EventArgs e)
+        {
+            if (dangXuLy) return;
+            dangXuLy = true; CapNhatNut();
+            try { giaoDich = await bll.TaoGiaoDichAsync(hoaDon); if (!IsDisposed) { textMaMoPhong.Text = giaoDich.MaGiaoDich.ToString(); HienThiHoaDon(); } }
+            catch (Exception ex) { BaoLoi(ex); }
+            finally { dangXuLy = false; if (!IsDisposed) CapNhatNut(); }
+        }
+        private async System.Threading.Tasks.Task KiemTraAsync(bool hienLoi)
+        {
+            if (dangXuLy || giaoDich == null || IsDisposed) return;
+            if (!hienLoi && !CongThanhToanMoPhong.DangHoatDong) return;
+            dangXuLy = true; CapNhatNut();
+            try
+            {
+                var kq = await bll.KiemTraGiaoDichAsync(hoaDon, giaoDich.MaGiaoDich);
+                if (IsDisposed) return;
+                if (kq.TrangThai == "Thành công") { MessageBox.Show("Giao dịch mô phỏng thành công. Hóa đơn đã đóng."); TaiDanhSach(); }
+                else if (kq.TrangThai != "Đang chờ") { giaoDich = null; HienThiHoaDon(); textGiaoDich.Text = "Giao dịch " + kq.TrangThai + ". Có thể tạo QR mới hoặc thu tiền mặt."; }
+                else if (hienLoi) MessageBox.Show("Giao dịch vẫn đang chờ, chưa được ghi nhận thanh toán.");
+            }
+            catch (Exception ex) { if (hienLoi) BaoLoi(ex); else if (!IsDisposed) textGiaoDich.Text = "Chưa xác nhận được: " + ex.Message; }
+            finally { dangXuLy = false; if (!IsDisposed) CapNhatNut(); }
+        }
+        private async void buttonKiemTra_Click(object sender, EventArgs e) { await KiemTraAsync(true); }
+        private async void timerGiaoDich_Tick(object sender, EventArgs e) { await KiemTraAsync(false); }
+        private void checkCong_CheckedChanged(object sender, EventArgs e) { CongThanhToanMoPhong.DangHoatDong = checkCong.Checked; }
+        private void GuiKetQua(string kq)
+        {
+            try
+            {
+                Guid id;
+                if (!Guid.TryParse(textMaMoPhong.Text, out id)) throw new InvalidOperationException("Nhập mã giao dịch mô phỏng hợp lệ.");
+                var gd = CongThanhToanMoPhong.DocKetQua(id, kq);
+                textKetQuaMoPhong.Text = "Cổng ghi nhận: " + gd.TrangThai + " - " + Tien(gd.SoTien);
+            }
+            catch (Exception ex) { BaoLoi(ex); }
+        }
+        private void buttonMoPhongThanhCong_Click(object sender, EventArgs e) { GuiKetQua("Thành công"); }
+        private void buttonMoPhongThatBai_Click(object sender, EventArgs e) { GuiKetQua("Thất bại"); }
+        private void TaiLichSu()
+        {
+            int ma; int? tim = null;
+            if (!string.IsNullOrWhiteSpace(textTimMa.Text)) { if (!int.TryParse(textTimMa.Text, out ma) || ma <= 0) throw new InvalidOperationException("Mã hóa đơn phải là số nguyên dương."); tim = ma; }
+            gridLichSu.DataSource = bll.LichSu(dateTu.Value, dateDen.Value, tim);
+            HienThiChiTietLichSu();
+        }
+        private void buttonTim_Click(object sender, EventArgs e) { try { TaiLichSu(); } catch (Exception ex) { BaoLoi(ex); } }
+        private void HienThiChiTietLichSu()
+        {
+            var h = gridLichSu.CurrentRow == null ? null : gridLichSu.CurrentRow.DataBoundItem as HoaDonDTO;
+            gridLichSuMon.DataSource = h == null ? null : h.DanhSachMon;
+            textChiTietLichSu.Text = h == null ? "Chưa chọn hóa đơn" : "#" + h.MaHoaDon + " | " + h.PhuongThuc + " | Cọc: " + Tien(h.TienCoc) + " | Thu thêm: " + Tien(h.TienKhachDua) + " | Trả cọc: " + Tien(h.TienTraCoc);
+        }
+        private void gridLichSu_SelectionChanged(object sender, EventArgs e) { HienThiChiTietLichSu(); }
+        private void buttonLuuCaiDat_Click(object sender, EventArgs e) { try { bll.CaiDatHanQR((int)numericHanQR.Value); MessageBox.Show("Đã lưu hạn QR cho giao dịch mới."); } catch (Exception ex) { BaoLoi(ex); } }
+    }
+}

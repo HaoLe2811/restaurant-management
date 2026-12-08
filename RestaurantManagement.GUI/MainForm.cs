@@ -38,7 +38,7 @@ namespace RestaurantManagement.GUI
             string vaiTro = phien.TaiKhoan.TenVaiTro;
             buttonDatBan.Visible = vaiTro == "Phục vụ";
             buttonGoiMon.Visible = vaiTro == "Phục vụ";
-            buttonThanhToan.Visible = vaiTro == "Thu ngân";
+            buttonThanhToan.Visible = vaiTro == "Thu ngân" || vaiTro == "Quản lý";
             buttonTaiKhoan.Visible = buttonBaoCao.Visible = buttonThucDon.Visible = vaiTro == "Quản lý";
             buttonBep.Visible = false;
             Text += " - " + phien.TaiKhoan.HoTen + " (" + vaiTro + ")";
@@ -74,9 +74,9 @@ namespace RestaurantManagement.GUI
 
         private void buttonThanhToan_Click(object sender, System.EventArgs e)
         {
-            if (!CoQuyen("Thu ngân"))
+            if (!CoQuyen("Thu ngân", "Quản lý"))
                 return;
-            HienThiTrangCho("Thanh toán");
+            DoiTrang("Thanh toán", new ThanhToanControl(phien.TaiKhoan.MaTaiKhoan) { Dock = DockStyle.Fill });
         }
 
         private void buttonBaoCao_Click(object sender, System.EventArgs e)

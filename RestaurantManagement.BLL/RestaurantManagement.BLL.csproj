@@ -1,4 +1,4 @@
-<?xml version='1.0' encoding='utf-8'?>
+﻿<?xml version='1.0' encoding='utf-8'?>
 <Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="15.0">
   <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
   <PropertyGroup>
@@ -60,5 +60,8 @@
 <ItemGroup><Compile Include="PhienDangNhap.cs" /><Compile Include="TaiKhoanBLL.cs" /></ItemGroup><ItemGroup><Reference Include="BCrypt.Net-Next"><HintPath>..\packages\BCrypt.Net-Next.4.0.3\lib\net20\BCrypt.Net-Next.dll</HintPath><Private>True</Private></Reference><None Include="packages.config" /></ItemGroup>
   <ItemGroup>
     <Compile Include="GoiMonBLL.cs"></Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="ThanhToanBLL.cs" />
   </ItemGroup>
 </Project>
