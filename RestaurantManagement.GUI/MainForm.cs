@@ -79,8 +79,7 @@ namespace RestaurantManagement.GUI
             if (!CoQuyen("Quản lý"))
                 return;
 
-            using (var bep = new BepForm(phien))
-                bep.ShowDialog(this);
+            DoiTrang("Bếp", new BepControl(phien) { Dock = DockStyle.Fill });
         }
 
         private void buttonThanhToan_Click(object sender, System.EventArgs e)

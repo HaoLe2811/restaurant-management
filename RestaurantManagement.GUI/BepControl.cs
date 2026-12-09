@@ -5,18 +5,18 @@ using RestaurantManagement.DTO;
 
 namespace RestaurantManagement.GUI
 {
-    public partial class BepForm : Form
+    public partial class BepControl : UserControl
     {
         private readonly BepBLL bep;
 
-        public BepForm()
+        public BepControl()
         {
             InitializeComponent();
             gridMon.AutoGenerateColumns = false;
             gridMon_SelectionChanged(this, EventArgs.Empty);
         }
 
-        public BepForm(PhienDangNhap phien) : this()
+        public BepControl(PhienDangNhap phien) : this()
         {
             bep = new BepBLL(phien);
         }
@@ -34,11 +34,11 @@ namespace RestaurantManagement.GUI
             {
                 gridMon.DataSource = bep.LayDanhSach();
                 gridMon.ClearSelection();
-                labelTieuDe.Text = "Bếp   •   " + gridMon.Rows.Count + " dòng món   •   Cập nhật lúc " + DateTime.Now.ToString("HH:mm:ss");
+                labelTieuDe.Text = gridMon.Rows.Count == 0 ? "Chưa có món cần chế biến" : gridMon.Rows.Count + " món cần xử lý";
             }
             catch (Exception loi)
             {
-                labelTieuDe.Text = "Bếp   •   Chưa tải được danh sách";
+                labelTieuDe.Text = "Chưa tải được danh sách món";
                 ThongBao.HienThiLoi(this, loi);
             }
         }
@@ -59,9 +59,10 @@ namespace RestaurantManagement.GUI
             textLyDo.Enabled = buttonTuChoi.Enabled = buttonBatDau.Enabled;
         }
 
-        private void BepForm_Shown(object sender, EventArgs e)
+        private void BepControl_Load(object sender, EventArgs e)
         {
-            TaiDanhSach();
+            if (bep != null)
+                TaiDanhSach();
         }
 
         private void buttonLamMoi_Click(object sender, EventArgs e)

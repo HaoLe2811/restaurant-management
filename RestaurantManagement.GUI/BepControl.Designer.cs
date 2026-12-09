@@ -1,6 +1,6 @@
 ﻿namespace RestaurantManagement.GUI
 {
-    partial class BepForm
+    partial class BepControl
     {
         private System.ComponentModel.IContainer components = null;
 
@@ -30,7 +30,7 @@
             this.SuspendLayout();
             this.gridMon.Name = "gridMon";
             this.gridMon.Location = new System.Drawing.Point(18, 64);
-            this.gridMon.Size = new System.Drawing.Size(942, 448);
+            this.gridMon.Size = new System.Drawing.Size(684, 400);
             this.gridMon.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
             this.gridMon.ReadOnly = true;
             this.gridMon.AllowUserToAddRows = false;
@@ -82,42 +82,43 @@
             this.cotGhiChu.DefaultCellStyle.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
             this.cotTenMon.DefaultCellStyle.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
             this.labelTieuDe.Name = "labelTieuDe";
-            this.labelTieuDe.Text = "Bếp";
+            this.labelTieuDe.Text = "Món cần chế biến";
             this.labelTieuDe.Location = new System.Drawing.Point(18, 20);
-            this.labelTieuDe.Size = new System.Drawing.Size(640, 38);
+            this.labelTieuDe.Size = new System.Drawing.Size(500, 38);
             this.buttonLamMoi.Name = "buttonLamMoi";
             this.buttonLamMoi.Text = "Làm mới";
-            this.buttonLamMoi.Location = new System.Drawing.Point(820, 12);
+            this.buttonLamMoi.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
+            this.buttonLamMoi.Location = new System.Drawing.Point(562, 12);
             this.buttonLamMoi.Size = new System.Drawing.Size(140, 38);
             this.buttonLamMoi.Click += new System.EventHandler(this.buttonLamMoi_Click);
             this.buttonBatDau.Name = "buttonBatDau";
             this.buttonBatDau.Text = "Bắt đầu chế biến";
-            this.buttonBatDau.Location = new System.Drawing.Point(18, 528);
+            this.buttonBatDau.Location = new System.Drawing.Point(18, 480);
             this.buttonBatDau.Size = new System.Drawing.Size(165, 38);
             this.buttonBatDau.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left;
             this.buttonBatDau.Enabled = false;
             this.buttonBatDau.Click += new System.EventHandler(this.buttonBatDau_Click);
             this.buttonHoanThanh.Name = "buttonHoanThanh";
             this.buttonHoanThanh.Text = "Hoàn thành";
-            this.buttonHoanThanh.Location = new System.Drawing.Point(193, 528);
+            this.buttonHoanThanh.Location = new System.Drawing.Point(193, 480);
             this.buttonHoanThanh.Size = new System.Drawing.Size(130, 38);
             this.buttonHoanThanh.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left;
             this.buttonHoanThanh.Enabled = false;
             this.buttonHoanThanh.Click += new System.EventHandler(this.buttonHoanThanh_Click);
             this.labelLyDo.Name = "labelLyDo";
             this.labelLyDo.Text = "Lý do từ chối";
-            this.labelLyDo.Location = new System.Drawing.Point(352, 535);
+            this.labelLyDo.Location = new System.Drawing.Point(18, 536);
             this.labelLyDo.Size = new System.Drawing.Size(120, 38);
             this.labelLyDo.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left;
             this.textLyDo.Name = "textLyDo";
             this.textLyDo.Text = "";
-            this.textLyDo.Location = new System.Drawing.Point(472, 532);
+            this.textLyDo.Location = new System.Drawing.Point(138, 532);
             this.textLyDo.Size = new System.Drawing.Size(350, 38);
             this.textLyDo.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left;
             this.textLyDo.Enabled = false;
             this.buttonTuChoi.Name = "buttonTuChoi";
             this.buttonTuChoi.Text = "Từ chối";
-            this.buttonTuChoi.Location = new System.Drawing.Point(832, 528);
+            this.buttonTuChoi.Location = new System.Drawing.Point(498, 528);
             this.buttonTuChoi.Size = new System.Drawing.Size(128, 38);
             this.buttonTuChoi.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left;
             this.buttonTuChoi.Enabled = false;
@@ -125,8 +126,7 @@
             this.textLyDo.MaxLength = 250;
             this.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
-            this.ClientSize = new System.Drawing.Size(978, 584);
-            this.MinimumSize = new System.Drawing.Size(996, 630);
+            this.Size = new System.Drawing.Size(720, 584);
             this.Font = new System.Drawing.Font("Segoe UI", 11F);
             this.Controls.Add(this.gridMon);
             this.Controls.Add(this.labelTieuDe);
@@ -136,10 +136,8 @@
             this.Controls.Add(this.labelLyDo);
             this.Controls.Add(this.textLyDo);
             this.Controls.Add(this.buttonTuChoi);
-            this.Name = "BepForm";
-            this.Text = "Bếp – Món cần chế biến";
-            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            this.Shown += new System.EventHandler(this.BepForm_Shown);
+            this.Name = "BepControl";
+            this.Load += new System.EventHandler(this.BepControl_Load);
             ((System.ComponentModel.ISupportInitialize)(this.gridMon)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
