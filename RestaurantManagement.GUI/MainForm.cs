@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Drawing;
@@ -101,13 +101,13 @@ namespace RestaurantManagement.GUI
             if (!CoQuyen("Quản lý", "Phục vụ", "Thu ngân"))
                 return;
 
-            using (var taiKhoan = new TaiKhoanForm(phien))
-            {
-                taiKhoan.ShowDialog(this);
-                if (!taiKhoan.YeuCauDangXuat)
-                    return;
-            }
+            var trang = new TaiKhoanCaNhanControl(phien) { Dock = DockStyle.Fill };
+            trang.YeuCauDangXuat += DangXuat;
+            DoiTrang("Tài khoản", trang);
+        }
 
+        private void DangXuat(object sender, EventArgs e)
+        {
             phien.DangXuat();
             YeuCauDangNhapLai = true;
             Close();
