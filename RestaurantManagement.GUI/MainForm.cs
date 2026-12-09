@@ -42,7 +42,6 @@ namespace RestaurantManagement.GUI
             buttonThanhToan.Visible = vaiTro == "Thu ngân" || vaiTro == "Quản lý";
             buttonTaiKhoan.Visible = buttonBaoCao.Visible = buttonThucDon.Visible = vaiTro == "Quản lý";
             buttonBep.Visible = vaiTro == "Quản lý";
-            buttonBep.Enabled = false;
             Text += " - " + phien.TaiKhoan.HoTen + " (" + vaiTro + ")";
         }
 
@@ -77,7 +76,11 @@ namespace RestaurantManagement.GUI
 
         private void buttonBep_Click(object sender, System.EventArgs e)
         {
-            HienThiTrangCho("Bếp");
+            if (!CoQuyen("Quản lý"))
+                return;
+
+            using (var bep = new BepForm(phien))
+                bep.ShowDialog(this);
         }
 
         private void buttonThanhToan_Click(object sender, System.EventArgs e)

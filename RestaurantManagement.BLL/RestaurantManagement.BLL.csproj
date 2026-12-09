@@ -64,4 +64,7 @@
   <ItemGroup>
     <Compile Include="ThanhToanBLL.cs" />
   </ItemGroup>
+  <ItemGroup>
+    <Compile Include="BepBLL.cs" />
+  </ItemGroup>
 </Project>
