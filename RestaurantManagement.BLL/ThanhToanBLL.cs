@@ -15,7 +15,7 @@ namespace RestaurantManagement.BLL
         private readonly int maTaiKhoan;
         public ThanhToanBLL(int maTaiKhoan) { this.maTaiKhoan = maTaiKhoan; }
         // Chỉ dùng trong bản demo khi nhóm chưa có đăng nhập. Không dùng trong triển khai thật.
-        public static bool CheDoDemo { get { return Environment.GetEnvironmentVariable("RESTAURANT_PAYMENT_DEMO") == "1" || Environment.GetEnvironmentVariable("RESTAURANT_PAYMENT_DEMO") == "manager" || Environment.GetEnvironmentVariable("RESTAURANT_PAYMENT_DEMO") == "staff"; } }
+        public static bool CheDoDemo => false;
         public static int LayTaiKhoanDemo()
         {
             if (!CheDoDemo) return 0;
@@ -24,15 +24,15 @@ namespace RestaurantManagement.BLL
             return new ThanhToanDAL().LayTaiKhoanDemo(ten);
         }
         public string VaiTro { get { return dal.LayVaiTro(maTaiKhoan); } }
-        private void KiemTraQuyen(bool chiThuNgan)
+        private void KiemTraQuyen()
         {
             string vaiTro = VaiTro;
-            if (vaiTro != "Thu ngân" && (chiThuNgan || vaiTro != "Quản lý"))
-                throw new InvalidOperationException("Không có quyền. Cần đăng nhập bằng tài khoản " + (chiThuNgan ? "Thu ngân." : "Thu ngân hoặc Quản lý."));
+            if (vaiTro != "Thu ngân" && vaiTro != "Quản lý")
+                throw new InvalidOperationException("Cần đăng nhập bằng tài khoản Thu ngân hoặc Quản lý.");
         }
-        public List<DonThanhToanDTO> LayDonDangMo() { KiemTraQuyen(true); return dal.LayDonDangMo(); }
-        public HoaDonDTO MoHoaDon(int maDon) { KiemTraQuyen(true); return dal.MoHoaDon(maDon, maTaiKhoan); }
-        public GiaoDichThanhToanDTO LayGiaoDichMo(HoaDonDTO h) { KiemTraQuyen(true); return h == null || h.MaHoaDon == 0 ? null : dal.LayGiaoDichMo(h.MaHoaDon); }
+        public List<DonThanhToanDTO> LayDonDangMo() { KiemTraQuyen(); return dal.LayDonDangMo(); }
+        public HoaDonDTO MoHoaDon(int maDon) { KiemTraQuyen(); return dal.MoHoaDon(maDon, maTaiKhoan); }
+        public GiaoDichThanhToanDTO LayGiaoDichMo(HoaDonDTO h) { KiemTraQuyen(); return h == null || h.MaHoaDon == 0 ? null : dal.LayGiaoDichMo(h.MaHoaDon); }
         // Kiểm tra nghiệp vụ trước khi gọi DAL. DAL kiểm tra lại dữ liệu trong transaction.
         private void KiemTraHoaDon(HoaDonDTO h)
         {
@@ -49,7 +49,7 @@ namespace RestaurantManagement.BLL
         }
         public int ThanhToanTienMat(HoaDonDTO h, decimal tien, bool daTraCoc)
         {
-            KiemTraQuyen(true);
+            KiemTraQuyen();
             KiemTraHoaDon(h);
             if (tien < h.CanThu || tien < 0 || tien > 9999999999999999.99m || decimal.Round(tien, 2) != tien)
                 throw new InvalidOperationException("Số tiền không hợp lệ hoặc chưa thu đủ.");
@@ -59,17 +59,17 @@ namespace RestaurantManagement.BLL
         }
         public async Task<GiaoDichThanhToanDTO> TaoGiaoDichAsync(HoaDonDTO h)
         {
-            KiemTraQuyen(true);
+            KiemTraQuyen();
             if (!CheDoDemo) throw new InvalidOperationException("Chưa tích hợp cổng thật. Chỉ tạo QR trong chế độ demo.");
             KiemTraHoaDon(h);
             if (h.CanThu <= 0) throw new InvalidOperationException("Hóa đơn không có số tiền cần thu qua ví.");
             await CongThanhToanMoPhong.KiemTraKetNoiAsync();
-            KiemTraQuyen(true);
+            KiemTraQuyen();
             return dal.TaoGiaoDich(h);
         }
         public async Task<GiaoDichThanhToanDTO> KiemTraGiaoDichAsync(HoaDonDTO h, Guid id)
         {
-            KiemTraQuyen(true);
+            KiemTraQuyen();
             if (h == null) throw new InvalidOperationException("Chưa chọn hóa đơn.");
             await CongThanhToanMoPhong.KiemTraKetNoiAsync();
             var kq = CongThanhToanMoPhong.DocKetQua(id, null);
@@ -78,14 +78,14 @@ namespace RestaurantManagement.BLL
         }
         public bool XuLyKetQua(HoaDonDTO h, GiaoDichThanhToanDTO kq)
         {
-            KiemTraQuyen(true);
+            KiemTraQuyen();
             if (h == null || kq == null || h.MaHoaDon != kq.MaHoaDon || !CongThanhToanMoPhong.ChuKyHopLe(kq))
                 throw new InvalidOperationException("Kết quả giao dịch hoặc chữ ký không hợp lệ.");
             return dal.NhanKetQua(h, maTaiKhoan, kq);
         }
         public List<HoaDonDTO> LichSu(DateTime tu, DateTime den, int? ma)
         {
-            KiemTraQuyen(false);
+            KiemTraQuyen();
             if (tu.Date > den.Date) throw new InvalidOperationException("Từ ngày phải trước hoặc bằng đến ngày.");
             return dal.LichSu(tu.Date, den.Date.AddDays(1), ma);
         }

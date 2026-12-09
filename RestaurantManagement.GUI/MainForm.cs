@@ -36,8 +36,8 @@ namespace RestaurantManagement.GUI
             datBan = new DatBanBLL(phien);
             YeuCauDangNhapLai = false;
             string vaiTro = phien.TaiKhoan.TenVaiTro;
-            buttonDatBan.Visible = vaiTro == "Phục vụ";
-            buttonGoiMon.Visible = vaiTro == "Phục vụ";
+            buttonDatBan.Visible = vaiTro == "Phục vụ" || vaiTro == "Quản lý";
+            buttonGoiMon.Visible = buttonDatBan.Visible;
             buttonThanhToan.Visible = vaiTro == "Thu ngân" || vaiTro == "Quản lý";
             buttonTaiKhoan.Visible = buttonBaoCao.Visible = buttonThucDon.Visible = vaiTro == "Quản lý";
             buttonBep.Visible = false;
@@ -46,7 +46,7 @@ namespace RestaurantManagement.GUI
 
         private void buttonDatBan_Click(object sender, System.EventArgs e)
         {
-            if (!CoQuyen("Phục vụ"))
+            if (!CoQuyen("Phục vụ", "Quản lý"))
                 return;
             var trangDatBan = new DatBanControl(datBan, danhSachBan);
             trangDatBan.Dock = DockStyle.Fill;
@@ -62,7 +62,7 @@ namespace RestaurantManagement.GUI
 
         private void buttonGoiMon_Click(object sender, System.EventArgs e)
         {
-            if (!CoQuyen("Phục vụ"))
+            if (!CoQuyen("Phục vụ", "Quản lý"))
                 return;
             DoiTrang("Gọi món", new GoiMonControl(phien, cacLuot) { Dock = DockStyle.Fill });
         }

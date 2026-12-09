@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using RestaurantManagement.DAL;
 using RestaurantManagement.DTO;
@@ -17,13 +17,13 @@ namespace RestaurantManagement.BLL
         {
             if (phien == null)
                 throw new UnauthorizedAccessException("Vui lòng đăng nhập.");
-            phien.KiemTra("Phục vụ");
+            phien.KiemTra("Phục vụ", "Quản lý");
         }
         private void QuyenDoc()
         {
             if (phien == null)
                 throw new UnauthorizedAccessException("Vui lòng đăng nhập.");
-            phien.KiemTra("Phục vụ", "Thu ngân");
+            phien.KiemTra("Phục vụ", "Thu ngân", "Quản lý");
         }
         // Đọc tất cả bàn rồi chọn các bàn đang phục vụ bằng vòng lặp.
         public List<BanAnDTO> LayBan()

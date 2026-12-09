@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using RestaurantManagement.DTO;
@@ -20,7 +20,7 @@ namespace RestaurantManagement.BLL
         public string DatBan(string tenKhach, string soDienThoai, DateTime gioHen, int soKhach, BanAnDTO ban)
         {
             if (phien == null) return "Vui lòng đăng nhập.";
-            phien.KiemTra("Phục vụ");
+            phien.KiemTra("Phục vụ", "Quản lý");
             if (string.IsNullOrWhiteSpace(tenKhach) || string.IsNullOrWhiteSpace(soDienThoai))
                 return "Vui lòng nhập tên khách và số điện thoại.";
 

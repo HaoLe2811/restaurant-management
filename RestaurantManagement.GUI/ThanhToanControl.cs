@@ -22,16 +22,16 @@ namespace RestaurantManagement.GUI
             bll = new ThanhToanBLL(maTaiKhoan);
             try
             {
-                checkCong.Checked = CongThanhToanMoPhong.DangHoatDong;
+                labelQR.Visible = pictureQR.Visible = textGiaoDich.Visible = false;
+                buttonTaoQR.Visible = buttonKiemTra.Visible = false;
                 string vaiTro = bll.VaiTro;
-                if (vaiTro != "Thu ngân") tabChinh.TabPages.Remove(tabThanhToan);
-                if (vaiTro != "Quản lý") tabChinh.TabPages.Remove(tabCaiDat);
-                if (!ThanhToanBLL.CheDoDemo || vaiTro != "Thu ngân") tabChinh.TabPages.Remove(tabMoPhong);
+                tabChinh.TabPages.Remove(tabCaiDat);
+                tabChinh.TabPages.Remove(tabMoPhong);
                 if (vaiTro != "Thu ngân" && vaiTro != "Quản lý") { tabChinh.Enabled = false; BaoLoi(new InvalidOperationException("Chưa có tài khoản Thu ngân hoặc Quản lý. Xem HUONG_DAN_THANH_TOAN.md.")); return; }
                 dateTu.Value = DateTime.Today.AddDays(-7);
                 dateDen.Value = DateTime.Today;
-                if (vaiTro == "Thu ngân") { TaiDanhSach(); timerGiaoDich.Start(); }
-                else { numericHanQR.Value = bll.LayHanQR(); TaiLichSu(); }
+                TaiDanhSach(); timerGiaoDich.Start();
+                TaiLichSu();
             }
             catch (Exception ex) { BaoLoi(ex); }
         }
