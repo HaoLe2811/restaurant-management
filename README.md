@@ -7,7 +7,7 @@ C# WinForms, .NET Framework 4.8, SQL Server. Mở `RestaurantManagement.sln` b�
 1. Chạy `database/RestaurantManagement.sql`, rồi `database/002_TaiKhoan.sql` trên SQL Server bằng SSMS. Script bổ sung có thể chạy lại, không xóa dữ liệu cũ.
 2. Đặt biến môi trường `RESTAURANT_DB` theo máy, ví dụ `Data Source=localhost;Initial Catalog=RestaurantManagement;Integrated Security=True;TrustServerCertificate=True`. Mở lại Visual Studio sau khi đổi biến môi trường. Không đưa mật khẩu SQL vào source.
 3. Restore NuGet packages trong Visual Studio. BLL dùng BCrypt.Net-Next 4.0.3 (assembly net20, tương thích .NET Framework 4.8, không cần dependency phụ). Nếu dùng CLI: `nuget restore RestaurantManagement.sln`.
-4. Build Solution, đặt GUI làm startup project, chạy ứng dụng. Khi database chưa có tài khoản, nhập tên đăng nhập, họ tên, mật khẩu và bấm **Tạo quản lý đầu tiên**, sau đó đăng nhập. Không có mật khẩu mặc định trong source.
+4. Build Solution, đặt GUI làm startup project, chạy ứng dụng. Khi database chưa có tài khoản, chọn **Tạo quản lý đầu tiên** để nhập thông tin trong hộp thoại, sau đó đăng nhập bằng tên đăng nhập và mật khẩu. Không có mật khẩu mặc định trong source.
 
 ## Tài khoản và quyền
 

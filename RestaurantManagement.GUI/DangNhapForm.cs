@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Windows.Forms;
 using RestaurantManagement.BLL;
 
@@ -42,8 +42,20 @@ namespace RestaurantManagement.GUI
         {
             try
             {
-                new TaiKhoanBLL().TaoQuanLyDauTien(textTen.Text, textHoTen.Text, textMatKhau.Text);
-                MessageBox.Show(this, "Đã tạo quản lý đầu tiên. Hãy đăng nhập.");
+                var taiKhoanBLL = new TaiKhoanBLL();
+                if (taiKhoanBLL.CoTaiKhoan())
+                {
+                    buttonKhoiTao.Hide();
+                    return;
+                }
+                using (var form = new TaoTaiKhoanForm(taiKhoanBLL, true))
+                {
+                    if (form.ShowDialog(this) != DialogResult.OK) return;
+                    textTen.Text = form.TenDangNhap;
+                    textMatKhau.Clear();
+                    buttonKhoiTao.Hide();
+                    textMatKhau.Focus();
+                }
             }
             catch (Exception loi)
             {
@@ -57,7 +69,14 @@ namespace RestaurantManagement.GUI
 
         private void DangNhapForm_Load(object sender, EventArgs e)
         {
-
+            try
+            {
+                buttonKhoiTao.Visible = !new TaiKhoanBLL().CoTaiKhoan();
+            }
+            catch (Exception loi)
+            {
+                ThongBao.HienThiLoi(this, loi);
+            }
         }
     }
 }

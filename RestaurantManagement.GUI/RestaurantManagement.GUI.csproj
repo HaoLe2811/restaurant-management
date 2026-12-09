@@ -162,4 +162,8 @@
     <Compile Include="TaiKhoanCaNhanControl.cs"><SubType>UserControl</SubType></Compile>
     <Compile Include="TaiKhoanCaNhanControl.Designer.cs"><DependentUpon>TaiKhoanCaNhanControl.cs</DependentUpon></Compile>
   </ItemGroup>
+  <ItemGroup>
+    <Compile Include="TaoTaiKhoanForm.cs"><SubType>Form</SubType></Compile>
+    <Compile Include="TaoTaiKhoanForm.Designer.cs"><DependentUpon>TaoTaiKhoanForm.cs</DependentUpon></Compile>
+  </ItemGroup>
 </Project>

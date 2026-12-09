@@ -1,4 +1,4 @@
-using System.Drawing;
+﻿using System.Drawing;
 using System.Windows.Forms;
 namespace RestaurantManagement.GUI
 {
@@ -31,7 +31,7 @@ namespace RestaurantManagement.GUI
             this.textTen.Name = "textTen";
             this.textTen.Location = new Point(190, 12);
             this.textTen.Size = new Size(280, 25);
-            this.textTen.MaxLength = 100;
+            this.textTen.ReadOnly = true;
             this.Controls.Add(this.textTen);
             this.labelHoTen = new Label();
             this.labelHoTen.Name = "labelHoTen";
@@ -73,7 +73,7 @@ namespace RestaurantManagement.GUI
             this.buttonMoi.Name = "buttonMoi";
             this.buttonMoi.Location = new Point(490, 12);
             this.buttonMoi.Size = new Size(130, 32);
-            this.buttonMoi.Text = "Tạo mới";
+            this.buttonMoi.Text = "Thêm tài khoản";
             this.buttonMoi.UseVisualStyleBackColor = true;
             this.buttonMoi.Click += new System.EventHandler(this.buttonMoi_Click);
             this.Controls.Add(this.buttonMoi);
@@ -81,7 +81,7 @@ namespace RestaurantManagement.GUI
             this.buttonLuu.Name = "buttonLuu";
             this.buttonLuu.Location = new Point(630, 12);
             this.buttonLuu.Size = new Size(130, 32);
-            this.buttonLuu.Text = "Lưu";
+            this.buttonLuu.Text = "Lưu chỉnh sửa";
             this.buttonLuu.UseVisualStyleBackColor = true;
             this.buttonLuu.Click += new System.EventHandler(this.buttonLuu_Click);
             this.Controls.Add(this.buttonLuu);

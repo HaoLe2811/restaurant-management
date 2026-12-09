@@ -26,13 +26,49 @@ internal static class IntegrationTests
         Application.EnableVisualStyles();
         string mk = Guid.NewGuid().ToString("N");
         var auth = new TaiKhoanBLL();
-        auth.TaoQuanLyDauTien("quanly", "Quản lý thử", mk);
+        using (var dangNhap = new DangNhapForm())
+        {
+            dangNhap.Show(); Application.DoEvents();
+            Dung(dangNhap.Controls.Find("textHoTen", true).Length == 0 &&
+                dangNhap.Controls.Find("buttonKhoiTao", true)[0].Visible,
+                "Đăng nhập không hỏi họ tên và database trống hiện nút khởi tạo");
+            dangNhap.Close();
+        }
+        using (var tao = new TaoTaiKhoanForm(auth, true))
+        {
+            tao.Show(); Application.DoEvents();
+            tao.Controls.Find("textTen", true)[0].Text = "quanly";
+            tao.Controls.Find("textHoTen", true)[0].Text = "Quản lý thử";
+            tao.Controls.Find("textMatKhau", true)[0].Text = mk;
+            tao.Controls.Find("textXacNhan", true)[0].Text = mk;
+            ((Button)tao.Controls.Find("buttonTao", true)[0]).PerformClick();
+            Dung(tao.DialogResult == DialogResult.OK && auth.CoTaiKhoan(), "Tạo quản lý từ hộp thoại khởi tạo");
+            tao.Close();
+        }
+        using (var dangNhap = new DangNhapForm())
+        {
+            dangNhap.Show(); Application.DoEvents();
+            Dung(!dangNhap.Controls.Find("buttonKhoiTao", true)[0].Visible,
+                "Database đã có tài khoản thì ẩn nút khởi tạo");
+            dangNhap.Close();
+        }
         Chan(() => auth.TaoQuanLyDauTien("khac", "Khác", mk), "Không khởi tạo quản lý lần hai");
         Chan(() => auth.DangNhap("quanly", "sai"), "Sai mật khẩu bị từ chối");
         Chan(() => auth.DangNhap("' OR 1=1--", mk), "SQL injection không đăng nhập được");
         var admin = auth.DangNhap("quanly", mk);
         var bll = new TaiKhoanBLL(admin);
-        string tam = bll.Luu(new TaiKhoanDTO { TenDangNhap = "phucvu", HoTen = "Phục vụ thử", LienHe = "", TenVaiTro = "Phục vụ" });
+        string tam;
+        using (var tao = new TaoTaiKhoanForm(bll))
+        {
+            tao.Show(); Application.DoEvents();
+            tao.Controls.Find("textTen", true)[0].Text = "phucvu";
+            tao.Controls.Find("textHoTen", true)[0].Text = "Phục vụ thử";
+            ((Button)tao.Controls.Find("buttonTao", true)[0]).PerformClick();
+            tam = tao.MatKhauTam;
+            Dung(tao.DialogResult == DialogResult.OK && !string.IsNullOrEmpty(tam),
+                "Thêm nhân viên từ hộp thoại riêng và nhận mật khẩu tạm");
+            tao.Close();
+        }
         var pv = auth.DangNhap("phucvu", tam);
         Chan(() => pv.KiemTra("Phục vụ"), "Mật khẩu tạm bắt đổi trước khi vào nghiệp vụ");
         Chan(() => new TaiKhoanBLL(pv).DoiMatKhau(tam, mk, mk + "x"), "Chặn xác nhận mật khẩu không trùng");

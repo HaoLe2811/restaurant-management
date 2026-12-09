@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Windows.Forms;
 using RestaurantManagement.BLL;
 using RestaurantManagement.DTO;
@@ -8,7 +8,6 @@ namespace RestaurantManagement.GUI
     public partial class TaiKhoanControl : UserControl
     {
         private TaiKhoanBLL taiKhoanBLL;
-        private int maTaiKhoan;
         public TaiKhoanControl()
         {
             InitializeComponent();
@@ -45,7 +44,6 @@ namespace RestaurantManagement.GUI
             TaiKhoanDTO taiKhoan = DangChon;
             if (taiKhoan == null)
                 return;
-            maTaiKhoan = taiKhoan.MaTaiKhoan;
             textTen.Text = taiKhoan.TenDangNhap;
             textTen.ReadOnly = true;
             textHoTen.Text = taiKhoan.HoTen;
@@ -54,35 +52,31 @@ namespace RestaurantManagement.GUI
         }
         private void buttonMoi_Click(object sender, EventArgs e)
         {
-            maTaiKhoan = 0;
-            textTen.Clear();
-            textHoTen.Clear();
-            textLienHe.Clear();
-            textTen.ReadOnly = false;
-            comboVaiTro.SelectedIndex = 1;
-            textTen.Focus();
+            using (var form = new TaoTaiKhoanForm(taiKhoanBLL))
+            {
+                if (form.ShowDialog(this) != DialogResult.OK) return;
+                TaiLai();
+                MessageBox.Show(this, "Đã tạo " + form.TenDangNhap + ".\nMật khẩu tạm: " + form.MatKhauTam +
+                    "\nNhân viên cần đổi mật khẩu khi đăng nhập.", "Thêm tài khoản");
+            }
         }
+
         private void buttonLuu_Click(object sender, EventArgs e)
         {
+            var taiKhoan = DangChon;
+            if (taiKhoan == null) return;
             try
             {
-                string matKhauTam = taiKhoanBLL.Luu(new TaiKhoanDTO
+                taiKhoanBLL.Luu(new TaiKhoanDTO
                 {
-                    MaTaiKhoan = maTaiKhoan,
-                    TenDangNhap = textTen.Text.Trim(),
+                    MaTaiKhoan = taiKhoan.MaTaiKhoan,
+                    TenDangNhap = taiKhoan.TenDangNhap,
                     HoTen = textHoTen.Text.Trim(),
                     LienHe = textLienHe.Text.Trim(),
                     TenVaiTro = comboVaiTro.SelectedItem as string
                 });
                 TaiLai();
-                if (matKhauTam == null)
-                {
-                    MessageBox.Show(this, "Đã lưu tài khoản.");
-                }
-                else
-                {
-                    MessageBox.Show(this, "Mật khẩu tạm của tài khoản mới: " + matKhauTam + "\nYêu cầu nhân viên đổi khi đăng nhập.");
-                }
+                MessageBox.Show(this, "Đã lưu chỉnh sửa.");
             }
             catch (Exception loi)
             {
