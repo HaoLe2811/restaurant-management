@@ -98,16 +98,19 @@ namespace RestaurantManagement.GUI
 
         private void buttonTaiKhoan_Click(object sender, EventArgs e)
         {
-            if (phien == null) return;
-            menuQuanLyTaiKhoan.Available = phien.TaiKhoan.TenVaiTro == "Quản lý";
-            menuTaiKhoan.Show(buttonTaiKhoan, new Point(0, buttonTaiKhoan.Height));
-        }
-
-        private void menuQuanLyTaiKhoan_Click(object sender, EventArgs e)
-        {
-            if (!CoQuyen("Quản lý"))
+            if (!CoQuyen("Quản lý", "Phục vụ", "Thu ngân"))
                 return;
-            DoiTrang("Tài khoản", new TaiKhoanControl(phien) { Dock = DockStyle.Fill });
+
+            using (var taiKhoan = new TaiKhoanForm(phien))
+            {
+                taiKhoan.ShowDialog(this);
+                if (!taiKhoan.YeuCauDangXuat)
+                    return;
+            }
+
+            phien.DangXuat();
+            YeuCauDangNhapLai = true;
+            Close();
         }
 
         private void MainForm_Shown(object sender, System.EventArgs e)
@@ -173,17 +176,6 @@ namespace RestaurantManagement.GUI
                 ThongBao.HienThiLoi(this, loi);
                 return false;
             }
-        }
-        private void menuDangXuat_Click(object sender, System.EventArgs e)
-        {
-            phien.DangXuat();
-            YeuCauDangNhapLai = true;
-            Close();
-        }
-        private void menuDoiMatKhau_Click(object sender, System.EventArgs e)
-        {
-            using (var f = new DoiMatKhauForm(phien))
-                f.ShowDialog(this);
         }
     }
 }

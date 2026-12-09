@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Linq;
 using System.Windows.Forms;
 using RestaurantManagement.BLL;
@@ -54,6 +54,22 @@ internal static class IntegrationTests
         using (var form = new DangNhapForm()) Dung(form.Controls.Count > 0, "Khởi tạo Designer đăng nhập");
         using (var form = new DoiMatKhauForm()) Dung(form.Controls.Count > 0, "Khởi tạo Designer đổi mật khẩu");
         using (var trang = new TaiKhoanControl(admin)) Dung(trang.Controls.Count > 0, "Khởi tạo và tải trang tài khoản");
+        using (var quanLy = new TaiKhoanForm(admin))
+        using (var nhanVien = new TaiKhoanForm(reset))
+        {
+            Dung(((TabControl)quanLy.Controls.Find("tabTaiKhoan", true)[0]).TabCount == 2,
+                "Quản lý thấy cả tab cá nhân và tab quản lý tài khoản");
+            Dung(((TabControl)nhanVien.Controls.Find("tabTaiKhoan", true)[0]).TabCount == 1,
+                "Nhân viên chỉ thấy tab tài khoản cá nhân");
+            nhanVien.Show(); Application.DoEvents();
+            ((Button)nhanVien.Controls.Find("buttonDoiMatKhau", true)[0]).PerformClick();
+            Dung(nhanVien.Controls.Find("panelMatKhau", true)[0].Visible,
+                "Đổi mật khẩu mở vùng nhập ngay trong cửa sổ tài khoản");
+            var dong = (Button)nhanVien.Controls.Find("buttonDong", true)[0];
+            Dung(nhanVien.ClientRectangle.Contains(dong.Bounds),
+                "Nút Đóng nằm trong pop-up của nhân viên");
+            nhanVien.Close();
+        }
         using (var form = new MainForm(admin))
         {
             form.Show(); Application.DoEvents();
