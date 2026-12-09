@@ -154,4 +154,8 @@
     <Compile Include="BepControl.cs"><SubType>UserControl</SubType></Compile>
     <Compile Include="BepControl.Designer.cs"><DependentUpon>BepControl.cs</DependentUpon></Compile>
   </ItemGroup>
+  <ItemGroup>
+    <Compile Include="NhapMonForm.cs"><SubType>Form</SubType></Compile>
+    <Compile Include="NhapMonForm.Designer.cs"><DependentUpon>NhapMonForm.cs</DependentUpon></Compile>
+  </ItemGroup>
 </Project>

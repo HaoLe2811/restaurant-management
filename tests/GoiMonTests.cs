@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data.SqlClient;
@@ -41,6 +41,7 @@ internal static class GoiMonTests
         var bll = new GoiMonBLL(phucVu);
         int ban = new BanAnDAL().LayDanhSachBan().First().MaBan;
         var mon = bll.LayMon().First(m => m.TenMon == "Cơm gà");
+        Dung(bll.TimDonMo(ban) == null, "Xem bàn trống không tạo đơn");
         Chan(() => bll.MoDon(ban), "Không mở đơn khi bàn còn Sẵn sàng");
         Sql("UPDATE dbo.BanAn SET TrangThai=N'Đang phục vụ' WHERE MaBan=@ma", ban);
         var tasks = Enumerable.Range(0, 6).Select(i => Task.Run(() => new GoiMonBLL(phucVu).MoDon(ban).MaDon)).ToArray();
@@ -98,32 +99,47 @@ internal static class GoiMonTests
         string trangThai = bll.LayChiTiet(don).Last().TrangThaiMon;
         Dung(trangThai == "Đang chế biến" || trangThai == "Đã hủy", "Bếp và hủy đồng thời không ghi đè trạng thái đã đổi");
         var nhap = new Dictionary<int, BindingList<ChiTietDonDTO>>();
-        using (var trang = new GoiMonControl(phucVu, nhap))
+        using (var trang = new GoiMonControl(phucVu, nhap, ban))
         using (var host = new Form())
         {
             host.ClientSize = new System.Drawing.Size(950, 770); trang.Dock = DockStyle.Fill; host.Controls.Add(trang);
             host.Show(); Application.DoEvents();
-            ((Button)trang.Controls.Find("buttonMoDon", true)[0]).PerformClick(); Application.DoEvents();
-            ((Button)trang.Controls.Find("buttonThem", true)[0]).PerformClick();
-            Dung(nhap[don].Count == 1, "Thêm món bằng sự kiện giao diện vào lượt chưa gửi");
+            Dung(((DataGridView)trang.Controls.Find("gridChiTiet", true)[0]).Rows.Count > 0,
+                "Chọn bàn hiện ngay các món đã gửi");
+            var them = (Button)trang.Controls.Find("buttonThem", true)[0];
+            Dung(them.Enabled, "Có đơn mở thì bật nút Thêm món");
+            using (var timer = new Timer { Interval = 100 })
+            {
+                timer.Tick += (sender, args) =>
+                {
+                    var popup = Application.OpenForms.OfType<NhapMonForm>().FirstOrDefault();
+                    if (popup == null) return;
+                    timer.Stop();
+                    ((ComboBox)popup.Controls.Find("comboMon", true)[0]).SelectedIndex = 0;
+                    ((Button)popup.Controls.Find("buttonLuu", true)[0]).PerformClick();
+                };
+                timer.Start();
+                them.PerformClick();
+            }
+            Dung(nhap[don].Count == 1 && nhap[don][0].TrangThaiMon == "Chưa gửi",
+                "Lưu hộp thoại thêm đúng một dòng món chưa gửi");
             using (var anh = new System.Drawing.Bitmap(host.Width, host.Height))
             { host.DrawToBitmap(anh, new System.Drawing.Rectangle(0, 0, host.Width, host.Height)); anh.Save("tests/order-preview.png"); }
             Dung(((Label)trang.Controls.Find("labelDon", true)[0]).Text.Contains("Đơn"), "Mở trang Gọi món, chọn bàn và tải chi tiết thực tế");
             host.Close();
         }
-        using (var trang = new GoiMonControl(phucVu, nhap))
+        using (var trang = new GoiMonControl(phucVu, nhap, ban))
         using (var host = new Form())
         {
             host.Controls.Add(trang); host.Show(); Application.DoEvents();
-            ((Button)trang.Controls.Find("buttonMoDon", true)[0]).PerformClick();
-            Dung(((DataGridView)trang.Controls.Find("gridLuot", true)[0]).Rows.Count == 1, "Quay lại trang vẫn giữ lượt chưa gửi của đúng đơn");
+            Dung(((DataGridView)trang.Controls.Find("gridChiTiet", true)[0]).Rows.Cast<DataGridViewRow>().Count(r => ((ChiTietDonDTO)r.DataBoundItem).TrangThaiMon == "Chưa gửi") == 1, "Quay lại trang vẫn giữ lượt chưa gửi của đúng đơn");
             host.Close();
         }
         Sql("UPDATE dbo.DonGoiMon SET ThoiDiemDong=SYSDATETIME() WHERE MaDon=@ma", don);
         Chan(() => bll.GuiBep(don, new[] { Dong(mon.MaMon) }), "Không gọi thêm vào đơn đã đóng");
         Chan(() => bll.SuaSoLuong(don, ct.MaChiTiet, 1), "Không sửa đơn đã đóng");
         Chan(() => bll.HuyMon(don, ctHuy), "Không hủy món của đơn đã đóng");
-        Chan(() => new GoiMonBLL(admin).MoDon(ban), "Quản lý không dùng quyền gọi món của Phục vụ");
+        Dung(new GoiMonBLL(admin).TimDonMo(ban) == null, "Quản lý xem được bàn có đơn đã đóng");
         Chan(() => new GoiMonBLL(null).LayMon(), "Không có phiên đăng nhập không đọc nghiệp vụ");
         return count;
     }

@@ -51,6 +51,12 @@ namespace RestaurantManagement.BLL
             QuyenGhi();
             return goiMonDAL.MoDon(maBan, phien.TaiKhoan.MaTaiKhoan);
         }
+        public DonGoiMonDTO TimDonMo(int maBan)
+        {
+            QuyenDoc();
+            return goiMonDAL.TimDonMo(maBan);
+        }
+
         public DonGoiMonDTO LayDon(int maDon)
         {
             QuyenDoc();

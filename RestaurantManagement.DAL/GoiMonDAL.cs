@@ -70,6 +70,19 @@ namespace RestaurantManagement.DAL
             }
         }
 
+        public DonGoiMonDTO TimDonMo(int maBan)
+        {
+            using (var ketNoi = KetNoi.Tao())
+            using (var lenh = new SqlCommand(@"SELECT MaDon FROM dbo.DonGoiMon
+                WHERE MaBan=@ban AND ThoiDiemDong IS NULL", ketNoi))
+            {
+                lenh.Parameters.Add("@ban", SqlDbType.Int).Value = maBan;
+                ketNoi.Open();
+                object maDon = lenh.ExecuteScalar();
+                return maDon is int ma ? LayDon(ma) : null;
+            }
+        }
+
         public DonGoiMonDTO LayDon(int maDon)
         {
             using (SqlConnection ketNoi = KetNoi.Tao())
