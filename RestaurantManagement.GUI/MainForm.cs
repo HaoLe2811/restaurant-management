@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Drawing;
@@ -40,7 +40,7 @@ namespace RestaurantManagement.GUI
             buttonDatBan.Visible = coQuyenPhucVu;
             buttonGoiMon.Visible = coQuyenPhucVu;
             buttonThanhToan.Visible = vaiTro == "Thu ngân" || vaiTro == "Quản lý";
-            buttonTaiKhoan.Visible = buttonBaoCao.Visible = buttonThucDon.Visible = vaiTro == "Quản lý";
+            buttonBaoCao.Visible = buttonThucDon.Visible = vaiTro == "Quản lý";
             buttonBep.Visible = vaiTro == "Quản lý";
             Text += " - " + phien.TaiKhoan.HoTen + " (" + vaiTro + ")";
         }
@@ -96,7 +96,14 @@ namespace RestaurantManagement.GUI
             HienThiTrangCho("Báo cáo");
         }
 
-        private void buttonTaiKhoan_Click(object sender, System.EventArgs e)
+        private void buttonTaiKhoan_Click(object sender, EventArgs e)
+        {
+            if (phien == null) return;
+            menuQuanLyTaiKhoan.Available = phien.TaiKhoan.TenVaiTro == "Quản lý";
+            menuTaiKhoan.Show(buttonTaiKhoan, new Point(0, buttonTaiKhoan.Height));
+        }
+
+        private void menuQuanLyTaiKhoan_Click(object sender, EventArgs e)
         {
             if (!CoQuyen("Quản lý"))
                 return;
@@ -167,13 +174,13 @@ namespace RestaurantManagement.GUI
                 return false;
             }
         }
-        private void buttonDangXuat_Click(object sender, System.EventArgs e)
+        private void menuDangXuat_Click(object sender, System.EventArgs e)
         {
             phien.DangXuat();
             YeuCauDangNhapLai = true;
             Close();
         }
-        private void buttonDoiMatKhau_Click(object sender, System.EventArgs e)
+        private void menuDoiMatKhau_Click(object sender, System.EventArgs e)
         {
             using (var f = new DoiMatKhauForm(phien))
                 f.ShowDialog(this);

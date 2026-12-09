@@ -8,6 +8,19 @@ namespace RestaurantManagement.GUI
         private Label textTieuDe;
         private Panel panelNoiDung;
 
+        private System.ComponentModel.IContainer components;
+        private ContextMenuStrip menuTaiKhoan;
+        private ToolStripMenuItem menuQuanLyTaiKhoan;
+        private ToolStripMenuItem menuDoiMatKhau;
+        private ToolStripMenuItem menuDangXuat;
+
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing && components != null)
+                components.Dispose();
+            base.Dispose(disposing);
+        }
+
         private void InitializeComponent()
         {
             this.textTieuDe = new System.Windows.Forms.Label();
@@ -15,6 +28,11 @@ namespace RestaurantManagement.GUI
             this.textTenUngDung = new System.Windows.Forms.Label();
             this.panelMenu = new System.Windows.Forms.Panel();
             this.buttonTaiKhoan = new System.Windows.Forms.Button();
+            this.components = new System.ComponentModel.Container();
+            this.menuTaiKhoan = new ContextMenuStrip(this.components);
+            this.menuQuanLyTaiKhoan = new ToolStripMenuItem();
+            this.menuDoiMatKhau = new ToolStripMenuItem();
+            this.menuDangXuat = new ToolStripMenuItem();
             this.buttonBaoCao = new System.Windows.Forms.Button();
             this.buttonThanhToan = new System.Windows.Forms.Button();
             this.buttonBep = new System.Windows.Forms.Button();
@@ -22,8 +40,6 @@ namespace RestaurantManagement.GUI
             this.buttonThucDon = new System.Windows.Forms.Button();
             this.buttonDatBan = new System.Windows.Forms.Button();
             this.buttonBanAn = new System.Windows.Forms.Button();
-            this.buttonDoiMatKhau = new System.Windows.Forms.Button();
-            this.buttonDangXuat = new System.Windows.Forms.Button();
             this.panelMenu.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -65,8 +81,6 @@ namespace RestaurantManagement.GUI
             // 
             this.panelMenu.AutoScroll = true;
             this.panelMenu.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(22)))), ((int)(((byte)(44)))), ((int)(((byte)(49)))));
-            this.panelMenu.Controls.Add(this.buttonDangXuat);
-            this.panelMenu.Controls.Add(this.buttonDoiMatKhau);
             this.panelMenu.Controls.Add(this.textTenUngDung);
             this.panelMenu.Controls.Add(this.buttonBanAn);
             this.panelMenu.Controls.Add(this.buttonDatBan);
@@ -88,9 +102,25 @@ namespace RestaurantManagement.GUI
             this.buttonTaiKhoan.Name = "buttonTaiKhoan";
             this.buttonTaiKhoan.Size = new System.Drawing.Size(181, 39);
             this.buttonTaiKhoan.TabIndex = 7;
-            this.buttonTaiKhoan.Text = "Tài khoản";
+            this.buttonTaiKhoan.Text = "Tài khoản ▾";
             this.buttonTaiKhoan.UseVisualStyleBackColor = true;
             this.buttonTaiKhoan.Click += new System.EventHandler(this.buttonTaiKhoan_Click);
+            this.menuTaiKhoan.Name = "menuTaiKhoan";
+            this.menuQuanLyTaiKhoan.Name = "menuQuanLyTaiKhoan";
+            this.menuQuanLyTaiKhoan.Text = "Quản lý tài khoản";
+            this.menuQuanLyTaiKhoan.Click += this.menuQuanLyTaiKhoan_Click;
+            this.menuDoiMatKhau.Name = "menuDoiMatKhau";
+            this.menuDoiMatKhau.Text = "Đổi mật khẩu";
+            this.menuDoiMatKhau.Click += this.menuDoiMatKhau_Click;
+            this.menuDangXuat.Name = "menuDangXuat";
+            this.menuDangXuat.Text = "Đăng xuất";
+            this.menuDangXuat.Click += this.menuDangXuat_Click;
+            this.menuTaiKhoan.Items.AddRange(new ToolStripItem[]
+            {
+                this.menuQuanLyTaiKhoan,
+                this.menuDoiMatKhau,
+                this.menuDangXuat
+            });
             // 
             // buttonBaoCao
             // 
@@ -162,25 +192,7 @@ namespace RestaurantManagement.GUI
             this.buttonBanAn.UseVisualStyleBackColor = true;
             this.buttonBanAn.Click += new System.EventHandler(this.buttonBanAn_Click);
             // 
-            // buttonDoiMatKhau
             // 
-            this.buttonDoiMatKhau.Location = new System.Drawing.Point(16, 420);
-            this.buttonDoiMatKhau.Name = "buttonDoiMatKhau";
-            this.buttonDoiMatKhau.Size = new System.Drawing.Size(181, 39);
-            this.buttonDoiMatKhau.TabIndex = 1;
-            this.buttonDoiMatKhau.Text = "Đổi mật khẩu";
-            this.buttonDoiMatKhau.UseVisualStyleBackColor = true;
-            this.buttonDoiMatKhau.Click += new System.EventHandler(this.buttonDoiMatKhau_Click);
-            // 
-            // buttonDangXuat
-            // 
-            this.buttonDangXuat.Location = new System.Drawing.Point(16, 468);
-            this.buttonDangXuat.Name = "buttonDangXuat";
-            this.buttonDangXuat.Size = new System.Drawing.Size(181, 39);
-            this.buttonDangXuat.TabIndex = 0;
-            this.buttonDangXuat.Text = "Đăng xuất";
-            this.buttonDangXuat.UseVisualStyleBackColor = true;
-            this.buttonDangXuat.Click += new System.EventHandler(this.buttonDangXuat_Click);
             // 
             // MainForm
             // 
@@ -204,8 +216,6 @@ namespace RestaurantManagement.GUI
 
         private Label textTenUngDung;
         private Panel panelMenu;
-        private Button buttonDangXuat;
-        private Button buttonDoiMatKhau;
         private Button buttonBanAn;
         private Button buttonDatBan;
         private Button buttonThucDon;
