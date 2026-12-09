@@ -50,7 +50,7 @@ namespace RestaurantManagement.DAL
         {
             string sql = ban.MaBan == 0
                 ? "INSERT dbo.BanAn (TenBan, SucChua, MaKhuVuc) VALUES (@TenBan, @SucChua, @MaKhuVuc)"
-                : "UPDATE dbo.BanAn SET TenBan = @TenBan, SucChua = @SucChua, MaKhuVuc = @MaKhuVuc WHERE MaBan = @MaBan AND TrangThai = N'Sẵn sàng'";
+                : "UPDATE dbo.BanAn SET TenBan = @TenBan, SucChua = @SucChua, MaKhuVuc = @MaKhuVuc WHERE MaBan = @MaBan AND TrangThai = N'Sẵn sàng' AND NOT EXISTS (SELECT 1 FROM dbo.PhieuDatBan WHERE MaBan=@MaBan AND TrangThai=N'Đã đặt' AND SoKhach>@SucChua)";
             using (var ketNoi = KetNoi.Tao())
             using (var lenh = new SqlCommand(sql, ketNoi))
             {

@@ -20,6 +20,6 @@
 ## Dữ liệu và kiểm tra
 
 - Script database/RestaurantManagement.sql có schema chung và dữ liệu mẫu. Đặt RESTAURANT_DB nếu SQL Server trên máy bạn dùng cấu hình khác. Không commit mật khẩu hoặc dữ liệu khách thật.
-- Màn hình Bàn ăn đọc SQL Server. Phiếu đặt bàn hiện lưu trong bộ nhớ và mất khi đóng app. Chỉ nối thêm chức năng khi có yêu cầu cụ thể.
+- Màn hình Bàn ăn đọc SQL Server. Phiếu đặt bàn lưu trong SQL Server. Món trong lượt chưa gửi vẫn lưu trong bộ nhớ của phiên. Chỉ nối thêm chức năng khi có yêu cầu cụ thể.
 - Mỗi thay đổi nên nhỏ và chạy được. Dùng Build Solution rồi kiểm tra màn hình qua nút menu tương ứng. Nếu chỉ xác minh được build, ghi rõ phần chạy thực tế chưa được kiểm tra.
 - Làm việc trên nhánh riêng khi phát triển cùng nhóm. Không thêm bin, obj hoặc .vs vào commit.

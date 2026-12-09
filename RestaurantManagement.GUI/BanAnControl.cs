@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Data.SqlClient;
-using System.Linq;
 using System.Windows.Forms;
 using RestaurantManagement.BLL;
 using RestaurantManagement.DTO;
@@ -12,17 +11,15 @@ namespace RestaurantManagement.GUI
     {
         private BanAnBLL banAnBLL;
         private List<BanAnDTO> danhSachBan;
-        private DatBanBLL datBan;
 
         public BanAnControl()
         {
             InitializeComponent();
         }
 
-        public BanAnControl(List<BanAnDTO> danhSachBan, DatBanBLL datBan, PhienDangNhap phien) : this()
+        public BanAnControl(List<BanAnDTO> danhSachBan, PhienDangNhap phien) : this()
         {
             this.danhSachBan = danhSachBan;
-            this.datBan = datBan;
             banAnBLL = new BanAnBLL(phien);
             bool quanLy = phien.TaiKhoan.TenVaiTro == "Quản lý";
             buttonThem.Enabled = buttonSua.Enabled = buttonXoa.Enabled = quanLy;
@@ -77,8 +74,6 @@ namespace RestaurantManagement.GUI
         {
             BanAnDTO ban = BanDangChon();
             if (ban == null) throw new InvalidOperationException("Vui lòng chọn một bàn trong bảng.");
-            if (datBan.DanhSachPhieu.Any(phieu => phieu.TenBan == ban.TenBan))
-                throw new InvalidOperationException("Bàn đang có phiếu đặt trong phiên này.");
             return ban;
         }
 

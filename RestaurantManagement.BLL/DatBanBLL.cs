@@ -1,6 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.ComponentModel;
+using RestaurantManagement.DAL;
 using RestaurantManagement.DTO;
 
 namespace RestaurantManagement.BLL
@@ -8,46 +8,48 @@ namespace RestaurantManagement.BLL
     public class DatBanBLL
     {
         private readonly PhienDangNhap phien;
-        public DatBanBLL() { }
-        public DatBanBLL(PhienDangNhap phien) { this.phien = phien; }
-        private readonly BindingList<PhieuDatBanDTO> danhSachPhieu = new BindingList<PhieuDatBanDTO>();
+        private readonly DatBanDAL dal = new DatBanDAL();
 
-        public BindingList<PhieuDatBanDTO> DanhSachPhieu
+        public DatBanBLL(PhienDangNhap phien)
         {
-            get { return danhSachPhieu; }
+            this.phien = phien;
+        }
+
+        public List<PhieuDatBanDTO> LayDanhSach()
+        {
+            phien.KiemTra("Phục vụ", "Quản lý");
+            return dal.LayDanhSach();
         }
 
         public string DatBan(string tenKhach, string soDienThoai, DateTime gioHen, int soKhach, BanAnDTO ban)
         {
-            if (phien == null) return "Vui lòng đăng nhập.";
             phien.KiemTra("Phục vụ", "Quản lý");
             if (string.IsNullOrWhiteSpace(tenKhach) || string.IsNullOrWhiteSpace(soDienThoai))
                 return "Vui lòng nhập tên khách và số điện thoại.";
-
+            if (tenKhach.Trim().Length > 80 || soDienThoai.Trim().Length > 25)
+                return "Tên khách tối đa 80 ký tự và số điện thoại tối đa 25 ký tự.";
             if (gioHen <= DateTime.Now)
                 return "Giờ hẹn phải sau thời điểm hiện tại.";
-
             if (ban == null || soKhach < 1 || soKhach > ban.SucChua)
                 return "Vui lòng chọn bàn đủ chỗ.";
 
-            // Bản thử giữ mỗi bàn trong hai giờ kể từ giờ hẹn.
-            foreach (PhieuDatBanDTO phieu in danhSachPhieu)
+            dal.Luu(new PhieuDatBanDTO
             {
-                if (phieu.TenBan == ban.TenBan &&
-                    gioHen < phieu.GioHen.AddHours(2) &&
-                    phieu.GioHen < gioHen.AddHours(2))
-                    return "Bàn đã có lượt đặt trùng giờ. Hãy chọn bàn hoặc giờ khác.";
-            }
-
-            danhSachPhieu.Add(new PhieuDatBanDTO
-            {
+                MaBan = ban.MaBan,
                 TenKhach = tenKhach.Trim(),
                 SoDienThoai = soDienThoai.Trim(),
                 GioHen = gioHen,
-                SoKhach = soKhach,
-                TenBan = ban.TenBan
+                SoKhach = soKhach
             });
             return null;
+        }
+
+        public void NhanBan(PhieuDatBanDTO phieuDat)
+        {
+            phien.KiemTra("Phục vụ", "Quản lý");
+            if (phieuDat == null || phieuDat.TrangThai != "Đã đặt")
+                throw new InvalidOperationException("Hãy chọn một phiếu đang ở trạng thái Đã đặt.");
+            dal.NhanBan(phieuDat.MaPhieu, phieuDat.MaBan);
         }
     }
 }

@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Data.SqlClient;
@@ -55,7 +55,11 @@ namespace RestaurantManagement.DAL
                             maDon = (int)ma;
                         else
                         {
-                            lenh.CommandText = @"INSERT dbo.DonGoiMon(MaBan,MaNguoiMoDon) OUTPUT INSERTED.MaDon VALUES(@ban,@nguoi)";
+                            lenh.CommandText = @"INSERT dbo.DonGoiMon(MaBan,MaNguoiMoDon,MaPhieu) OUTPUT INSERTED.MaDon
+                                VALUES(@ban,@nguoi,(SELECT TOP (1) p.MaPhieu
+                                    FROM dbo.PhieuDatBan p WHERE p.MaBan=@ban AND p.TrangThai=N'Đã nhận bàn'
+                                    AND NOT EXISTS (SELECT 1 FROM dbo.DonGoiMon d WHERE d.MaPhieu=p.MaPhieu)
+                                    ORDER BY p.MaPhieu DESC))";
                             lenh.Parameters.Add("@nguoi", SqlDbType.Int).Value = maNguoi;
                             maDon = (int)lenh.ExecuteScalar();
                         }

@@ -57,6 +57,7 @@
     <Compile Include="GoiMonDAL.cs"></Compile>
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="DatBanDAL.cs" />
     <Compile Include="ThanhToanDAL.cs" />
   </ItemGroup>
 </Project>

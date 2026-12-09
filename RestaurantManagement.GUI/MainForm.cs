@@ -51,6 +51,7 @@ namespace RestaurantManagement.GUI
             if (!CoQuyen("Phục vụ", "Quản lý"))
                 return;
             var trangDatBan = new DatBanControl(datBan, danhSachBan);
+            trangDatBan.DaNhanBan += HienThiGoiMon;
             trangDatBan.Dock = DockStyle.Fill;
             DoiTrang("Đặt bàn", trangDatBan);
         }
@@ -66,7 +67,12 @@ namespace RestaurantManagement.GUI
         {
             if (!CoQuyen("Phục vụ", "Quản lý"))
                 return;
-            DoiTrang("Gọi món", new GoiMonControl(phien, cacLuot) { Dock = DockStyle.Fill });
+            HienThiGoiMon(0);
+        }
+
+        private void HienThiGoiMon(int maBan)
+        {
+            DoiTrang("Gọi món", new GoiMonControl(phien, cacLuot, maBan) { Dock = DockStyle.Fill });
         }
 
         private void buttonBep_Click(object sender, System.EventArgs e)
@@ -136,7 +142,7 @@ namespace RestaurantManagement.GUI
                     "Kết nối SQL Server", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
 
-            var trangBanAn = new BanAnControl(danhSachBan, datBan, phien);
+            var trangBanAn = new BanAnControl(danhSachBan, phien);
             trangBanAn.Dock = DockStyle.Fill;
             DoiTrang(tenTrang, trangBanAn);
         }

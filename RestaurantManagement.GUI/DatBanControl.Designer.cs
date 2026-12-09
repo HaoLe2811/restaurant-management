@@ -1,4 +1,4 @@
-using System.Drawing;
+﻿using System.Drawing;
 using System.Windows.Forms;
 
 namespace RestaurantManagement.GUI
@@ -11,6 +11,8 @@ namespace RestaurantManagement.GUI
         private NumericUpDown numericSoKhach;
         private ComboBox comboBan;
         private Button buttonLuu;
+        private Button buttonNhanBan;
+        private Button buttonTaiPhieu;
         private DataGridView gridPhieu;
         private Label nhan0;
         private Label nhan1;
@@ -26,6 +28,8 @@ namespace RestaurantManagement.GUI
             this.numericSoKhach = new System.Windows.Forms.NumericUpDown();
             this.comboBan = new System.Windows.Forms.ComboBox();
             this.buttonLuu = new System.Windows.Forms.Button();
+            this.buttonNhanBan = new Button();
+            this.buttonTaiPhieu = new Button();
             this.gridPhieu = new System.Windows.Forms.DataGridView();
             this.nhan0 = new System.Windows.Forms.Label();
             this.nhan1 = new System.Windows.Forms.Label();
@@ -109,9 +113,22 @@ namespace RestaurantManagement.GUI
             | System.Windows.Forms.AnchorStyles.Right)));
             this.gridPhieu.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.gridPhieu.ColumnHeadersHeight = 34;
+            this.gridPhieu.Columns.AddRange(new DataGridViewColumn[]
+            {
+                new DataGridViewTextBoxColumn { DataPropertyName = "MaPhieu", HeaderText = "Mã phiếu", FillWeight = 65 },
+                new DataGridViewTextBoxColumn { DataPropertyName = "TenKhach", HeaderText = "Tên khách" },
+                new DataGridViewTextBoxColumn { DataPropertyName = "SoDienThoai", HeaderText = "Số điện thoại" },
+                new DataGridViewTextBoxColumn { DataPropertyName = "GioHen", HeaderText = "Giờ hẹn", FillWeight = 125,
+                    DefaultCellStyle = new DataGridViewCellStyle { Format = "dd/MM/yyyy HH:mm" } },
+                new DataGridViewTextBoxColumn { DataPropertyName = "SoKhach", HeaderText = "Số khách", FillWeight = 65 },
+                new DataGridViewTextBoxColumn { DataPropertyName = "TenBan", HeaderText = "Bàn", FillWeight = 75 },
+                new DataGridViewTextBoxColumn { DataPropertyName = "TrangThai", HeaderText = "Trạng thái" }
+            });
             this.gridPhieu.Location = new System.Drawing.Point(16, 239);
             this.gridPhieu.Name = "gridPhieu";
             this.gridPhieu.ReadOnly = true;
+            this.gridPhieu.MultiSelect = false;
+            this.gridPhieu.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             this.gridPhieu.RowHeadersVisible = false;
             this.gridPhieu.RowHeadersWidth = 62;
             this.gridPhieu.Size = new System.Drawing.Size(648, 205);
@@ -166,7 +183,19 @@ namespace RestaurantManagement.GUI
             this.Controls.Add(this.dateGioHen);
             this.Controls.Add(this.numericSoKhach);
             this.Controls.Add(this.comboBan);
+            this.buttonNhanBan.Name = "buttonNhanBan";
+            this.buttonNhanBan.Text = "Nhận bàn";
+            this.buttonNhanBan.Location = new System.Drawing.Point(282, 199);
+            this.buttonNhanBan.Size = new System.Drawing.Size(120, 30);
+            this.buttonNhanBan.Click += this.buttonNhanBan_Click;
+            this.buttonTaiPhieu.Name = "buttonTaiPhieu";
+            this.buttonTaiPhieu.Text = "Tải lại phiếu";
+            this.buttonTaiPhieu.Location = new System.Drawing.Point(414, 199);
+            this.buttonTaiPhieu.Size = new System.Drawing.Size(120, 30);
+            this.buttonTaiPhieu.Click += this.buttonTaiPhieu_Click;
             this.Controls.Add(this.buttonLuu);
+            this.Controls.Add(this.buttonNhanBan);
+            this.Controls.Add(this.buttonTaiPhieu);
             this.Controls.Add(this.gridPhieu);
             this.Controls.Add(this.nhan0);
             this.Controls.Add(this.nhan1);

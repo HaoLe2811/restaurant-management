@@ -1,0 +1,96 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Data.SqlClient;
+using RestaurantManagement.DTO;
+
+namespace RestaurantManagement.DAL
+{
+    public class DatBanDAL
+    {
+        public List<PhieuDatBanDTO> LayDanhSach()
+        {
+            var danhSach = new List<PhieuDatBanDTO>();
+            using (var ketNoi = KetNoi.Tao())
+            using (var lenh = new SqlCommand(@"
+                SELECT p.MaPhieu, p.MaBan, p.TenKhach, p.SoDienThoai, p.GioHen,
+                       p.SoKhach, b.TenBan, p.TrangThai
+                FROM dbo.PhieuDatBan p JOIN dbo.BanAn b ON b.MaBan = p.MaBan
+                ORDER BY p.GioHen DESC, p.MaPhieu DESC", ketNoi))
+            {
+                ketNoi.Open();
+                using (var doc = lenh.ExecuteReader())
+                {
+                    while (doc.Read())
+                        danhSach.Add(new PhieuDatBanDTO
+                        {
+                            MaPhieu = doc.GetInt32(0),
+                            MaBan = doc.GetInt32(1),
+                            TenKhach = doc.GetString(2),
+                            SoDienThoai = doc.GetString(3),
+                            GioHen = doc.GetDateTime(4),
+                            SoKhach = doc.GetInt32(5),
+                            TenBan = doc.GetString(6),
+                            TrangThai = doc.GetString(7)
+                        });
+                }
+            }
+            return danhSach;
+        }
+
+        public void Luu(PhieuDatBanDTO phieu)
+        {
+            using (var ketNoi = KetNoi.Tao())
+            {
+                ketNoi.Open();
+                using (var giaoDich = ketNoi.BeginTransaction())
+                using (var lenh = new SqlCommand(@"
+                    IF NOT EXISTS (SELECT 1 FROM dbo.BanAn WITH (UPDLOCK, HOLDLOCK)
+                                   WHERE MaBan=@ban AND SucChua>=@soKhach)
+                        THROW 51010, N'Bàn không còn đủ chỗ hoặc đã bị xóa.', 1;
+                    IF EXISTS (SELECT 1 FROM dbo.PhieuDatBan WITH (UPDLOCK, HOLDLOCK)
+                               WHERE MaBan=@ban AND TrangThai=N'Đã đặt'
+                                 AND GioHen>DATEADD(hour,-2,@gio) AND GioHen<DATEADD(hour,2,@gio))
+                        THROW 51011, N'Bàn đã có phiếu đặt trùng giờ.', 1;
+                    INSERT dbo.PhieuDatBan (MaBan,TenKhach,SoDienThoai,GioHen,SoKhach)
+                    VALUES (@ban,@ten,@dienThoai,@gio,@soKhach);", ketNoi, giaoDich))
+                {
+                    lenh.Parameters.Add("@ban", SqlDbType.Int).Value = phieu.MaBan;
+                    lenh.Parameters.Add("@ten", SqlDbType.NVarChar, 80).Value = phieu.TenKhach;
+                    lenh.Parameters.Add("@dienThoai", SqlDbType.NVarChar, 25).Value = phieu.SoDienThoai;
+                    lenh.Parameters.Add("@gio", SqlDbType.DateTime2).Value = phieu.GioHen;
+                    lenh.Parameters.Add("@soKhach", SqlDbType.Int).Value = phieu.SoKhach;
+                    lenh.ExecuteNonQuery();
+                    giaoDich.Commit();
+                }
+            }
+        }
+
+        public void NhanBan(int maPhieu, int maBan)
+        {
+            using (var ketNoi = KetNoi.Tao())
+            {
+                ketNoi.Open();
+                using (var giaoDich = ketNoi.BeginTransaction())
+                using (var lenh = new SqlCommand(@"
+                    UPDATE dbo.BanAn SET TrangThai=N'Đang phục vụ'
+                    WHERE MaBan=@ban AND TrangThai IN (N'Sẵn sàng',N'Đã đặt')
+                      AND NOT EXISTS (SELECT 1 FROM dbo.DonGoiMon WHERE MaBan=@ban AND ThoiDiemDong IS NULL);
+                    IF @@ROWCOUNT<>1
+                        THROW 51012, N'Bàn hiện chưa sẵn sàng để nhận khách.', 1;
+                    UPDATE p SET TrangThai=N'Đã nhận bàn'
+                    FROM dbo.PhieuDatBan p JOIN dbo.BanAn b ON b.MaBan=p.MaBan
+                    WHERE p.MaPhieu=@phieu AND p.MaBan=@ban AND p.TrangThai=N'Đã đặt'
+                      AND b.SucChua>=p.SoKhach;
+                    IF @@ROWCOUNT<>1
+                        THROW 51013, N'Phiếu không còn chờ nhận bàn hoặc bàn không đủ chỗ.', 1;", ketNoi, giaoDich))
+                {
+                    lenh.Parameters.Add("@ban", SqlDbType.Int).Value = maBan;
+                    lenh.Parameters.Add("@phieu", SqlDbType.Int).Value = maPhieu;
+                    lenh.ExecuteNonQuery();
+                    giaoDich.Commit();
+                }
+            }
+        }
+    }
+}

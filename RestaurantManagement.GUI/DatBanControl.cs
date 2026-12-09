@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Windows.Forms;
 using RestaurantManagement.BLL;
@@ -9,6 +9,7 @@ namespace RestaurantManagement.GUI
     public partial class DatBanControl : UserControl
     {
         private DatBanBLL datBan;
+        public event Action<int> DaNhanBan;
 
         public DatBanControl()
         {
@@ -23,19 +24,31 @@ namespace RestaurantManagement.GUI
             comboBan.DataSource = danhSachBan;
 
             gridPhieu.AutoGenerateColumns = false;
-            ThemCot(nameof(PhieuDatBanDTO.TenKhach), "Tên khách");
-            ThemCot(nameof(PhieuDatBanDTO.SoDienThoai), "Số điện thoại");
-            ThemCot(nameof(PhieuDatBanDTO.GioHen), "Ngày giờ hẹn").DefaultCellStyle.Format = dateGioHen.CustomFormat;
-            ThemCot(nameof(PhieuDatBanDTO.SoKhach), "Số khách");
-            ThemCot(nameof(PhieuDatBanDTO.TenBan), "Bàn");
-            gridPhieu.DataSource = datBan.DanhSachPhieu;
+            TaiPhieu();
         }
 
-        private DataGridViewTextBoxColumn ThemCot(string thuocTinh, string tieuDe)
+        private void TaiPhieu()
         {
-            var cot = new DataGridViewTextBoxColumn { DataPropertyName = thuocTinh, HeaderText = tieuDe };
-            gridPhieu.Columns.Add(cot);
-            return cot;
+            try { gridPhieu.DataSource = datBan.LayDanhSach(); }
+            catch (Exception loi) { ThongBao.HienThiLoi(this, loi); }
+        }
+
+        private void buttonTaiPhieu_Click(object sender, EventArgs e)
+        {
+            TaiPhieu();
+        }
+
+        private void buttonNhanBan_Click(object sender, EventArgs e)
+        {
+            var phieu = gridPhieu.CurrentRow?.DataBoundItem as PhieuDatBanDTO;
+            try { datBan.NhanBan(phieu); }
+            catch (Exception loi)
+            {
+                ThongBao.HienThiLoi(this, loi);
+                return;
+            }
+
+            DaNhanBan?.Invoke(phieu.MaBan);
         }
 
         private void ButtonLuu_Click(object sender, EventArgs e)
@@ -59,6 +72,7 @@ namespace RestaurantManagement.GUI
                 return;
             }
 
+            TaiPhieu();
             textTenKhach.Clear();
             textSoDienThoai.Clear();
             textTenKhach.Focus();

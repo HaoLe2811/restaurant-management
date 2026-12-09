@@ -1,11 +1,11 @@
-using System.Drawing;
+﻿using System.Drawing;
 using System.Windows.Forms;
 namespace RestaurantManagement.GUI
 {
     partial class GoiMonControl
     {
         private Label labelBan;
-        private ComboBox comboBan;
+        private ListBox listBan;
         private Button buttonMoDon;
         private Button buttonTaiLai;
         private Label labelDon;
@@ -39,12 +39,12 @@ namespace RestaurantManagement.GUI
             this.labelBan.Size = new Size(145, 24);
             this.labelBan.Text = "Bàn đang phục vụ";
             this.Controls.Add(this.labelBan);
-            this.comboBan = new ComboBox();
-            this.comboBan.Name = "comboBan";
-            this.comboBan.Location = new Point(165, 10);
-            this.comboBan.Size = new Size(180, 28);
-            this.comboBan.DropDownStyle = ComboBoxStyle.DropDownList;
-            this.Controls.Add(this.comboBan);
+            this.listBan = new ListBox();
+            this.listBan.Name = "listBan";
+            this.listBan.Location = new Point(165, 10);
+            this.listBan.Size = new Size(180, 65);
+            this.listBan.IntegralHeight = false;
+            this.Controls.Add(this.listBan);
             this.buttonMoDon = new Button();
             this.buttonMoDon.Name = "buttonMoDon";
             this.buttonMoDon.Location = new Point(355, 8);
@@ -63,7 +63,7 @@ namespace RestaurantManagement.GUI
             this.Controls.Add(this.buttonTaiLai);
             this.labelDon = new Label();
             this.labelDon.Name = "labelDon";
-            this.labelDon.Location = new Point(12, 48);
+            this.labelDon.Location = new Point(355, 48);
             this.labelDon.Size = new Size(400, 24);
             this.labelDon.Text = "Chưa mở đơn";
             this.Controls.Add(this.labelDon);

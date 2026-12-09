@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Windows.Forms;
@@ -18,13 +18,13 @@ namespace RestaurantManagement.GUI
         {
             InitializeComponent();
         }
-        public GoiMonControl(PhienDangNhap phien, Dictionary<int, BindingList<ChiTietDonDTO>> cacLuot) : this()
+        public GoiMonControl(PhienDangNhap phien, Dictionary<int, BindingList<ChiTietDonDTO>> cacLuot, int maBan = 0) : this()
         {
             goiMonBLL = new GoiMonBLL(phien);
             this.cacLuot = cacLuot;
             try
             {
-                TaiDanhMuc();
+                TaiDanhMuc(maBan);
             }
             catch (Exception loi)
             {
@@ -33,21 +33,24 @@ namespace RestaurantManagement.GUI
             CapNhatNut();
         }
 
-        private void TaiDanhMuc()
+        private void TaiDanhMuc(int maBanChonSan = 0)
         {
-            int maBan = 0;
-            BanAnDTO banDangChon = comboBan.SelectedItem as BanAnDTO;
+            int maBan = maBanChonSan;
+            BanAnDTO banDangChon = listBan.SelectedItem as BanAnDTO;
             if (banDangChon != null)
             {
                 maBan = banDangChon.MaBan;
             }
-            comboBan.DisplayMember = "TenBan";
-            comboBan.DataSource = goiMonBLL.LayBan();
-            foreach (BanAnDTO ban in comboBan.Items)
+            if (listBan.BindingContext == null)
+                listBan.BindingContext = new BindingContext();
+            listBan.DisplayMember = "TenBan";
+            listBan.DataSource = goiMonBLL.LayBan();
+            listBan.ClearSelected();
+            foreach (BanAnDTO ban in listBan.Items)
             {
                 if (ban.MaBan == maBan)
                 {
-                    comboBan.SelectedItem = ban;
+                    listBan.SelectedItem = ban;
                     break;
                 }
             }
@@ -72,10 +75,10 @@ namespace RestaurantManagement.GUI
 
         private void buttonMoDon_Click(object sender, EventArgs e)
         {
-            BanAnDTO ban = comboBan.SelectedItem as BanAnDTO;
+            BanAnDTO ban = listBan.SelectedItem as BanAnDTO;
             if (ban == null)
             {
-                MessageBox.Show(this, "Chưa có bàn Đang phục vụ. Hãy bố trí khách tại màn hình Bàn ăn trước.");
+                MessageBox.Show(this, listBan.Items.Count == 0 ? "Chưa có bàn đang phục vụ." : "Hãy chọn bàn để mở đơn.");
                 return;
             }
             try
