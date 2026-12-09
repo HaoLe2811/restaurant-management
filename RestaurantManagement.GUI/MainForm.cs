@@ -36,11 +36,13 @@ namespace RestaurantManagement.GUI
             datBan = new DatBanBLL(phien);
             YeuCauDangNhapLai = false;
             string vaiTro = phien.TaiKhoan.TenVaiTro;
-            buttonDatBan.Visible = vaiTro == "Phục vụ" || vaiTro == "Quản lý";
-            buttonGoiMon.Visible = buttonDatBan.Visible;
+            bool coQuyenPhucVu = vaiTro == "Phục vụ" || vaiTro == "Quản lý";
+            buttonDatBan.Visible = coQuyenPhucVu;
+            buttonGoiMon.Visible = coQuyenPhucVu;
             buttonThanhToan.Visible = vaiTro == "Thu ngân" || vaiTro == "Quản lý";
             buttonTaiKhoan.Visible = buttonBaoCao.Visible = buttonThucDon.Visible = vaiTro == "Quản lý";
-            buttonBep.Visible = false;
+            buttonBep.Visible = vaiTro == "Quản lý";
+            buttonBep.Enabled = false;
             Text += " - " + phien.TaiKhoan.HoTen + " (" + vaiTro + ")";
         }
 
