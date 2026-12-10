@@ -5,7 +5,9 @@ namespace RestaurantManagement.DTO
     public class DoanhThuTheoNgayDTO
     {
         public DateTime Ngay { get; set; }
-        public int SoHoaDon { get; set; }
-        public decimal DoanhThu { get; set; }
+        public int MaHoaDon { get; set; }
+        public DateTime ThoiDiemThanhToan { get; set; }
+        public string TenBan { get; set; }
+        public decimal TongTien { get; set; }
     }
 }

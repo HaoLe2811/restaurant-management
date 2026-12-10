@@ -13,14 +13,15 @@ namespace RestaurantManagement.DAL
             var ketQua = new List<DoanhThuTheoNgayDTO>();
             using (var ketNoi = KetNoi.Tao())
             using (var lenh = new SqlCommand(@"
-                SELECT CAST(ThoiDiemThanhToan AS date) AS Ngay,
-                       COUNT(*) AS SoHoaDon, SUM(TongTien) AS DoanhThu
-                FROM dbo.HoaDon
-                WHERE TrangThai = N'Đã thanh toán'
-                  AND ThoiDiemThanhToan >= @tuNgay
-                  AND ThoiDiemThanhToan < @ngaySau
-                GROUP BY CAST(ThoiDiemThanhToan AS date)
-                ORDER BY Ngay;", ketNoi))
+                SELECT CAST(h.ThoiDiemThanhToan AS date) AS Ngay,
+                       h.MaHoaDon, h.ThoiDiemThanhToan, b.TenBan, h.TongTien
+                FROM dbo.HoaDon AS h
+                JOIN dbo.DonGoiMon AS d ON d.MaDon = h.MaDon
+                JOIN dbo.BanAn AS b ON b.MaBan = d.MaBan
+                WHERE h.TrangThai = N'Đã thanh toán'
+                  AND h.ThoiDiemThanhToan >= @tuNgay
+                  AND h.ThoiDiemThanhToan < @ngaySau
+                ORDER BY Ngay, h.ThoiDiemThanhToan, h.MaHoaDon;", ketNoi))
             {
                 lenh.Parameters.Add("@tuNgay", SqlDbType.Date).Value = tuNgay;
                 lenh.Parameters.Add("@ngaySau", SqlDbType.Date).Value = denNgay.AddDays(1);
@@ -32,8 +33,10 @@ namespace RestaurantManagement.DAL
                         ketQua.Add(new DoanhThuTheoNgayDTO
                         {
                             Ngay = doc.GetDateTime(0),
-                            SoHoaDon = doc.GetInt32(1),
-                            DoanhThu = doc.GetDecimal(2)
+                            MaHoaDon = doc.GetInt32(1),
+                            ThoiDiemThanhToan = doc.GetDateTime(2),
+                            TenBan = doc.GetString(3),
+                            TongTien = doc.GetDecimal(4)
                         });
                     }
                 }
