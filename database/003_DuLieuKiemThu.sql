@@ -81,6 +81,65 @@ SELECT d.MaDon,@nguoi,d.ThoiDiemDong,SUM(c.SoLuong*c.DonGiaLucGoi),
 FROM dbo.DonGoiMon d JOIN @donMoi x ON x.MaDon=d.MaDon JOIN dbo.ChiTietDon c ON c.MaDon=d.MaDon
 WHERE d.ThoiDiemDong IS NOT NULL GROUP BY d.MaDon,d.ThoiDiemDong;
 
+
+-- Dữ liệu lịch sử để đối chiếu report theo ngày. Mã kịch bản nằm trong ghi chú món.
+IF NOT EXISTS (SELECT 1 FROM dbo.BanAn WHERE TenBan=N'DEMO 09 - Lịch sử report')
+    INSERT dbo.BanAn(MaKhuVuc,TenBan,SucChua) VALUES(@khu,N'DEMO 09 - Lịch sử report',4);
+DECLARE @banLichSu int = (SELECT MaBan FROM dbo.BanAn WHERE TenBan=N'DEMO 09 - Lịch sử report');
+DECLARE @ga int = (SELECT MIN(MaMon) FROM dbo.MonAn WHERE MaNhomMon=@nhom AND TenMon=N'DEMO - Cơm gà');
+DECLARE @tra int = (SELECT MIN(MaMon) FROM dbo.MonAn WHERE MaNhomMon=@nhom AND TenMon=N'DEMO - Trà đào');
+DECLARE @homNay datetime2(0) = CONVERT(date,SYSDATETIME());
+DECLARE @lichSu table
+(
+    MaMau nvarchar(40) PRIMARY KEY,
+    ThanhToanLuc datetime2(0) UNIQUE,
+    SoPhanGa int,
+    SoLyTra int
+);
+INSERT @lichSu VALUES
+    (N'DEMO-REPORT-01',DATEADD(hour,11,DATEADD(day,-6,@homNay)),2,1),
+    (N'DEMO-REPORT-02',DATEADD(hour,19,DATEADD(day,-6,@homNay)),1,2),
+    (N'DEMO-REPORT-03',DATEADD(hour,12,DATEADD(day,-5,@homNay)),3,0),
+    (N'DEMO-REPORT-04',DATEADD(hour,18,DATEADD(day,-4,@homNay)),1,1),
+    (N'DEMO-REPORT-05',DATEADD(hour,12,DATEADD(day,-2,@homNay)),2,2),
+    (N'DEMO-REPORT-06',DATEADD(hour,18,DATEADD(day,-2,@homNay)),4,1),
+    (N'DEMO-REPORT-07',DATEADD(hour,17,DATEADD(day,-1,@homNay)),2,0),
+    (N'DEMO-REPORT-08',DATEADD(hour,20,DATEADD(day,-1,@homNay)),3,2);
+
+
+-- Mỗi lượt tạo một đơn và đóng ngay để giữ ràng buộc mỗi bàn chỉ có một đơn mở.
+DECLARE @maMau nvarchar(40), @thanhToanLuc datetime2(0), @soGa int, @soTra int, @maDonLichSu int;
+DECLARE donMau CURSOR LOCAL FAST_FORWARD FOR
+    SELECT l.MaMau,l.ThanhToanLuc,l.SoPhanGa,l.SoLyTra FROM @lichSu l
+    WHERE NOT EXISTS
+    (
+        SELECT 1 FROM dbo.ChiTietDon c JOIN dbo.DonGoiMon d ON d.MaDon=c.MaDon
+        WHERE d.MaBan=@banLichSu AND c.GhiChu=l.MaMau
+    );
+OPEN donMau;
+FETCH NEXT FROM donMau INTO @maMau,@thanhToanLuc,@soGa,@soTra;
+WHILE @@FETCH_STATUS=0
+BEGIN
+    INSERT dbo.DonGoiMon(MaBan,MaNguoiMoDon,ThoiDiemMo)
+    VALUES(@banLichSu,@nguoi,DATEADD(minute,-40,@thanhToanLuc));
+    SET @maDonLichSu = CONVERT(int,SCOPE_IDENTITY());
+
+    INSERT dbo.ChiTietDon(MaDon,MaMon,SoLuong,DonGiaLucGoi,GhiChu,TrangThaiMon,ThoiDiemGuiBep)
+    VALUES(@maDonLichSu,@ga,@soGa,55000,@maMau,N'Đã phục vụ',DATEADD(minute,-35,@thanhToanLuc));
+    IF @soTra>0
+        INSERT dbo.ChiTietDon(MaDon,MaMon,SoLuong,DonGiaLucGoi,TrangThaiMon,ThoiDiemGuiBep)
+        VALUES(@maDonLichSu,@tra,@soTra,30000,N'Đã phục vụ',DATEADD(minute,-30,@thanhToanLuc));
+
+    UPDATE dbo.DonGoiMon SET ThoiDiemDong=@thanhToanLuc WHERE MaDon=@maDonLichSu;
+    DECLARE @tongMau decimal(18,2) = @soGa*55000 + @soTra*30000;
+    INSERT dbo.HoaDon(MaDon,MaThuNgan,ThoiDiemThanhToan,TongTien,TienKhachDua,TrangThai,PhuongThuc)
+    VALUES(@maDonLichSu,@nguoi,@thanhToanLuc,@tongMau,@tongMau,N'Đã thanh toán',N'Tiền mặt');
+
+    FETCH NEXT FROM donMau INTO @maMau,@thanhToanLuc,@soGa,@soTra;
+END;
+CLOSE donMau;
+DEALLOCATE donMau;
+
 COMMIT;
 GO
 SELECT b.TenBan,b.TrangThai,p.MaPhieu,d.MaDon,h.MaHoaDon
