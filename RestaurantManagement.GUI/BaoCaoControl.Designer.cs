@@ -22,7 +22,7 @@ namespace RestaurantManagement.GUI
             this.buttonXemBaoCao = new System.Windows.Forms.Button();
             this.buttonQuayLai = new System.Windows.Forms.Button();
             this.labelKetQua = new System.Windows.Forms.Label();
-            this.reportViewer1 = new Microsoft.Reporting.WinForms.ReportViewer();
+            this.panelBaoCao = new Panel();
             this.SuspendLayout();
             //
             // labelTuNgay
@@ -82,15 +82,15 @@ namespace RestaurantManagement.GUI
             this.labelKetQua.Size = new System.Drawing.Size(650, 24);
             this.labelKetQua.TabIndex = 6;
             //
-            // reportViewer1
+            // panelBaoCao
             //
-            this.reportViewer1.Location = new System.Drawing.Point(16, 88);
-            this.reportViewer1.Name = "reportViewer1";
-            this.reportViewer1.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
-            this.reportViewer1.Size = new System.Drawing.Size(818, 435);
-            this.reportViewer1.TabIndex = 7;
-            this.reportViewer1.ProcessingMode = Microsoft.Reporting.WinForms.ProcessingMode.Local;
-            this.reportViewer1.LocalReport.ReportEmbeddedResource = "RestaurantManagement.GUI.DoanhThuTheoNgay.rdlc";
+            this.panelBaoCao.Location = new System.Drawing.Point(16, 88);
+            this.panelBaoCao.Name = "panelBaoCao";
+            this.panelBaoCao.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            this.panelBaoCao.Size = new System.Drawing.Size(818, 435);
+            this.panelBaoCao.TabIndex = 7;
+            this.panelBaoCao.BackColor = SystemColors.Window;
+            this.panelBaoCao.BorderStyle = BorderStyle.FixedSingle;
             this.buttonXemBaoCao.Click += this.buttonXemBaoCao_Click;
             this.buttonQuayLai.Click += this.buttonQuayLai_Click;
             //
@@ -103,13 +103,13 @@ namespace RestaurantManagement.GUI
             this.Controls.Add(this.buttonXemBaoCao);
             this.Controls.Add(this.buttonQuayLai);
             this.Controls.Add(this.labelKetQua);
-            this.Controls.Add(this.reportViewer1);
+            this.Controls.Add(this.panelBaoCao);
             this.Name = "BaoCaoControl";
             this.Size = new System.Drawing.Size(850, 540);
             this.ResumeLayout(false);
 
         }
 
-        private Microsoft.Reporting.WinForms.ReportViewer reportViewer1;
+        private Panel panelBaoCao;
     }
 }
