@@ -23,7 +23,7 @@
       <Textbox Name="TieuDe">
         <CanGrow>true</CanGrow>
         <Paragraphs><Paragraph><TextRuns><TextRun><Value>BÁO CÁO DOANH THU THEO NGÀY</Value><Style>
-          <FontFamily>Arial</FontFamily><FontSize>17pt</FontSize><FontWeight>Bold</FontWeight><Color>#172630</Color>
+          <FontFamily>Times New Roman</FontFamily><FontSize>16pt</FontSize><FontWeight>Bold</FontWeight><Color>Black</Color>
         </Style></TextRun></TextRuns><Style><TextAlign>Center</TextAlign></Style></Paragraph></Paragraphs>
         <Style>
           <VerticalAlign>Middle</VerticalAlign><PaddingLeft>8pt</PaddingLeft><PaddingRight>8pt</PaddingRight><PaddingTop>3pt</PaddingTop><PaddingBottom>3pt</PaddingBottom>
@@ -33,7 +33,7 @@
       <Textbox Name="DongKyBaoCao">
         <CanGrow>true</CanGrow>
         <Paragraphs><Paragraph><TextRuns><TextRun><Value>=Parameters!KyBaoCao.Value</Value><Style>
-          <FontFamily>Arial</FontFamily><FontSize>10pt</FontSize><Color>#475D68</Color>
+          <FontFamily>Times New Roman</FontFamily><FontSize>12pt</FontSize><Color>Black</Color>
         </Style></TextRun></TextRuns><Style><TextAlign>Center</TextAlign></Style></Paragraph></Paragraphs>
         <Style>
           <VerticalAlign>Middle</VerticalAlign><PaddingLeft>8pt</PaddingLeft><PaddingRight>8pt</PaddingRight><PaddingTop>3pt</PaddingTop><PaddingBottom>3pt</PaddingBottom>
@@ -48,9 +48,9 @@
             <TablixCell><CellContents><Textbox Name="HeaderNgay">
         <CanGrow>true</CanGrow>
         <Paragraphs><Paragraph><TextRuns><TextRun><Value>Ngày</Value><Style>
-          <FontFamily>Arial</FontFamily><FontSize>10pt</FontSize><FontWeight>Bold</FontWeight><Color>#FFFFFF</Color>
+          <FontFamily>Times New Roman</FontFamily><FontSize>12pt</FontSize><FontWeight>Bold</FontWeight><Color>Black</Color>
         </Style></TextRun></TextRuns><Style><TextAlign>Left</TextAlign></Style></Paragraph></Paragraphs>
-        <Style><BackgroundColor>#24485A</BackgroundColor><Border><Color>#D3DEE5</Color><Style>Solid</Style><Width>0.5pt</Width></Border>
+        <Style><Border><Color>Black</Color><Style>Solid</Style><Width>0.5pt</Width></Border>
           <VerticalAlign>Middle</VerticalAlign><PaddingLeft>8pt</PaddingLeft><PaddingRight>8pt</PaddingRight><PaddingTop>3pt</PaddingTop><PaddingBottom>3pt</PaddingBottom>
         </Style>
 
@@ -58,19 +58,19 @@
             <TablixCell><CellContents><Textbox Name="HeaderSoHoaDon">
         <CanGrow>true</CanGrow>
         <Paragraphs><Paragraph><TextRuns><TextRun><Value>Số hóa đơn</Value><Style>
-          <FontFamily>Arial</FontFamily><FontSize>10pt</FontSize><FontWeight>Bold</FontWeight><Color>#FFFFFF</Color>
+          <FontFamily>Times New Roman</FontFamily><FontSize>12pt</FontSize><FontWeight>Bold</FontWeight><Color>Black</Color>
         </Style></TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs>
-        <Style><BackgroundColor>#24485A</BackgroundColor><Border><Color>#D3DEE5</Color><Style>Solid</Style><Width>0.5pt</Width></Border>
+        <Style><Border><Color>Black</Color><Style>Solid</Style><Width>0.5pt</Width></Border>
           <VerticalAlign>Middle</VerticalAlign><PaddingLeft>8pt</PaddingLeft><PaddingRight>8pt</PaddingRight><PaddingTop>3pt</PaddingTop><PaddingBottom>3pt</PaddingBottom>
         </Style>
 
       </Textbox></CellContents></TablixCell>
             <TablixCell><CellContents><Textbox Name="HeaderDoanhThu">
         <CanGrow>true</CanGrow>
-        <Paragraphs><Paragraph><TextRuns><TextRun><Value>Doanh thu (đ)</Value><Style>
-          <FontFamily>Arial</FontFamily><FontSize>10pt</FontSize><FontWeight>Bold</FontWeight><Color>#FFFFFF</Color>
+        <Paragraphs><Paragraph><TextRuns><TextRun><Value>Doanh thu (VNĐ)</Value><Style>
+          <FontFamily>Times New Roman</FontFamily><FontSize>12pt</FontSize><FontWeight>Bold</FontWeight><Color>Black</Color>
         </Style></TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs>
-        <Style><BackgroundColor>#24485A</BackgroundColor><Border><Color>#D3DEE5</Color><Style>Solid</Style><Width>0.5pt</Width></Border>
+        <Style><Border><Color>Black</Color><Style>Solid</Style><Width>0.5pt</Width></Border>
           <VerticalAlign>Middle</VerticalAlign><PaddingLeft>8pt</PaddingLeft><PaddingRight>8pt</PaddingRight><PaddingTop>3pt</PaddingTop><PaddingBottom>3pt</PaddingBottom>
         </Style>
 
@@ -80,9 +80,9 @@
             <TablixCell><CellContents><Textbox Name="DetailNgay">
         <CanGrow>true</CanGrow>
         <Paragraphs><Paragraph><TextRuns><TextRun><Value>=Format(Fields!Ngay.Value, "dd/MM/yyyy")</Value><Style>
-          <FontFamily>Arial</FontFamily><FontSize>10pt</FontSize><Color>#172630</Color>
+          <FontFamily>Times New Roman</FontFamily><FontSize>12pt</FontSize><Color>Black</Color>
         </Style></TextRun></TextRuns><Style><TextAlign>Left</TextAlign></Style></Paragraph></Paragraphs>
-        <Style><Border><Color>#D3DEE5</Color><Style>Solid</Style><Width>0.5pt</Width></Border>
+        <Style><Border><Color>Black</Color><Style>Solid</Style><Width>0.5pt</Width></Border>
           <VerticalAlign>Middle</VerticalAlign><PaddingLeft>8pt</PaddingLeft><PaddingRight>8pt</PaddingRight><PaddingTop>3pt</PaddingTop><PaddingBottom>3pt</PaddingBottom>
         </Style>
 
@@ -90,9 +90,9 @@
             <TablixCell><CellContents><Textbox Name="DetailSoHoaDon">
         <CanGrow>true</CanGrow>
         <Paragraphs><Paragraph><TextRuns><TextRun><Value>=Format(Fields!SoHoaDon.Value, "N0")</Value><Style>
-          <FontFamily>Arial</FontFamily><FontSize>10pt</FontSize><Color>#172630</Color>
+          <FontFamily>Times New Roman</FontFamily><FontSize>12pt</FontSize><Color>Black</Color>
         </Style></TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs>
-        <Style><Border><Color>#D3DEE5</Color><Style>Solid</Style><Width>0.5pt</Width></Border>
+        <Style><Border><Color>Black</Color><Style>Solid</Style><Width>0.5pt</Width></Border>
           <VerticalAlign>Middle</VerticalAlign><PaddingLeft>8pt</PaddingLeft><PaddingRight>8pt</PaddingRight><PaddingTop>3pt</PaddingTop><PaddingBottom>3pt</PaddingBottom>
         </Style>
 
@@ -100,9 +100,9 @@
             <TablixCell><CellContents><Textbox Name="DetailDoanhThu">
         <CanGrow>true</CanGrow>
         <Paragraphs><Paragraph><TextRuns><TextRun><Value>=Format(Fields!DoanhThu.Value, "N0")</Value><Style>
-          <FontFamily>Arial</FontFamily><FontSize>10pt</FontSize><Color>#172630</Color>
+          <FontFamily>Times New Roman</FontFamily><FontSize>12pt</FontSize><Color>Black</Color>
         </Style></TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs>
-        <Style><Border><Color>#D3DEE5</Color><Style>Solid</Style><Width>0.5pt</Width></Border>
+        <Style><Border><Color>Black</Color><Style>Solid</Style><Width>0.5pt</Width></Border>
           <VerticalAlign>Middle</VerticalAlign><PaddingLeft>8pt</PaddingLeft><PaddingRight>8pt</PaddingRight><PaddingTop>3pt</PaddingTop><PaddingBottom>3pt</PaddingBottom>
         </Style>
 
@@ -111,10 +111,10 @@
           <TablixRow><Height>0.34in</Height><TablixCells>
             <TablixCell><CellContents><Textbox Name="TotalNgay">
         <CanGrow>true</CanGrow>
-        <Paragraphs><Paragraph><TextRuns><TextRun><Value>TỔNG CỘNG</Value><Style>
-          <FontFamily>Arial</FontFamily><FontSize>10pt</FontSize><FontWeight>Bold</FontWeight><Color>#172630</Color>
+        <Paragraphs><Paragraph><TextRuns><TextRun><Value>Tổng cộng</Value><Style>
+          <FontFamily>Times New Roman</FontFamily><FontSize>12pt</FontSize><FontWeight>Bold</FontWeight><Color>Black</Color>
         </Style></TextRun></TextRuns><Style><TextAlign>Left</TextAlign></Style></Paragraph></Paragraphs>
-        <Style><BackgroundColor>#E7F0F3</BackgroundColor><Border><Color>#D3DEE5</Color><Style>Solid</Style><Width>0.5pt</Width></Border>
+        <Style><Border><Color>Black</Color><Style>Solid</Style><Width>0.5pt</Width></Border>
           <VerticalAlign>Middle</VerticalAlign><PaddingLeft>8pt</PaddingLeft><PaddingRight>8pt</PaddingRight><PaddingTop>3pt</PaddingTop><PaddingBottom>3pt</PaddingBottom>
         </Style>
 
@@ -122,9 +122,9 @@
             <TablixCell><CellContents><Textbox Name="TotalSoHoaDon">
         <CanGrow>true</CanGrow>
         <Paragraphs><Paragraph><TextRuns><TextRun><Value>=Format(Sum(Fields!SoHoaDon.Value), "N0")</Value><Style>
-          <FontFamily>Arial</FontFamily><FontSize>10pt</FontSize><FontWeight>Bold</FontWeight><Color>#172630</Color>
+          <FontFamily>Times New Roman</FontFamily><FontSize>12pt</FontSize><FontWeight>Bold</FontWeight><Color>Black</Color>
         </Style></TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs>
-        <Style><BackgroundColor>#E7F0F3</BackgroundColor><Border><Color>#D3DEE5</Color><Style>Solid</Style><Width>0.5pt</Width></Border>
+        <Style><Border><Color>Black</Color><Style>Solid</Style><Width>0.5pt</Width></Border>
           <VerticalAlign>Middle</VerticalAlign><PaddingLeft>8pt</PaddingLeft><PaddingRight>8pt</PaddingRight><PaddingTop>3pt</PaddingTop><PaddingBottom>3pt</PaddingBottom>
         </Style>
 
@@ -132,9 +132,9 @@
             <TablixCell><CellContents><Textbox Name="TotalDoanhThu">
         <CanGrow>true</CanGrow>
         <Paragraphs><Paragraph><TextRuns><TextRun><Value>=Format(Sum(Fields!DoanhThu.Value), "N0")</Value><Style>
-          <FontFamily>Arial</FontFamily><FontSize>10pt</FontSize><FontWeight>Bold</FontWeight><Color>#172630</Color>
+          <FontFamily>Times New Roman</FontFamily><FontSize>12pt</FontSize><FontWeight>Bold</FontWeight><Color>Black</Color>
         </Style></TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs>
-        <Style><BackgroundColor>#E7F0F3</BackgroundColor><Border><Color>#D3DEE5</Color><Style>Solid</Style><Width>0.5pt</Width></Border>
+        <Style><Border><Color>Black</Color><Style>Solid</Style><Width>0.5pt</Width></Border>
           <VerticalAlign>Middle</VerticalAlign><PaddingLeft>8pt</PaddingLeft><PaddingRight>8pt</PaddingRight><PaddingTop>3pt</PaddingTop><PaddingBottom>3pt</PaddingBottom>
         </Style>
 
