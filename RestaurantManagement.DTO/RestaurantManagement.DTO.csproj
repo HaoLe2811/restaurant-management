@@ -65,4 +65,7 @@
   <ItemGroup>
     <Compile Include="MonBepDTO.cs" />
   </ItemGroup>
+  <ItemGroup>
+    <Compile Include="DoanhThuTheoNgayDTO.cs" />
+  </ItemGroup>
 </Project>

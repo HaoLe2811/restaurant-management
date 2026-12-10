@@ -1,0 +1,27 @@
+﻿using System;
+using System.Collections.Generic;
+using RestaurantManagement.DAL;
+using RestaurantManagement.DTO;
+
+namespace RestaurantManagement.BLL
+{
+    public class BaoCaoBLL
+    {
+        private readonly PhienDangNhap phien;
+        private readonly BaoCaoDAL baoCaoDAL = new BaoCaoDAL();
+
+        public BaoCaoBLL(PhienDangNhap phien)
+        {
+            this.phien = phien;
+        }
+
+        public List<DoanhThuTheoNgayDTO> LayDoanhThuTheoNgay(DateTime tuNgay, DateTime denNgay)
+        {
+            phien.KiemTra("Quản lý");
+            if (tuNgay.Date > denNgay.Date)
+                throw new ArgumentException("Từ ngày phải nhỏ hơn hoặc bằng Đến ngày.");
+
+            return baoCaoDAL.LayDoanhThuTheoNgay(tuNgay.Date, denNgay.Date);
+        }
+    }
+}

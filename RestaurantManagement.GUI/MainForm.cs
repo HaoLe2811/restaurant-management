@@ -102,7 +102,7 @@ namespace RestaurantManagement.GUI
             if (!CoQuyen("Quản lý"))
                 return;
 
-            var trang = new BaoCaoControl { Dock = DockStyle.Fill };
+            var trang = new BaoCaoControl(phien) { Dock = DockStyle.Fill };
             trang.QuayLai += buttonBaoCao_Click;
             DoiTrang("Doanh thu theo ngày", trang);
         }

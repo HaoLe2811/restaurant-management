@@ -63,4 +63,7 @@
   <ItemGroup>
     <Compile Include="BepDAL.cs" />
   </ItemGroup>
+  <ItemGroup>
+    <Compile Include="BaoCaoDAL.cs" />
+  </ItemGroup>
 </Project>

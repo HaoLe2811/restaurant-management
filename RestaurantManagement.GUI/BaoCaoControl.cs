@@ -1,5 +1,5 @@
 ﻿using System;
-using System.Data;
+using RestaurantManagement.BLL;
 using Microsoft.Reporting.WinForms;
 using System.Windows.Forms;
 
@@ -7,6 +7,7 @@ namespace RestaurantManagement.GUI
 {
     public partial class BaoCaoControl : UserControl
     {
+        private readonly BaoCaoBLL baoCaoBLL;
         public event EventHandler QuayLai;
 
         private void buttonQuayLai_Click(object sender, EventArgs e)
@@ -21,6 +22,11 @@ namespace RestaurantManagement.GUI
             dateDenNgay.Value = DateTime.Today;
         }
 
+        public BaoCaoControl(PhienDangNhap phien) : this()
+        {
+            baoCaoBLL = new BaoCaoBLL(phien);
+        }
+
         private void buttonXemBaoCao_Click(object sender, EventArgs e)
         {
             DateTime tuNgay = dateTuNgay.Value.Date;
@@ -33,18 +39,20 @@ namespace RestaurantManagement.GUI
                 return;
             }
 
-            // Thay bảng rỗng này bằng dữ liệu doanh thu lấy từ BLL.
-            var duLieu = new DataTable();
-            duLieu.Columns.Add("Ngay", typeof(DateTime));
-            duLieu.Columns.Add("SoHoaDon", typeof(int));
-            duLieu.Columns.Add("DoanhThu", typeof(decimal));
-
-            reportViewer1.ProcessingMode = ProcessingMode.Local;
-            reportViewer1.LocalReport.ReportEmbeddedResource = "RestaurantManagement.GUI.DoanhThuTheoNgay.rdlc";
-            reportViewer1.LocalReport.DataSources.Clear();
-            reportViewer1.LocalReport.DataSources.Add(new ReportDataSource("DoanhThuTheoNgay", duLieu));
-            reportViewer1.RefreshReport();
-            labelKetQua.Text = "Đang xem mẫu báo cáo. Chưa nối dữ liệu doanh thu.";
+            try
+            {
+                var duLieu = baoCaoBLL.LayDoanhThuTheoNgay(tuNgay, denNgay);
+                reportViewer1.ProcessingMode = ProcessingMode.Local;
+                reportViewer1.LocalReport.ReportEmbeddedResource = "RestaurantManagement.GUI.DoanhThuTheoNgay.rdlc";
+                reportViewer1.LocalReport.DataSources.Clear();
+                reportViewer1.LocalReport.DataSources.Add(new ReportDataSource("DoanhThuTheoNgay", duLieu));
+                reportViewer1.RefreshReport();
+                labelKetQua.Text = duLieu.Count == 0 ? "Không có dữ liệu trong khoảng ngày đã chọn." : "";
+            }
+            catch (Exception loi)
+            {
+                ThongBao.HienThiLoi(this, loi);
+            }
         }
     }
 }

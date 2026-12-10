@@ -67,4 +67,7 @@
   <ItemGroup>
     <Compile Include="BepBLL.cs" />
   </ItemGroup>
+  <ItemGroup>
+    <Compile Include="BaoCaoBLL.cs" />
+  </ItemGroup>
 </Project>
