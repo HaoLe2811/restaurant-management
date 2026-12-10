@@ -7,7 +7,6 @@ namespace RestaurantManagement.GUI
 {
     public partial class BaoCaoControl : UserControl
     {
-        private ReportViewer reportViewer1;
         public event EventHandler QuayLai;
 
         private void buttonQuayLai_Click(object sender, EventArgs e)
@@ -40,19 +39,8 @@ namespace RestaurantManagement.GUI
             duLieu.Columns.Add("SoHoaDon", typeof(int));
             duLieu.Columns.Add("DoanhThu", typeof(decimal));
 
-            // Designer chỉ tạo Panel. ReportViewer được tạo khi người dùng yêu cầu xem.
-            if (reportViewer1 == null)
-            {
-                reportViewer1 = new ReportViewer
-                {
-                    Name = "reportViewer1",
-                    Dock = DockStyle.Fill,
-                    ProcessingMode = ProcessingMode.Local
-                };
-                reportViewer1.LocalReport.ReportEmbeddedResource = "RestaurantManagement.GUI.DoanhThuTheoNgay.rdlc";
-                panelBaoCao.Controls.Add(reportViewer1);
-            }
-
+            reportViewer1.ProcessingMode = ProcessingMode.Local;
+            reportViewer1.LocalReport.ReportEmbeddedResource = "RestaurantManagement.GUI.DoanhThuTheoNgay.rdlc";
             reportViewer1.LocalReport.DataSources.Clear();
             reportViewer1.LocalReport.DataSources.Add(new ReportDataSource("DoanhThuTheoNgay", duLieu));
             reportViewer1.RefreshReport();

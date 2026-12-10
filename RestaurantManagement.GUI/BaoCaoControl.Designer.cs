@@ -22,7 +22,7 @@ namespace RestaurantManagement.GUI
             this.buttonXemBaoCao = new System.Windows.Forms.Button();
             this.buttonQuayLai = new System.Windows.Forms.Button();
             this.labelKetQua = new System.Windows.Forms.Label();
-            this.panelBaoCao = new Panel();
+            this.reportViewer1 = new Microsoft.Reporting.WinForms.ReportViewer();
             this.SuspendLayout();
             //
             // labelTuNgay
@@ -66,6 +66,7 @@ namespace RestaurantManagement.GUI
             this.buttonXemBaoCao.Size = new System.Drawing.Size(134, 32);
             this.buttonXemBaoCao.TabIndex = 4;
             this.buttonXemBaoCao.Text = "Xem báo cáo";
+            this.buttonXemBaoCao.Click += new System.EventHandler(this.buttonXemBaoCao_Click);
             //
             // buttonQuayLai
             //
@@ -74,6 +75,7 @@ namespace RestaurantManagement.GUI
             this.buttonQuayLai.Size = new System.Drawing.Size(188, 32);
             this.buttonQuayLai.TabIndex = 5;
             this.buttonQuayLai.Text = "Danh sách báo cáo";
+            this.buttonQuayLai.Click += new System.EventHandler(this.buttonQuayLai_Click);
             //
             // labelKetQua
             //
@@ -82,17 +84,15 @@ namespace RestaurantManagement.GUI
             this.labelKetQua.Size = new System.Drawing.Size(650, 24);
             this.labelKetQua.TabIndex = 6;
             //
-            // panelBaoCao
+            // reportViewer1
             //
-            this.panelBaoCao.Location = new System.Drawing.Point(16, 88);
-            this.panelBaoCao.Name = "panelBaoCao";
-            this.panelBaoCao.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
-            this.panelBaoCao.Size = new System.Drawing.Size(818, 435);
-            this.panelBaoCao.TabIndex = 7;
-            this.panelBaoCao.BackColor = SystemColors.Window;
-            this.panelBaoCao.BorderStyle = BorderStyle.FixedSingle;
-            this.buttonXemBaoCao.Click += this.buttonXemBaoCao_Click;
-            this.buttonQuayLai.Click += this.buttonQuayLai_Click;
+            this.reportViewer1.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
+            | System.Windows.Forms.AnchorStyles.Left)
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.reportViewer1.Location = new System.Drawing.Point(16, 88);
+            this.reportViewer1.Name = "reportViewer1";
+            this.reportViewer1.Size = new System.Drawing.Size(818, 435);
+            this.reportViewer1.TabIndex = 7;
             //
             // BaoCaoControl
             //
@@ -103,13 +103,13 @@ namespace RestaurantManagement.GUI
             this.Controls.Add(this.buttonXemBaoCao);
             this.Controls.Add(this.buttonQuayLai);
             this.Controls.Add(this.labelKetQua);
-            this.Controls.Add(this.panelBaoCao);
+            this.Controls.Add(this.reportViewer1);
             this.Name = "BaoCaoControl";
             this.Size = new System.Drawing.Size(850, 540);
             this.ResumeLayout(false);
 
         }
 
-        private Panel panelBaoCao;
+        private Microsoft.Reporting.WinForms.ReportViewer reportViewer1;
     }
 }
