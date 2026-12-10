@@ -10,6 +10,7 @@ namespace RestaurantManagement.GUI
         private Label labelDenNgay;
         private DateTimePicker dateDenNgay;
         private Button buttonXemBaoCao;
+        private Button buttonQuayLai;
         private Label labelKetQua;
         private DataGridView gridBaoCao;
         private DataGridViewTextBoxColumn cotNgay;
@@ -23,6 +24,7 @@ namespace RestaurantManagement.GUI
             this.labelDenNgay = new Label();
             this.dateDenNgay = new DateTimePicker();
             this.buttonXemBaoCao = new Button();
+            this.buttonQuayLai = new Button();
             this.labelKetQua = new Label();
             this.gridBaoCao = new DataGridView();
             this.cotNgay = new DataGridViewTextBoxColumn();
@@ -62,6 +64,13 @@ namespace RestaurantManagement.GUI
             this.buttonXemBaoCao.Size = new Size(134, 32);
             this.buttonXemBaoCao.Text = "Xem báo cáo";
             this.Controls.Add(this.buttonXemBaoCao);
+
+            this.buttonQuayLai.Name = "buttonQuayLai";
+            this.buttonQuayLai.Location = new Point(615, 15);
+            this.buttonQuayLai.Size = new Size(188, 32);
+            this.buttonQuayLai.Text = "Danh sách báo cáo";
+            this.buttonQuayLai.Click += this.buttonQuayLai_Click;
+            this.Controls.Add(this.buttonQuayLai);
 
             this.labelKetQua.Name = "labelKetQua";
             this.labelKetQua.Location = new Point(16, 56);

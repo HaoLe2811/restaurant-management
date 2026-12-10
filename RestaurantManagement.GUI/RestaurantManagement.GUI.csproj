@@ -170,4 +170,8 @@
     <Compile Include="BaoCaoControl.cs"><SubType>UserControl</SubType></Compile>
     <Compile Include="BaoCaoControl.Designer.cs"><DependentUpon>BaoCaoControl.cs</DependentUpon></Compile>
   </ItemGroup>
+  <ItemGroup>
+    <Compile Include="DanhSachBaoCaoControl.cs"><SubType>UserControl</SubType></Compile>
+    <Compile Include="DanhSachBaoCaoControl.Designer.cs"><DependentUpon>DanhSachBaoCaoControl.cs</DependentUpon></Compile>
+  </ItemGroup>
 </Project>

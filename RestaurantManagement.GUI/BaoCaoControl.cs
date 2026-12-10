@@ -5,6 +5,13 @@ namespace RestaurantManagement.GUI
 {
     public partial class BaoCaoControl : UserControl
     {
+        public event EventHandler QuayLai;
+
+        private void buttonQuayLai_Click(object sender, EventArgs e)
+        {
+            QuayLai?.Invoke(this, EventArgs.Empty);
+        }
+
         public BaoCaoControl()
         {
             InitializeComponent();
