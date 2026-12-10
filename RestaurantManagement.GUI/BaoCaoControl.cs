@@ -46,6 +46,8 @@ namespace RestaurantManagement.GUI
                 reportViewer1.LocalReport.ReportEmbeddedResource = "RestaurantManagement.GUI.DoanhThuTheoNgay.rdlc";
                 reportViewer1.LocalReport.DataSources.Clear();
                 reportViewer1.LocalReport.DataSources.Add(new ReportDataSource("DoanhThuTheoNgay", duLieu));
+                reportViewer1.LocalReport.SetParameters(new ReportParameter("KyBaoCao",
+                    $"Từ ngày {tuNgay:dd/MM/yyyy} đến ngày {denNgay:dd/MM/yyyy}"));
                 reportViewer1.RefreshReport();
                 labelKetQua.Text = duLieu.Count == 0 ? "Không có dữ liệu trong khoảng ngày đã chọn." : "";
             }
