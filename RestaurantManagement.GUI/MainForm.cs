@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel;
-using System.Drawing;
 using System.Data.SqlClient;
 using System.Windows.Forms;
 using RestaurantManagement.DTO;
@@ -93,7 +92,7 @@ namespace RestaurantManagement.GUI
         {
             if (!CoQuyen("Quản lý"))
                 return;
-            HienThiTrangCho("Báo cáo");
+            DoiTrang("Doanh thu theo ngày", new BaoCaoControl { Dock = DockStyle.Fill });
         }
 
         private void buttonTaiKhoan_Click(object sender, EventArgs e)
@@ -124,17 +123,6 @@ namespace RestaurantManagement.GUI
             while (panelNoiDung.Controls.Count > 0)
                 panelNoiDung.Controls[0].Dispose();
             panelNoiDung.Controls.Add(trang);
-        }
-
-        private void HienThiTrangCho(string ten)
-        {
-            DoiTrang(ten, new Label
-            {
-                Dock = DockStyle.Fill,
-                Text = "Chức năng đang được xây dựng.",
-                TextAlign = ContentAlignment.MiddleCenter,
-                ForeColor = Color.FromArgb(70, 90, 98)
-            });
         }
 
         private void HienThiBanAn()
