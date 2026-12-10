@@ -1,4 +1,6 @@
 ﻿using System;
+using System.Data;
+using Microsoft.Reporting.WinForms;
 using System.Windows.Forms;
 
 namespace RestaurantManagement.GUI
@@ -31,8 +33,16 @@ namespace RestaurantManagement.GUI
                 return;
             }
 
-            // Gọi BLL để lấy doanh thu theo ngày và gán kết quả vào gridBaoCao.DataSource.
-            labelKetQua.Text = "Chưa kết nối dữ liệu báo cáo.";
+            // Thay bảng rỗng này bằng dữ liệu doanh thu lấy từ BLL.
+            var duLieu = new DataTable();
+            duLieu.Columns.Add("Ngay", typeof(DateTime));
+            duLieu.Columns.Add("SoHoaDon", typeof(int));
+            duLieu.Columns.Add("DoanhThu", typeof(decimal));
+
+            reportViewer1.LocalReport.DataSources.Clear();
+            reportViewer1.LocalReport.DataSources.Add(new ReportDataSource("DoanhThuTheoNgay", duLieu));
+            reportViewer1.RefreshReport();
+            labelKetQua.Text = "Đang xem mẫu báo cáo. Chưa nối dữ liệu doanh thu.";
         }
     }
 }

@@ -12,102 +12,104 @@ namespace RestaurantManagement.GUI
         private Button buttonXemBaoCao;
         private Button buttonQuayLai;
         private Label labelKetQua;
-        private DataGridView gridBaoCao;
-        private DataGridViewTextBoxColumn cotNgay;
-        private DataGridViewTextBoxColumn cotSoHoaDon;
-        private DataGridViewTextBoxColumn cotDoanhThu;
 
         private void InitializeComponent()
         {
-            this.labelTuNgay = new Label();
-            this.dateTuNgay = new DateTimePicker();
-            this.labelDenNgay = new Label();
-            this.dateDenNgay = new DateTimePicker();
-            this.buttonXemBaoCao = new Button();
-            this.buttonQuayLai = new Button();
-            this.labelKetQua = new Label();
-            this.gridBaoCao = new DataGridView();
-            this.cotNgay = new DataGridViewTextBoxColumn();
-            this.cotSoHoaDon = new DataGridViewTextBoxColumn();
-            this.cotDoanhThu = new DataGridViewTextBoxColumn();
-            ((System.ComponentModel.ISupportInitialize)this.gridBaoCao).BeginInit();
+            this.labelTuNgay = new System.Windows.Forms.Label();
+            this.dateTuNgay = new System.Windows.Forms.DateTimePicker();
+            this.labelDenNgay = new System.Windows.Forms.Label();
+            this.dateDenNgay = new System.Windows.Forms.DateTimePicker();
+            this.buttonXemBaoCao = new System.Windows.Forms.Button();
+            this.buttonQuayLai = new System.Windows.Forms.Button();
+            this.labelKetQua = new System.Windows.Forms.Label();
+            this.reportViewer1 = new Microsoft.Reporting.WinForms.ReportViewer();
             this.SuspendLayout();
-            this.Size = new Size(850, 540);
+            //
+            // labelTuNgay
+            //
+            this.labelTuNgay.Location = new System.Drawing.Point(16, 20);
             this.labelTuNgay.Name = "labelTuNgay";
-            this.labelTuNgay.Location = new Point(16, 20);
-            this.labelTuNgay.Size = new Size(62, 24);
+            this.labelTuNgay.Size = new System.Drawing.Size(62, 24);
+            this.labelTuNgay.TabIndex = 0;
             this.labelTuNgay.Text = "Từ ngày";
-            this.Controls.Add(this.labelTuNgay);
-
-            this.dateTuNgay.Name = "dateTuNgay";
-            this.dateTuNgay.Location = new Point(82, 17);
-            this.dateTuNgay.Size = new Size(137, 26);
-            this.dateTuNgay.Format = DateTimePickerFormat.Custom;
+            //
+            // dateTuNgay
+            //
             this.dateTuNgay.CustomFormat = "dd/MM/yyyy";
-            this.Controls.Add(this.dateTuNgay);
-
+            this.dateTuNgay.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
+            this.dateTuNgay.Location = new System.Drawing.Point(82, 17);
+            this.dateTuNgay.Name = "dateTuNgay";
+            this.dateTuNgay.Size = new System.Drawing.Size(137, 26);
+            this.dateTuNgay.TabIndex = 1;
+            //
+            // labelDenNgay
+            //
+            this.labelDenNgay.Location = new System.Drawing.Point(237, 20);
             this.labelDenNgay.Name = "labelDenNgay";
-            this.labelDenNgay.Location = new Point(237, 20);
-            this.labelDenNgay.Size = new Size(66, 24);
+            this.labelDenNgay.Size = new System.Drawing.Size(66, 24);
+            this.labelDenNgay.TabIndex = 2;
             this.labelDenNgay.Text = "Đến ngày";
-            this.Controls.Add(this.labelDenNgay);
-
-            this.dateDenNgay.Name = "dateDenNgay";
-            this.dateDenNgay.Location = new Point(308, 17);
-            this.dateDenNgay.Size = new Size(137, 26);
-            this.dateDenNgay.Format = DateTimePickerFormat.Custom;
+            //
+            // dateDenNgay
+            //
             this.dateDenNgay.CustomFormat = "dd/MM/yyyy";
-            this.Controls.Add(this.dateDenNgay);
-
+            this.dateDenNgay.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
+            this.dateDenNgay.Location = new System.Drawing.Point(308, 17);
+            this.dateDenNgay.Name = "dateDenNgay";
+            this.dateDenNgay.Size = new System.Drawing.Size(137, 26);
+            this.dateDenNgay.TabIndex = 3;
+            //
+            // buttonXemBaoCao
+            //
+            this.buttonXemBaoCao.Location = new System.Drawing.Point(463, 15);
             this.buttonXemBaoCao.Name = "buttonXemBaoCao";
-            this.buttonXemBaoCao.Location = new Point(463, 15);
-            this.buttonXemBaoCao.Size = new Size(134, 32);
+            this.buttonXemBaoCao.Size = new System.Drawing.Size(134, 32);
+            this.buttonXemBaoCao.TabIndex = 4;
             this.buttonXemBaoCao.Text = "Xem báo cáo";
-            this.Controls.Add(this.buttonXemBaoCao);
-
+            //
+            // buttonQuayLai
+            //
+            this.buttonQuayLai.Location = new System.Drawing.Point(615, 15);
             this.buttonQuayLai.Name = "buttonQuayLai";
-            this.buttonQuayLai.Location = new Point(615, 15);
-            this.buttonQuayLai.Size = new Size(188, 32);
+            this.buttonQuayLai.Size = new System.Drawing.Size(188, 32);
+            this.buttonQuayLai.TabIndex = 5;
             this.buttonQuayLai.Text = "Danh sách báo cáo";
-            this.buttonQuayLai.Click += this.buttonQuayLai_Click;
-            this.Controls.Add(this.buttonQuayLai);
-
+            //
+            // labelKetQua
+            //
+            this.labelKetQua.Location = new System.Drawing.Point(16, 56);
             this.labelKetQua.Name = "labelKetQua";
-            this.labelKetQua.Location = new Point(16, 56);
-            this.labelKetQua.Size = new Size(650, 24);
-            this.Controls.Add(this.labelKetQua);
-
-            this.gridBaoCao.Name = "gridBaoCao";
-            this.gridBaoCao.Location = new Point(16, 88);
-            this.gridBaoCao.Size = new Size(818, 435);
-            this.Controls.Add(this.gridBaoCao);
+            this.labelKetQua.Size = new System.Drawing.Size(650, 24);
+            this.labelKetQua.TabIndex = 6;
+            //
+            // reportViewer1
+            //
+            this.reportViewer1.Location = new System.Drawing.Point(16, 88);
+            this.reportViewer1.Name = "reportViewer1";
+            this.reportViewer1.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            this.reportViewer1.Size = new System.Drawing.Size(818, 435);
+            this.reportViewer1.TabIndex = 7;
+            this.reportViewer1.ProcessingMode = Microsoft.Reporting.WinForms.ProcessingMode.Local;
+            this.reportViewer1.LocalReport.ReportEmbeddedResource = "RestaurantManagement.GUI.DoanhThuTheoNgay.rdlc";
             this.buttonXemBaoCao.Click += this.buttonXemBaoCao_Click;
-            this.gridBaoCao.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
-            this.gridBaoCao.ReadOnly = true;
-            this.gridBaoCao.RowHeadersVisible = false;
-            this.gridBaoCao.AllowUserToAddRows = false;
-            this.gridBaoCao.AutoGenerateColumns = false;
-            this.gridBaoCao.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
-            this.cotNgay.Name = "cotNgay";
-            this.cotNgay.HeaderText = "Ngày";
-            this.cotNgay.DataPropertyName = "Ngay";
-            this.cotNgay.DefaultCellStyle.Format = "dd/MM/yyyy";
-            this.cotNgay.FillWeight = 100;
-            this.cotSoHoaDon.Name = "cotSoHoaDon";
-            this.cotSoHoaDon.HeaderText = "Số hóa đơn";
-            this.cotSoHoaDon.DataPropertyName = "SoHoaDon";
-            this.cotSoHoaDon.DefaultCellStyle.Format = "N0";
-            this.cotSoHoaDon.FillWeight = 85;
-            this.cotDoanhThu.Name = "cotDoanhThu";
-            this.cotDoanhThu.HeaderText = "Doanh thu (đ)";
-            this.cotDoanhThu.DataPropertyName = "DoanhThu";
-            this.cotDoanhThu.DefaultCellStyle.Format = "N0";
-            this.cotDoanhThu.FillWeight = 120;
-            this.cotDoanhThu.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight;
-            this.gridBaoCao.Columns.AddRange(new DataGridViewColumn[] { this.cotNgay, this.cotSoHoaDon, this.cotDoanhThu });
+            this.buttonQuayLai.Click += this.buttonQuayLai_Click;
+            //
+            // BaoCaoControl
+            //
+            this.Controls.Add(this.labelTuNgay);
+            this.Controls.Add(this.dateTuNgay);
+            this.Controls.Add(this.labelDenNgay);
+            this.Controls.Add(this.dateDenNgay);
+            this.Controls.Add(this.buttonXemBaoCao);
+            this.Controls.Add(this.buttonQuayLai);
+            this.Controls.Add(this.labelKetQua);
+            this.Controls.Add(this.reportViewer1);
             this.Name = "BaoCaoControl";
-            ((System.ComponentModel.ISupportInitialize)this.gridBaoCao).EndInit();
+            this.Size = new System.Drawing.Size(850, 540);
             this.ResumeLayout(false);
+
         }
+
+        private Microsoft.Reporting.WinForms.ReportViewer reportViewer1;
     }
 }
