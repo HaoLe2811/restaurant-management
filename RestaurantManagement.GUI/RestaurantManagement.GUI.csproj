@@ -224,6 +224,14 @@
       <DependentUpon>LuotPhucVuControl.cs</DependentUpon>
     </Compile>
     <EmbeddedResource Include="ThuTienTheoThuNgan.rdlc" />
+    <EmbeddedResource Include="MonBanChay.rdlc" />
+    <None Include="DataSetMonBanChay.xsd" />
+    <Compile Include="MonBanChayControl.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="MonBanChayControl.Designer.cs">
+      <DependentUpon>MonBanChayControl.cs</DependentUpon>
+    </Compile>
     <Reference Include="Microsoft.ReportViewer.ProcessingObjectModel">
       <HintPath>$(PkgMicrosoft_ReportingServices_ReportViewerControl_Winforms)\lib\net40\Microsoft.ReportViewer.ProcessingObjectModel.dll</HintPath>
       <Private>true</Private>

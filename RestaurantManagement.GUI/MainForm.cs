@@ -96,7 +96,18 @@ namespace RestaurantManagement.GUI
             danhSach.MoDoanhThu += MoBaoCaoDoanhThu;
             danhSach.MoLuotPhucVu += MoBaoCaoLuotPhucVu;
             danhSach.MoThuTienTheoThuNgan += MoBaoCaoThuTienTheoThuNgan;
+            danhSach.MoMonBanChay += MoBaoCaoMonBanChay;
             DoiTrang("Báo cáo", danhSach);
+        }
+
+        private void MoBaoCaoMonBanChay(object sender, EventArgs e)
+        {
+            if (!CoQuyen("Quản lý"))
+                return;
+
+            var trang = new MonBanChayControl(phien) { Dock = DockStyle.Fill };
+            trang.QuayLai += buttonBaoCao_Click;
+            DoiTrang("Món bán chạy", trang);
         }
 
         private void MoBaoCaoDoanhThu(object sender, EventArgs e)

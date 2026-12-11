@@ -82,5 +82,49 @@ namespace RestaurantManagement.DAL
             }
             return ketQua;
         }
+
+        // Cộng số lượng từng món của các hóa đơn đã thanh toán, món bán nhiều nhất đứng đầu.
+        // maNhomMon = 0 nghĩa là lấy tất cả nhóm món.
+        public List<MonBanChayDTO> LayMonBanChay(DateTime tuNgay, DateTime denNgay, int maNhomMon)
+        {
+            var ketQua = new List<MonBanChayDTO>();
+            using (var ketNoi = KetNoi.Tao())
+            using (var lenh = new SqlCommand(@"
+                SELECT m.MaMon, m.TenMon, n.TenNhom,
+                       SUM(c.SoLuong) AS SoLuong,
+                       SUM(c.SoLuong * c.DonGiaLucGoi) AS DoanhThu
+                FROM dbo.ChiTietDon AS c
+                JOIN dbo.MonAn AS m ON m.MaMon = c.MaMon
+                JOIN dbo.NhomMon AS n ON n.MaNhomMon = m.MaNhomMon
+                JOIN dbo.HoaDon AS h ON h.MaDon = c.MaDon
+                WHERE h.TrangThai = N'Đã thanh toán'
+                  AND c.TrangThaiMon = N'Đã phục vụ'
+                  AND h.ThoiDiemThanhToan >= @tuNgay
+                  AND h.ThoiDiemThanhToan < @ngaySau
+                  AND (@maNhomMon = 0 OR m.MaNhomMon = @maNhomMon)
+                GROUP BY m.MaMon, m.TenMon, n.TenNhom
+                ORDER BY SoLuong DESC, DoanhThu DESC, m.TenMon;", ketNoi))
+            {
+                lenh.Parameters.Add("@tuNgay", SqlDbType.Date).Value = tuNgay;
+                lenh.Parameters.Add("@ngaySau", SqlDbType.Date).Value = denNgay.AddDays(1);
+                lenh.Parameters.Add("@maNhomMon", SqlDbType.Int).Value = maNhomMon;
+                ketNoi.Open();
+                using (var doc = lenh.ExecuteReader())
+                {
+                    while (doc.Read())
+                    {
+                        ketQua.Add(new MonBanChayDTO
+                        {
+                            MaMon = doc.GetInt32(0),
+                            TenMon = doc.GetString(1),
+                            TenNhom = doc.GetString(2),
+                            SoLuong = doc.GetInt32(3),
+                            DoanhThu = doc.GetDecimal(4)
+                        });
+                    }
+                }
+            }
+            return ketQua;
+        }
     }
 }

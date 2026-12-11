@@ -8,10 +8,16 @@ namespace RestaurantManagement.GUI
         public event EventHandler MoDoanhThu;
         public event EventHandler MoLuotPhucVu;
         public event EventHandler MoThuTienTheoThuNgan;
+        public event EventHandler MoMonBanChay;
 
         public DanhSachBaoCaoControl()
         {
             InitializeComponent();
+        }
+
+        private void buttonMonBanChay_Click(object sender, EventArgs e)
+        {
+            MoMonBanChay?.Invoke(this, EventArgs.Empty);
         }
 
         private void buttonLuotPhucVu_Click(object sender, EventArgs e)
