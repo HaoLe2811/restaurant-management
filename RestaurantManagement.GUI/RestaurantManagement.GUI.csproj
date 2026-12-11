@@ -209,6 +209,14 @@
     <PackageReference Include="Microsoft.ReportingServices.ReportViewerControl.Winforms" Version="150.1358.0" GeneratePathProperty="true" />
     <PackageReference Include="Microsoft.SqlServer.Types" Version="14.0.314.76" />
     <EmbeddedResource Include="DoanhThuTheoNgay.rdlc" />
+    <EmbeddedResource Include="ReportLuotPhucVuTheoBan.rdlc" />
+    <None Include="DataSetLuotPhucVu.xsd" />
+    <Compile Include="LuotPhucVuControl.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="LuotPhucVuControl.Designer.cs">
+      <DependentUpon>LuotPhucVuControl.cs</DependentUpon>
+    </Compile>
     <Reference Include="Microsoft.ReportViewer.ProcessingObjectModel">
       <HintPath>$(PkgMicrosoft_ReportingServices_ReportViewerControl_Winforms)\lib\net40\Microsoft.ReportViewer.ProcessingObjectModel.dll</HintPath>
       <Private>true</Private>

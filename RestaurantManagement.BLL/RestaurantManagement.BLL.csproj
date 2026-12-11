@@ -69,5 +69,6 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="BaoCaoBLL.cs" />
+    <Compile Include="LuotPhucVuBLL.cs" />
   </ItemGroup>
 </Project>

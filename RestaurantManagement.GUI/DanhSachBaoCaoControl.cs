@@ -6,10 +6,16 @@ namespace RestaurantManagement.GUI
     public partial class DanhSachBaoCaoControl : UserControl
     {
         public event EventHandler MoDoanhThu;
+        public event EventHandler MoLuotPhucVu;
 
         public DanhSachBaoCaoControl()
         {
             InitializeComponent();
+        }
+
+        private void buttonLuotPhucVu_Click(object sender, EventArgs e)
+        {
+            MoLuotPhucVu?.Invoke(this, EventArgs.Empty);
         }
 
         private void buttonDoanhThu_Click(object sender, EventArgs e)

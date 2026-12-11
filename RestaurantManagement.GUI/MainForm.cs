@@ -94,6 +94,7 @@ namespace RestaurantManagement.GUI
                 return;
             var danhSach = new DanhSachBaoCaoControl { Dock = DockStyle.Fill };
             danhSach.MoDoanhThu += MoBaoCaoDoanhThu;
+            danhSach.MoLuotPhucVu += MoBaoCaoLuotPhucVu;
             DoiTrang("Báo cáo", danhSach);
         }
 
@@ -105,6 +106,16 @@ namespace RestaurantManagement.GUI
             var trang = new BaoCaoControl(phien) { Dock = DockStyle.Fill };
             trang.QuayLai += buttonBaoCao_Click;
             DoiTrang("Doanh thu theo ngày", trang);
+        }
+
+        private void MoBaoCaoLuotPhucVu(object sender, EventArgs e)
+        {
+            if (!CoQuyen("Quản lý"))
+                return;
+
+            var trang = new LuotPhucVuControl(phien) { Dock = DockStyle.Fill };
+            trang.QuayLai += buttonBaoCao_Click;
+            DoiTrang("Lượt phục vụ theo bàn", trang);
         }
 
         private void buttonTaiKhoan_Click(object sender, EventArgs e)

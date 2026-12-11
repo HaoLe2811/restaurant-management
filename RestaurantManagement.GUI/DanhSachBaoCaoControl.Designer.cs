@@ -42,7 +42,7 @@ namespace RestaurantManagement.GUI
             this.buttonLuotPhucVu.TabIndex = 2;
             this.buttonLuotPhucVu.Text = "Lượt phục vụ theo bàn";
             this.buttonLuotPhucVu.UseVisualStyleBackColor = true;
-            this.buttonLuotPhucVu.Enabled = false;
+            this.buttonLuotPhucVu.Click += this.buttonLuotPhucVu_Click;
             this.Controls.Add(this.buttonLuotPhucVu);
 
             this.buttonDatBan = new Button();
