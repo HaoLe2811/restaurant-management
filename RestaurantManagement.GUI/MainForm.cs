@@ -53,7 +53,9 @@ namespace RestaurantManagement.GUI
 
         private void buttonBaoCao_Click(object sender, System.EventArgs e)
         {
-            HienThiTrangCho("Báo cáo");
+            var trangBaoCao = new BaoCaoControl();
+            trangBaoCao.Dock = DockStyle.Fill;
+            DoiTrang("Báo cáo", trangBaoCao);
         }
 
         private void buttonTaiKhoan_Click(object sender, System.EventArgs e)

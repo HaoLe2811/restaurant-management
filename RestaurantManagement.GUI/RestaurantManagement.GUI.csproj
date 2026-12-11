@@ -110,5 +110,20 @@
       <Name>RestaurantManagement.DTO</Name>
     </ProjectReference>
   </ItemGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.ReportViewer.Common"><HintPath>../packages/Microsoft.ReportingServices.ReportViewerControl.Winforms.150.1652.0/lib/net40/Microsoft.ReportViewer.Common.dll</HintPath><Private>True</Private></Reference>
+    <Reference Include="Microsoft.ReportViewer.DataVisualization"><HintPath>../packages/Microsoft.ReportingServices.ReportViewerControl.Winforms.150.1652.0/lib/net40/Microsoft.ReportViewer.DataVisualization.dll</HintPath><Private>True</Private></Reference>
+    <Reference Include="Microsoft.ReportViewer.Design"><HintPath>../packages/Microsoft.ReportingServices.ReportViewerControl.Winforms.150.1652.0/lib/net40/Microsoft.ReportViewer.Design.dll</HintPath><Private>True</Private></Reference>
+    <Reference Include="Microsoft.ReportViewer.ProcessingObjectModel"><HintPath>../packages/Microsoft.ReportingServices.ReportViewerControl.Winforms.150.1652.0/lib/net40/Microsoft.ReportViewer.ProcessingObjectModel.dll</HintPath><Private>True</Private></Reference>
+    <Reference Include="Microsoft.ReportViewer.WinForms"><HintPath>../packages/Microsoft.ReportingServices.ReportViewerControl.Winforms.150.1652.0/lib/net40/Microsoft.ReportViewer.WinForms.dll</HintPath><Private>True</Private></Reference>
+    <Reference Include="Microsoft.SqlServer.Types"><HintPath>../packages/Microsoft.SqlServer.Types.14.0.314.76/lib/net40/Microsoft.SqlServer.Types.dll</HintPath><Private>True</Private></Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="BaoCaoControl.cs"><SubType>UserControl</SubType></Compile>
+    <Compile Include="BaoCaoControl.Designer.cs"><DependentUpon>BaoCaoControl.cs</DependentUpon></Compile>
+    <EmbeddedResource Include="ReportLuotPhucVuTheoBan.rdlc"/>
+    <None Include="DataSetLuotPhucVu.xsd"/>
+    <None Include="packages.config"/>
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

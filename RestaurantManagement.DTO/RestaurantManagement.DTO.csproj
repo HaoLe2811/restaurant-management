@@ -53,5 +53,7 @@
     <Compile Include="PhieuDatBanDTO.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
+  <ItemGroup><Compile Include="LuotPhucVuDTO.cs" />
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
  </Project>
