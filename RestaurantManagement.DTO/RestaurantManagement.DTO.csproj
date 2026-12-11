@@ -68,5 +68,6 @@
   <ItemGroup>
     <Compile Include="DoanhThuTheoNgayDTO.cs" />
     <Compile Include="LuotPhucVuDTO.cs" />
+    <Compile Include="ThuTienTheoThuNganDTO.cs" />
   </ItemGroup>
 </Project>

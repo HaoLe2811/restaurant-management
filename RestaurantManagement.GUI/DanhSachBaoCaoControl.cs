@@ -7,6 +7,7 @@ namespace RestaurantManagement.GUI
     {
         public event EventHandler MoDoanhThu;
         public event EventHandler MoLuotPhucVu;
+        public event EventHandler MoThuTienTheoThuNgan;
 
         public DanhSachBaoCaoControl()
         {
@@ -21,6 +22,11 @@ namespace RestaurantManagement.GUI
         private void buttonDoanhThu_Click(object sender, EventArgs e)
         {
             MoDoanhThu?.Invoke(this, EventArgs.Empty);
+        }
+
+        private void buttonThuNgan_Click(object sender, EventArgs e)
+        {
+            MoThuTienTheoThuNgan?.Invoke(this, EventArgs.Empty);
         }
     }
 }

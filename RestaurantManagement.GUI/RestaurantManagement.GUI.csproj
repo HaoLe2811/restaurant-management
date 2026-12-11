@@ -196,6 +196,12 @@
     <Compile Include="BaoCaoControl.Designer.cs">
       <DependentUpon>BaoCaoControl.cs</DependentUpon>
     </Compile>
+    <Compile Include="ThuTienTheoThuNganControl.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="ThuTienTheoThuNganControl.Designer.cs">
+      <DependentUpon>ThuTienTheoThuNganControl.cs</DependentUpon>
+    </Compile>
   </ItemGroup>
   <ItemGroup>
     <Compile Include="DanhSachBaoCaoControl.cs">
@@ -217,6 +223,7 @@
     <Compile Include="LuotPhucVuControl.Designer.cs">
       <DependentUpon>LuotPhucVuControl.cs</DependentUpon>
     </Compile>
+    <EmbeddedResource Include="ThuTienTheoThuNgan.rdlc" />
     <Reference Include="Microsoft.ReportViewer.ProcessingObjectModel">
       <HintPath>$(PkgMicrosoft_ReportingServices_ReportViewerControl_Winforms)\lib\net40\Microsoft.ReportViewer.ProcessingObjectModel.dll</HintPath>
       <Private>true</Private>

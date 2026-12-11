@@ -62,7 +62,7 @@ namespace RestaurantManagement.GUI
             this.buttonThuNgan.TabIndex = 4;
             this.buttonThuNgan.Text = "Thu tiền theo thu ngân";
             this.buttonThuNgan.UseVisualStyleBackColor = true;
-            this.buttonThuNgan.Enabled = false;
+            this.buttonThuNgan.Click += this.buttonThuNgan_Click;
             this.Controls.Add(this.buttonThuNgan);
             this.labelTienDo = new Label();
             this.labelTienDo.Location = new Point(16, 183);
