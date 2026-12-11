@@ -32,7 +32,7 @@ namespace RestaurantManagement.GUI
             this.buttonMonBanChay.TabIndex = 1;
             this.buttonMonBanChay.Text = "Món bán chạy";
             this.buttonMonBanChay.UseVisualStyleBackColor = true;
-            this.buttonMonBanChay.Enabled = false;
+            this.buttonMonBanChay.Click += this.buttonMonBanChay_Click;
             this.Controls.Add(this.buttonMonBanChay);
 
             this.buttonLuotPhucVu = new Button();
