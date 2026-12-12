@@ -52,7 +52,8 @@ namespace RestaurantManagement.GUI
             this.buttonDatBan.TabIndex = 3;
             this.buttonDatBan.Text = "Tình hình đặt bàn";
             this.buttonDatBan.UseVisualStyleBackColor = true;
-            this.buttonDatBan.Enabled = false;
+            this.buttonDatBan.Enabled = true;
+            this.buttonDatBan.Click += this.buttonDatBan_Click;
             this.Controls.Add(this.buttonDatBan);
 
             this.buttonThuNgan = new Button();

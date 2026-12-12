@@ -41,5 +41,12 @@ namespace RestaurantManagement.BLL
 
             return baoCaoDAL.LayMonBanChay(tuNgay.Date, denNgay.Date, maNhomMon);
         }
+
+        public List<BaoCaoDatBanDTO> LayDatBan(DateTime tuNgay, DateTime denNgay)
+        {
+            phien.KiemTra("Quản lý");
+            if (tuNgay.Date > denNgay.Date) throw new ArgumentException("Từ ngày phải nhỏ hơn hoặc bằng Đến ngày.");
+            return baoCaoDAL.LayDatBan(tuNgay.Date, denNgay.Date);
+        }
     }
 }

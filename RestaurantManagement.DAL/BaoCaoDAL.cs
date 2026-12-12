@@ -43,6 +43,32 @@ namespace RestaurantManagement.DAL
             }
             return ketQua;
         }
+
+        public List<BaoCaoDatBanDTO> LayDatBan(DateTime tuNgay, DateTime denNgay)
+        {
+            var ketQua = new List<BaoCaoDatBanDTO>();
+            using (var ketNoi = KetNoi.Tao())
+            using (var lenh = new SqlCommand(@"
+                SELECT p.GioHen, k.TenKhuVuc, b.TenBan, p.TenKhach,
+                       p.SoDienThoai, p.SoKhach, p.TrangThai
+                FROM dbo.PhieuDatBan p
+                JOIN dbo.BanAn b ON b.MaBan = p.MaBan
+                JOIN dbo.KhuVuc k ON k.MaKhuVuc = b.MaKhuVuc
+                WHERE p.GioHen >= @tuNgay AND p.GioHen < @ngaySau
+                ORDER BY p.GioHen, k.TenKhuVuc, b.TenBan", ketNoi))
+            {
+                lenh.Parameters.Add("@tuNgay", SqlDbType.Date).Value = tuNgay;
+                lenh.Parameters.Add("@ngaySau", SqlDbType.Date).Value = denNgay.AddDays(1);
+                ketNoi.Open();
+                using (var doc = lenh.ExecuteReader())
+                    while (doc.Read()) ketQua.Add(new BaoCaoDatBanDTO
+                    {
+                        GioHen = doc.GetDateTime(0), TenKhuVuc = doc.GetString(1), TenBan = doc.GetString(2),
+                        TenKhach = doc.GetString(3), SoDienThoai = doc.GetString(4), SoKhachDat = doc.GetInt32(5), TrangThai = doc.GetString(6)
+                    });
+            }
+            return ketQua;
+        }
         public List<ThuTienTheoThuNganDTO> LayThuTienTheoThuNgan(DateTime tuNgay, DateTime denNgay, int maThuNgan = 0)
         {
             var ketQua = new List<ThuTienTheoThuNganDTO>();

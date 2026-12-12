@@ -9,6 +9,9 @@ namespace RestaurantManagement.GUI
         public event EventHandler MoLuotPhucVu;
         public event EventHandler MoThuTienTheoThuNgan;
         public event EventHandler MoMonBanChay;
+        public event EventHandler MoDatBan;
+
+        private void buttonDatBan_Click(object sender, EventArgs e) { MoDatBan?.Invoke(this, EventArgs.Empty); }
 
         public DanhSachBaoCaoControl()
         {
