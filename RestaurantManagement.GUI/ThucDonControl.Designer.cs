@@ -122,6 +122,7 @@
             this.textTimMon.Name = "textTimMon";
             this.textTimMon.Size = new System.Drawing.Size(210, 20);
             this.textTimMon.TabIndex = 1;
+            this.textTimMon.KeyDown += new System.Windows.Forms.KeyEventHandler(this.textTimMon_KeyDown);
 
             this.labelLocNhom.AutoSize = true;
             this.labelLocNhom.Location = new System.Drawing.Point(302, 26);
@@ -204,12 +205,13 @@
             this.gridNhomMon.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.gridNhomMon.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.gridNhomMon.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] { this.colMaNhomMon, this.colTenNhom });
-            this.gridNhomMon.Location = new System.Drawing.Point(12, 106);
+            this.gridNhomMon.Location = new System.Drawing.Point(12, 118);
+            this.gridNhomMon.RowHeadersVisible = false;
             this.gridNhomMon.MultiSelect = false;
             this.gridNhomMon.Name = "gridNhomMon";
             this.gridNhomMon.ReadOnly = true;
             this.gridNhomMon.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.gridNhomMon.Size = new System.Drawing.Size(214, 296);
+            this.gridNhomMon.Size = new System.Drawing.Size(214, 284);
             this.gridNhomMon.TabIndex = 5;
             this.gridNhomMon.SelectionChanged += new System.EventHandler(this.gridNhomMon_SelectionChanged);
 
@@ -217,6 +219,7 @@
             this.colMaNhomMon.HeaderText = "Mã nhóm";
             this.colMaNhomMon.Name = "colMaNhomMon";
             this.colMaNhomMon.ReadOnly = true;
+            this.colMaNhomMon.DefaultCellStyle.Format = "'NM'000";
             this.colMaNhomMon.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.AllCells;
             this.colTenNhom.DataPropertyName = "TenNhom";
             this.colTenNhom.HeaderText = "Tên nhóm";
@@ -340,12 +343,13 @@
             this.gridMonAn.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.gridMonAn.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
                 this.colMaMon,
-                this.colMonNhom,
                 this.colTenMon,
+                this.colMonNhom,
                 this.colGiaBan,
                 this.colTinhTrang
             });
             this.gridMonAn.Location = new System.Drawing.Point(14, 118);
+            this.gridMonAn.RowHeadersVisible = false;
             this.gridMonAn.MultiSelect = false;
             this.gridMonAn.Name = "gridMonAn";
             this.gridMonAn.ReadOnly = true;
@@ -363,6 +367,7 @@
             this.colMaMon.HeaderText = "Mã món";
             this.colMaMon.Name = "colMaMon";
             this.colMaMon.ReadOnly = true;
+            this.colMaMon.DefaultCellStyle.Format = "'M'000";
             this.colMaMon.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.AllCells;
             this.colTenMon.DataPropertyName = "TenMon";
             this.colTenMon.HeaderText = "Tên món";

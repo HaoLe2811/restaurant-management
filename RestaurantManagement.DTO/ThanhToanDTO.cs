@@ -8,7 +8,7 @@ namespace RestaurantManagement.DTO
         public int MaDon { get; set; }
         public string TenBan { get; set; }
         public string TenKhuVuc { get; set; }
-        public string HienThi { get { return TenBan + " - " + TenKhuVuc + " (#" + MaDon + ")"; } }
+        public string HienThi { get { return TenBan + " - " + TenKhuVuc + " (D" + MaDon.ToString("D3") + ")"; } }
     }
     public class MonThanhToanDTO
     {

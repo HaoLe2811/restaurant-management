@@ -60,7 +60,7 @@ namespace RestaurantManagement.GUI
         private void HienThiHoaDon()
         {
             gridMon.DataSource = hoaDon == null ? null : hoaDon.DanhSachMon;
-            textHoaDon.Text = hoaDon == null ? "Chọn bàn đang phục vụ." : (hoaDon.MaHoaDon == 0 ? "Chưa đủ điều kiện chốt hóa đơn" : "Hóa đơn #" + hoaDon.MaHoaDon + " - " + hoaDon.TrangThai);
+            textHoaDon.Text = hoaDon == null ? "Chọn bàn đang phục vụ." : (hoaDon.MaHoaDon == 0 ? "Chưa đủ điều kiện chốt hóa đơn" : "Hóa đơn HD" + hoaDon.MaHoaDon.ToString("D3") + " - " + hoaDon.TrangThai);
             textTong.Text = Tien(hoaDon == null ? 0 : hoaDon.TongTien);
             textCoc.Text = Tien(hoaDon == null ? 0 : hoaDon.TienCoc);
             textCanThu.Text = Tien(hoaDon == null ? 0 : hoaDon.CanThu);
@@ -99,7 +99,7 @@ namespace RestaurantManagement.GUI
                 decimal tien = hoaDon.CanThu == 0 ? 0 : numericTien.Value;
                 if (MessageBox.Show("Xác nhận đã nhận đủ tiền và trả lại tiền thừa/cọc dư (nếu có)?", "Xác nhận", MessageBoxButtons.YesNo) != DialogResult.Yes) return;
                 int ma = bll.ThanhToanTienMat(hoaDon, tien, checkTraCoc.Checked);
-                MessageBox.Show("Đã thanh toán hóa đơn #" + ma + ". Bàn chuyển sang Chờ dọn."); TaiDanhSach();
+                MessageBox.Show("Đã thanh toán hóa đơn HD" + ma.ToString("D3") + ". Bàn chuyển sang Chờ dọn."); TaiDanhSach();
             }
             catch (Exception ex) { BaoLoi(ex); }
         }
@@ -145,8 +145,16 @@ namespace RestaurantManagement.GUI
         private void buttonMoPhongThatBai_Click(object sender, EventArgs e) { GuiKetQua("Thất bại"); }
         private void TaiLichSu()
         {
-            int ma; int? tim = null;
-            if (!string.IsNullOrWhiteSpace(textTimMa.Text)) { if (!int.TryParse(textTimMa.Text, out ma) || ma <= 0) throw new InvalidOperationException("Mã hóa đơn phải là số nguyên dương."); tim = ma; }
+            int? tim = null;
+            string tuKhoa = textTimMa.Text.Trim();
+            if (tuKhoa.Length > 0)
+            {
+                if (tuKhoa.StartsWith("HD", StringComparison.OrdinalIgnoreCase))
+                    tuKhoa = tuKhoa.Substring(2);
+                if (!int.TryParse(tuKhoa, NumberStyles.None, CultureInfo.InvariantCulture, out int ma) || ma <= 0)
+                    throw new InvalidOperationException("Nhập mã hóa đơn như HD001 hoặc 1.");
+                tim = ma;
+            }
             gridLichSu.DataSource = bll.LichSu(dateTu.Value, dateDen.Value, tim);
             HienThiChiTietLichSu();
         }
@@ -155,7 +163,7 @@ namespace RestaurantManagement.GUI
         {
             var h = gridLichSu.CurrentRow == null ? null : gridLichSu.CurrentRow.DataBoundItem as HoaDonDTO;
             gridLichSuMon.DataSource = h == null ? null : h.DanhSachMon;
-            textChiTietLichSu.Text = h == null ? "Chưa chọn hóa đơn" : "#" + h.MaHoaDon + " | " + h.PhuongThuc + " | Cọc: " + Tien(h.TienCoc) + " | Thu thêm: " + Tien(h.TienKhachDua) + " | Trả cọc: " + Tien(h.TienTraCoc);
+            textChiTietLichSu.Text = h == null ? "Chưa chọn hóa đơn" : "HD" + h.MaHoaDon.ToString("D3") + " | " + h.PhuongThuc + " | Cọc: " + Tien(h.TienCoc) + " | Thu thêm: " + Tien(h.TienKhachDua) + " | Trả cọc: " + Tien(h.TienTraCoc);
         }
         private void gridLichSu_SelectionChanged(object sender, EventArgs e) { HienThiChiTietLichSu(); }
         private void buttonLuuCaiDat_Click(object sender, EventArgs e) { try { bll.CaiDatHanQR((int)numericHanQR.Value); MessageBox.Show("Đã lưu hạn QR cho giao dịch mới."); } catch (Exception ex) { BaoLoi(ex); } }

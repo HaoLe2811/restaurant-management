@@ -115,7 +115,7 @@ namespace RestaurantManagement.GUI
             this.gridPhieu.ColumnHeadersHeight = 34;
             this.gridPhieu.Columns.AddRange(new DataGridViewColumn[]
             {
-                new DataGridViewTextBoxColumn { DataPropertyName = "MaPhieu", HeaderText = "Mã phiếu", FillWeight = 65 },
+                new DataGridViewTextBoxColumn { DataPropertyName = "MaPhieu", HeaderText = "Mã phiếu", AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells, DefaultCellStyle = new DataGridViewCellStyle { Format = "'P'000" } },
                 new DataGridViewTextBoxColumn { DataPropertyName = "TenKhach", HeaderText = "Tên khách" },
                 new DataGridViewTextBoxColumn { DataPropertyName = "SoDienThoai", HeaderText = "Số điện thoại" },
                 new DataGridViewTextBoxColumn { DataPropertyName = "GioHen", HeaderText = "Giờ hẹn", FillWeight = 125,

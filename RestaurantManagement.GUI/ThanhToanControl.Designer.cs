@@ -343,7 +343,8 @@
             this.gridLichSuMaHoaDon.Name = "gridLichSuMaHoaDon";
             this.gridLichSuMaHoaDon.HeaderText = "Mã HĐ";
             this.gridLichSuMaHoaDon.DataPropertyName = "MaHoaDon";
-            this.gridLichSuMaHoaDon.FillWeight = 45F;
+            this.gridLichSuMaHoaDon.DefaultCellStyle.Format = "'HD'000";
+            this.gridLichSuMaHoaDon.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.AllCells;
             this.gridLichSuTenBan.Name = "gridLichSuTenBan";
             this.gridLichSuTenBan.HeaderText = "Bàn";
             this.gridLichSuTenBan.DataPropertyName = "TenBan";

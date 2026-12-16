@@ -79,6 +79,13 @@ namespace RestaurantManagement.GUI
             gridMonAn.DataSource = danhSachMon;
         }
 
+        private void textTimMon_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.KeyCode != Keys.Enter) return;
+            e.SuppressKeyPress = true;
+            buttonTimMon.PerformClick();
+        }
+
         private void buttonTimMon_Click(object sender, EventArgs e)
         {
             try

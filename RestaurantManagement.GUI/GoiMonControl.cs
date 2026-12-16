@@ -79,7 +79,7 @@ namespace RestaurantManagement.GUI
             dong.AddRange(monDaGui);
             gridChiTiet.DataSource = dong;
             labelDon.Text = donHienTai != null
-                ? $"{donHienTai.TenBan} | Đơn #{donHienTai.MaDon}"
+                ? $"{donHienTai.TenBan} | Đơn D{donHienTai.MaDon:000}"
                 : BanDangChon != null ? $"{BanDangChon.TenBan} chưa có đơn"
                 : listBan.Items.Count == 0 ? "Chưa có bàn đang phục vụ" : "Chọn bàn để xem đơn";
             decimal tong = dong.Where(mon => mon.TrangThaiMon != "Đã hủy" && mon.TrangThaiMon != "Bị từ chối")

@@ -99,7 +99,7 @@
               <TablixCell><CellContents>
                 <Textbox Name="MaHoaDon">
                   <CanGrow>true</CanGrow>
-                  <Paragraphs><Paragraph><TextRuns><TextRun><Value>=Fields!MaHoaDon.Value</Value><Style>
+                  <Paragraphs><Paragraph><TextRuns><TextRun><Value>="HD" &amp; Format(Fields!MaHoaDon.Value, "000")</Value><Style>
                     <FontFamily>Times New Roman</FontFamily><FontSize>12pt</FontSize>
                   </Style></TextRun></TextRuns><Style><TextAlign>Center</TextAlign></Style></Paragraph></Paragraphs>
                   <Style><Border><Color>Black</Color><Style>Solid</Style><Width>0.5pt</Width></Border>

@@ -22,35 +22,113 @@ namespace RestaurantManagement.GUI
             this.danhSachBan = danhSachBan;
             banAnBLL = new BanAnBLL(phien);
             bool quanLy = phien.TaiKhoan.TenVaiTro == "Quản lý";
-            buttonThem.Enabled = buttonSua.Enabled = buttonXoa.Enabled = quanLy;
-            buttonKhuVuc.Visible = quanLy;
-            gridBanAn.AutoGenerateColumns = false;
-            XuLy(() =>
-            {
-                comboKhuVuc.DisplayMember = "Value";
-                comboKhuVuc.ValueMember = "Key";
-                TaiLaiKhuVuc();
-            });
-            gridBanAn.DataSource = danhSachBan;
-        }
-
-        private void buttonKhuVuc_Click(object sender, EventArgs e)
-        {
-            XuLy(() =>
-            {
-                using (var form = new KhuVucForm(banAnBLL))
-                    form.ShowDialog(this);
-                TaiLaiKhuVuc();
-            });
+            buttonThemBan.Enabled = buttonSuaBan.Enabled = buttonXoaBan.Enabled = quanLy;
+            buttonThemKhuVuc.Enabled = buttonSuaKhuVuc.Enabled = buttonXoaKhuVuc.Enabled = quanLy;
+            textTenBan.ReadOnly = textTenKhuVuc.ReadOnly = !quanLy;
+            numericSucChua.Enabled = comboKhuVuc.Enabled = quanLy;
+            XuLy(TaiLaiKhuVuc);
+            LocBan();
         }
 
         private void TaiLaiKhuVuc()
         {
-            var maDangChon = comboKhuVuc.SelectedValue;
-            var danhSachKhuVuc = banAnBLL.LayKhuVuc();
-            comboKhuVuc.DataSource = danhSachKhuVuc;
-            if (maDangChon is int ma && danhSachKhuVuc.Exists(k => k.Key == ma))
-                comboKhuVuc.SelectedValue = ma;
+            int maLoc = comboLocKhuVuc.SelectedValue is int ma ? ma : 0;
+            var khuVuc = banAnBLL.LayKhuVuc();
+            gridKhuVuc.DataSource = khuVuc;
+            if (khuVuc.Count == 0) textTenKhuVuc.Clear();
+
+            // Ba danh sách có lựa chọn độc lập để thao tác sửa không đổi bộ lọc.
+            comboKhuVuc.DisplayMember = "Value";
+            comboKhuVuc.ValueMember = "Key";
+            comboKhuVuc.DataSource = new List<KeyValuePair<int, string>>(khuVuc);
+
+            var boLoc = new List<KeyValuePair<int, string>>(khuVuc);
+            boLoc.Insert(0, new KeyValuePair<int, string>(0, "Tất cả khu vực"));
+            comboLocKhuVuc.DisplayMember = "Value";
+            comboLocKhuVuc.ValueMember = "Key";
+            comboLocKhuVuc.DataSource = boLoc;
+            comboLocKhuVuc.SelectedValue = khuVuc.Exists(k => k.Key == maLoc) ? maLoc : 0;
+        }
+
+        private void LocBan()
+        {
+            if (danhSachBan == null) return;
+            int maLoc = comboLocKhuVuc.SelectedValue is int ma ? ma : 0;
+            string ten = textTimBan.Text.Trim();
+            // Giữ nguyên danh sách đầy đủ mà MainForm dùng cho trang Đặt bàn.
+            var ketQua = danhSachBan.FindAll(ban =>
+                (maLoc == 0 || ban.MaKhuVuc == maLoc) &&
+                ban.TenBan.IndexOf(ten, StringComparison.CurrentCultureIgnoreCase) >= 0);
+            gridBanAn.DataSource = ketQua;
+            if (ketQua.Count == 0)
+            {
+                textTenBan.Clear();
+                numericSucChua.Value = 1;
+                if (maLoc > 0) comboKhuVuc.SelectedValue = maLoc;
+            }
+        }
+
+        private void buttonTimBan_Click(object sender, EventArgs e)
+        {
+            LocBan();
+        }
+
+        private void textTimBan_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.KeyCode != Keys.Enter) return;
+            e.SuppressKeyPress = true;
+            LocBan();
+        }
+
+        private void comboLocKhuVuc_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            LocBan();
+        }
+
+        private void gridKhuVuc_SelectionChanged(object sender, EventArgs e)
+        {
+            if (gridKhuVuc.CurrentRow?.DataBoundItem is KeyValuePair<int, string> khuVuc)
+                textTenKhuVuc.Text = khuVuc.Value;
+        }
+
+        private KeyValuePair<int, string> KhuVucDangChon()
+        {
+            if (gridKhuVuc.CurrentRow?.DataBoundItem is KeyValuePair<int, string> khuVuc)
+                return khuVuc;
+            throw new InvalidOperationException("Vui lòng chọn khu vực trong bảng.");
+        }
+
+        private void buttonThemKhuVuc_Click(object sender, EventArgs e)
+        {
+            XuLy(() => LuuKhuVuc(0), true);
+        }
+
+        private void buttonSuaKhuVuc_Click(object sender, EventArgs e)
+        {
+            XuLy(() => LuuKhuVuc(KhuVucDangChon().Key), true);
+        }
+
+        private void LuuKhuVuc(int maKhuVuc)
+        {
+            if (!banAnBLL.LuuKhuVuc(maKhuVuc, textTenKhuVuc.Text))
+                throw new InvalidOperationException("Khu vực đã bị xóa.");
+            TaiLaiKhuVuc();
+            TaiLaiBang();
+        }
+
+        private void buttonXoaKhuVuc_Click(object sender, EventArgs e)
+        {
+            XuLy(() =>
+            {
+                var khuVuc = KhuVucDangChon();
+                if (MessageBox.Show(this, "Xóa khu vực " + khuVuc.Value + "?", "Xác nhận",
+                    MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) != DialogResult.Yes)
+                    return;
+                if (!banAnBLL.XoaKhuVuc(khuVuc.Key))
+                    throw new InvalidOperationException("Khu vực đã bị xóa.");
+                TaiLaiKhuVuc();
+                TaiLaiBang();
+            }, true);
         }
 
         private BanAnDTO BanDangChon()
@@ -67,17 +145,17 @@ namespace RestaurantManagement.GUI
             comboKhuVuc.SelectedValue = ban.MaKhuVuc;
         }
 
-        private void buttonThem_Click(object sender, EventArgs e)
+        private void buttonThemBan_Click(object sender, EventArgs e)
         {
             XuLy(() => LuuBan(0));
         }
 
-        private void buttonSua_Click(object sender, EventArgs e)
+        private void buttonSuaBan_Click(object sender, EventArgs e)
         {
             XuLy(() => LuuBan(LayBanCoTheSuaXoa().MaBan));
         }
 
-        private void buttonXoa_Click(object sender, EventArgs e)
+        private void buttonXoaBan_Click(object sender, EventArgs e)
         {
             XuLy(() =>
             {
@@ -117,16 +195,20 @@ namespace RestaurantManagement.GUI
             gridBanAn.DataSource = null;
             danhSachBan.Clear();
             danhSachBan.AddRange(danhSachMoi);
-            gridBanAn.DataSource = danhSachBan;
+            LocBan();
         }
 
-        private void XuLy(Action thaoTac)
+        private void XuLy(Action thaoTac, bool laKhuVuc = false)
         {
             try { thaoTac(); }
             catch (SqlException ex)
             {
-                string loi = ex.Number == 547 ? "Bàn hoặc khu vực đang được dữ liệu khác sử dụng." :
-                    ex.Number == 2601 || ex.Number == 2627 ? "Tên bàn đã tồn tại." : ex.Message;
+                string loi = "Không thể cập nhật dữ liệu. Hãy kiểm tra kết nối SQL Server.";
+                if (ex.Number == 547)
+                    loi = laKhuVuc ? "Hãy chuyển các bàn sang khu vực khác trước khi xóa khu vực này."
+                                    : "Bàn hoặc khu vực đang được dữ liệu khác sử dụng.";
+                if (ex.Number == 2601 || ex.Number == 2627)
+                    loi = laKhuVuc ? "Tên khu vực đã tồn tại." : "Tên bàn đã tồn tại.";
                 MessageBox.Show(loi, "Quản lý bàn", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
             catch (Exception ex) when (ex is ArgumentException || ex is InvalidOperationException || ex is UnauthorizedAccessException)

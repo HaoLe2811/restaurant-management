@@ -11,7 +11,9 @@ namespace RestaurantManagement.DAL
         {
             var danhSach = new List<BanAnDTO>();
             using (var ketNoi = KetNoi.Tao())
-            using (var lenh = new SqlCommand("SELECT TenBan, SucChua, TrangThai, MaBan, MaKhuVuc FROM dbo.BanAn ORDER BY TenBan", ketNoi))
+            using (var lenh = new SqlCommand(@"SELECT b.TenBan, b.SucChua, b.TrangThai, b.MaBan, b.MaKhuVuc, k.TenKhuVuc
+                FROM dbo.BanAn b JOIN dbo.KhuVuc k ON k.MaKhuVuc = b.MaKhuVuc
+                ORDER BY b.TenBan", ketNoi))
             {
                 ketNoi.Open();
                 using (var doc = lenh.ExecuteReader())
@@ -24,7 +26,8 @@ namespace RestaurantManagement.DAL
                             SucChua = doc.GetInt32(1),
                             TrangThai = doc.GetString(2),
                             MaBan = doc.GetInt32(3),
-                            MaKhuVuc = doc.GetInt32(4)
+                            MaKhuVuc = doc.GetInt32(4),
+                            TenKhuVuc = doc.GetString(5)
                         });
                     }
                 }
