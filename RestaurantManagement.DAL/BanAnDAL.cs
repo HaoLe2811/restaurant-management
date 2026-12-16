@@ -63,6 +63,32 @@ namespace RestaurantManagement.DAL
             }
         }
 
+        public bool LuuKhuVuc(int maKhuVuc, string tenKhuVuc)
+        {
+            string sql = maKhuVuc == 0
+                ? "INSERT dbo.KhuVuc (TenKhuVuc) VALUES (@TenKhuVuc)"
+                : "UPDATE dbo.KhuVuc SET TenKhuVuc = @TenKhuVuc WHERE MaKhuVuc = @MaKhuVuc";
+            using (var ketNoi = KetNoi.Tao())
+            using (var lenh = new SqlCommand(sql, ketNoi))
+            {
+                lenh.Parameters.Add("@MaKhuVuc", System.Data.SqlDbType.Int).Value = maKhuVuc;
+                lenh.Parameters.Add("@TenKhuVuc", System.Data.SqlDbType.NVarChar, 60).Value = tenKhuVuc;
+                ketNoi.Open();
+                return lenh.ExecuteNonQuery() == 1;
+            }
+        }
+
+        public bool XoaKhuVuc(int maKhuVuc)
+        {
+            using (var ketNoi = KetNoi.Tao())
+            using (var lenh = new SqlCommand("DELETE dbo.KhuVuc WHERE MaKhuVuc = @MaKhuVuc", ketNoi))
+            {
+                lenh.Parameters.Add("@MaKhuVuc", System.Data.SqlDbType.Int).Value = maKhuVuc;
+                ketNoi.Open();
+                return lenh.ExecuteNonQuery() == 1;
+            }
+        }
+
         public bool XoaBan(int maBan)
         {
             using (var ketNoi = KetNoi.Tao())

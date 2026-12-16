@@ -23,14 +23,34 @@ namespace RestaurantManagement.GUI
             banAnBLL = new BanAnBLL(phien);
             bool quanLy = phien.TaiKhoan.TenVaiTro == "Quản lý";
             buttonThem.Enabled = buttonSua.Enabled = buttonXoa.Enabled = quanLy;
+            buttonKhuVuc.Visible = quanLy;
             gridBanAn.AutoGenerateColumns = false;
             XuLy(() =>
             {
                 comboKhuVuc.DisplayMember = "Value";
                 comboKhuVuc.ValueMember = "Key";
-                comboKhuVuc.DataSource = banAnBLL.LayKhuVuc();
+                TaiLaiKhuVuc();
             });
             gridBanAn.DataSource = danhSachBan;
+        }
+
+        private void buttonKhuVuc_Click(object sender, EventArgs e)
+        {
+            XuLy(() =>
+            {
+                using (var form = new KhuVucForm(banAnBLL))
+                    form.ShowDialog(this);
+                TaiLaiKhuVuc();
+            });
+        }
+
+        private void TaiLaiKhuVuc()
+        {
+            var maDangChon = comboKhuVuc.SelectedValue;
+            var danhSachKhuVuc = banAnBLL.LayKhuVuc();
+            comboKhuVuc.DataSource = danhSachKhuVuc;
+            if (maDangChon is int ma && danhSachKhuVuc.Exists(k => k.Key == ma))
+                comboKhuVuc.SelectedValue = ma;
         }
 
         private BanAnDTO BanDangChon()

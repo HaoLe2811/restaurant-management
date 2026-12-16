@@ -23,6 +23,22 @@ namespace RestaurantManagement.BLL
 
         public List<KeyValuePair<int, string>> LayKhuVuc() { return dal.LayKhuVuc(); }
 
+        public bool LuuKhuVuc(int maKhuVuc, string tenKhuVuc)
+        {
+            phien.KiemTra("Quản lý");
+            tenKhuVuc = (tenKhuVuc ?? "").Trim();
+            if (tenKhuVuc.Length == 0 || tenKhuVuc.Length > 60)
+                throw new System.ArgumentException("Tên khu vực phải có từ 1 đến 60 ký tự.");
+
+            return dal.LuuKhuVuc(maKhuVuc, tenKhuVuc);
+        }
+
+        public bool XoaKhuVuc(int maKhuVuc)
+        {
+            phien.KiemTra("Quản lý");
+            return dal.XoaKhuVuc(maKhuVuc);
+        }
+
         public bool LuuBan(BanAnDTO ban)
         {
             phien.KiemTra("Quản lý");

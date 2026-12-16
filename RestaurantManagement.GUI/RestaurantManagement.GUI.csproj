@@ -60,6 +60,12 @@
     <Compile Include="BanAnControl.Designer.cs">
       <DependentUpon>BanAnControl.cs</DependentUpon>
     </Compile>
+    <Compile Include="KhuVucForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="KhuVucForm.Designer.cs">
+      <DependentUpon>KhuVucForm.cs</DependentUpon>
+    </Compile>
     <Compile Include="DatBanControl.cs">
       <SubType>UserControl</SubType>
     </Compile>

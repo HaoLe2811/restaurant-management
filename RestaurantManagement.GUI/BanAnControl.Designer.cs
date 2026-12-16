@@ -12,6 +12,7 @@ namespace RestaurantManagement.GUI
         private Button buttonThem;
         private Button buttonSua;
         private Button buttonXoa;
+        private Button buttonKhuVuc;
         private Label label0;
         private Label label1;
         private Label label2;
@@ -106,6 +107,14 @@ namespace RestaurantManagement.GUI
             this.buttonXoa.UseVisualStyleBackColor = true;
             this.buttonXoa.Click += new System.EventHandler(this.buttonXoa_Click);
             this.Controls.Add(this.buttonXoa);
+            this.buttonKhuVuc = new Button();
+            this.buttonKhuVuc.Name = "buttonKhuVuc";
+            this.buttonKhuVuc.Location = new Point(561, 28);
+            this.buttonKhuVuc.Size = new Size(110, 26);
+            this.buttonKhuVuc.Text = "Khu vực";
+            this.buttonKhuVuc.UseVisualStyleBackColor = true;
+            this.buttonKhuVuc.Click += this.buttonKhuVuc_Click;
+            this.Controls.Add(this.buttonKhuVuc);
             this.label0 = new Label();
             this.label0.Location = new Point(8, 8);
             this.label0.AutoSize = true;
