@@ -65,6 +65,7 @@ namespace RestaurantManagement.GUI
                 textTenBan.Clear();
                 numericSucChua.Value = 1;
                 if (maLoc > 0) comboKhuVuc.SelectedValue = maLoc;
+                else comboKhuVuc.SelectedIndex = -1;
             }
         }
 
@@ -161,7 +162,7 @@ namespace RestaurantManagement.GUI
             {
                 BanAnDTO ban = LayBanCoTheSuaXoa();
                 if (MessageBox.Show("Xóa bàn " + ban.TenBan + "?", "Xác nhận",
-                    MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes) return;
+                    MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) != DialogResult.Yes) return;
                 if (!banAnBLL.XoaBan(ban.MaBan))
                     throw new InvalidOperationException("Bàn không còn sẵn sàng hoặc đã bị xóa.");
                 TaiLaiBang();
@@ -185,7 +186,7 @@ namespace RestaurantManagement.GUI
                 MaKhuVuc = comboKhuVuc.SelectedValue is int maKhuVuc ? maKhuVuc : 0
             };
             if (!banAnBLL.LuuBan(ban))
-                throw new InvalidOperationException("Bàn không còn sẵn sàng hoặc đã bị xóa.");
+                throw new InvalidOperationException("Không thể sửa. Kiểm tra bàn còn sẵn sàng và sức chứa đủ cho các phiếu đã đặt.");
             TaiLaiBang();
         }
 

@@ -38,6 +38,7 @@ namespace RestaurantManagement.GUI
 
         private void TaiDanhSachNhomMon()
         {
+            int maLoc = comboLocNhom.SelectedValue is int ma ? ma : 0;
             dangTaiDuLieu = true;
             try
             {
@@ -45,6 +46,7 @@ namespace RestaurantManagement.GUI
 
                 gridNhomMon.DataSource = null;
                 gridNhomMon.DataSource = danhSachNhom;
+                if (danhSachNhom.Count == 0) textTenNhom.Clear();
 
                 comboNhomMon.DataSource = null;
                 comboNhomMon.DisplayMember = "TenNhom";
@@ -61,6 +63,7 @@ namespace RestaurantManagement.GUI
                 comboLocNhom.DisplayMember = "TenNhom";
                 comboLocNhom.ValueMember = "MaNhomMon";
                 comboLocNhom.DataSource = danhSachLoc;
+                comboLocNhom.SelectedValue = danhSachNhom.Exists(n => n.MaNhomMon == maLoc) ? maLoc : 0;
             }
             finally
             {
@@ -77,6 +80,16 @@ namespace RestaurantManagement.GUI
             List<MonAnDTO> danhSachMon = thucDonBll.LayDanhSachMonAn(textTimMon.Text, maNhomLoc);
             gridMonAn.DataSource = null;
             gridMonAn.DataSource = danhSachMon;
+            if (danhSachMon.Count == 0)
+            {
+                textTenMon.Clear();
+                numericGiaBan.Value = 0;
+                comboTinhTrang.SelectedIndex = 0;
+                if (maNhomLoc.HasValue)
+                    comboNhomMon.SelectedValue = maNhomLoc.Value;
+                else
+                    comboNhomMon.SelectedIndex = -1;
+            }
         }
 
         private void textTimMon_KeyDown(object sender, KeyEventArgs e)
@@ -176,6 +189,10 @@ namespace RestaurantManagement.GUI
                 return;
             }
 
+            if (MessageBox.Show(this, "Xóa nhóm " + nhom.TenNhom + "?", "Xác nhận",
+                MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) != DialogResult.Yes)
+                return;
+
             try
             {
                 string loi = thucDonBll.XoaNhomMon(nhom.MaNhomMon);
@@ -274,6 +291,11 @@ namespace RestaurantManagement.GUI
                 MessageBox.Show("Vui lòng chọn món ăn cần xóa.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
+
+            string cauHoi = "Xóa món " + mon.TenMon + "? Nếu đã có trong đơn, món sẽ được chuyển sang Ngừng bán.";
+            if (MessageBox.Show(this, cauHoi, "Xác nhận", MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) != DialogResult.Yes)
+                return;
 
             try
             {

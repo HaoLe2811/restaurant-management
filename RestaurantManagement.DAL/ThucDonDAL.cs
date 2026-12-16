@@ -110,7 +110,7 @@ namespace RestaurantManagement.DAL
                 SELECT m.MaMon, m.MaNhomMon, n.TenNhom, m.TenMon, m.GiaBan, m.TinhTrangBan
                 FROM dbo.MonAn m
                 INNER JOIN dbo.NhomMon n ON m.MaNhomMon = n.MaNhomMon
-                WHERE (@TuKhoa IS NULL OR m.TenMon LIKE N'%' + @TuKhoa + N'%')
+                WHERE (@TuKhoa IS NULL OR CHARINDEX(@TuKhoa, m.TenMon) > 0)
                   AND (@MaNhomMon IS NULL OR m.MaNhomMon = @MaNhomMon)
                 ORDER BY n.TenNhom, m.TenMon";
 
