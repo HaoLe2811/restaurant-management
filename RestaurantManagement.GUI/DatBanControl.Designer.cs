@@ -12,6 +12,7 @@ namespace RestaurantManagement.GUI
         private ComboBox comboBan;
         private Button buttonLuu;
         private Button buttonNhanBan;
+        private Button buttonXacNhanPhieu;
         private Button buttonTaiPhieu;
         private DataGridView gridPhieu;
         private Label nhan0;
@@ -29,6 +30,7 @@ namespace RestaurantManagement.GUI
             this.comboBan = new System.Windows.Forms.ComboBox();
             this.buttonLuu = new System.Windows.Forms.Button();
             this.buttonNhanBan = new Button();
+            this.buttonXacNhanPhieu = new Button();
             this.buttonTaiPhieu = new Button();
             this.gridPhieu = new System.Windows.Forms.DataGridView();
             this.nhan0 = new System.Windows.Forms.Label();
@@ -133,6 +135,7 @@ namespace RestaurantManagement.GUI
             this.gridPhieu.RowHeadersWidth = 62;
             this.gridPhieu.Size = new System.Drawing.Size(648, 205);
             this.gridPhieu.TabIndex = 6;
+            this.gridPhieu.CurrentCellChanged += this.gridPhieu_CurrentCellChanged;
             // 
             // nhan0
             // 
@@ -187,13 +190,21 @@ namespace RestaurantManagement.GUI
             this.buttonNhanBan.Text = "Nhận bàn";
             this.buttonNhanBan.Location = new System.Drawing.Point(282, 199);
             this.buttonNhanBan.Size = new System.Drawing.Size(120, 30);
+            this.buttonNhanBan.Enabled = false;
             this.buttonNhanBan.Click += this.buttonNhanBan_Click;
             this.buttonTaiPhieu.Name = "buttonTaiPhieu";
             this.buttonTaiPhieu.Text = "Tải lại phiếu";
-            this.buttonTaiPhieu.Location = new System.Drawing.Point(414, 199);
+            this.buttonTaiPhieu.Location = new System.Drawing.Point(544, 199);
             this.buttonTaiPhieu.Size = new System.Drawing.Size(120, 30);
             this.buttonTaiPhieu.Click += this.buttonTaiPhieu_Click;
             this.Controls.Add(this.buttonLuu);
+            this.buttonXacNhanPhieu.Name = "buttonXacNhanPhieu";
+            this.buttonXacNhanPhieu.Text = "Xác nhận phiếu";
+            this.buttonXacNhanPhieu.Location = new Point(414, 199);
+            this.buttonXacNhanPhieu.Size = new Size(125, 30);
+            this.buttonXacNhanPhieu.Enabled = false;
+            this.buttonXacNhanPhieu.Click += this.buttonXacNhanPhieu_Click;
+            this.Controls.Add(this.buttonXacNhanPhieu);
             this.Controls.Add(this.buttonNhanBan);
             this.Controls.Add(this.buttonTaiPhieu);
             this.Controls.Add(this.gridPhieu);

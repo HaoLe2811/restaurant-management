@@ -52,8 +52,8 @@ namespace RestaurantManagement.DAL
                 SELECT p.GioHen, k.TenKhuVuc, b.TenBan, p.TenKhach,
                        p.SoDienThoai, p.SoKhach, p.TrangThai
                 FROM dbo.PhieuDatBan p
-                JOIN dbo.BanAn b ON b.MaBan = p.MaBan
-                JOIN dbo.KhuVuc k ON k.MaKhuVuc = b.MaKhuVuc
+                LEFT JOIN dbo.BanAn b ON b.MaBan = p.MaBan
+                LEFT JOIN dbo.KhuVuc k ON k.MaKhuVuc = b.MaKhuVuc
                 WHERE p.GioHen >= @tuNgay AND p.GioHen < @ngaySau
                 ORDER BY p.GioHen, k.TenKhuVuc, b.TenBan", ketNoi))
             {
@@ -63,7 +63,8 @@ namespace RestaurantManagement.DAL
                 using (var doc = lenh.ExecuteReader())
                     while (doc.Read()) ketQua.Add(new BaoCaoDatBanDTO
                     {
-                        GioHen = doc.GetDateTime(0), TenKhuVuc = doc.GetString(1), TenBan = doc.GetString(2),
+                        GioHen = doc.GetDateTime(0), TenKhuVuc = doc.IsDBNull(1) ? "" : doc.GetString(1),
+                        TenBan = doc.IsDBNull(2) ? "Chưa gán bàn" : doc.GetString(2),
                         TenKhach = doc.GetString(3), SoDienThoai = doc.GetString(4), SoKhachDat = doc.GetInt32(5), TrangThai = doc.GetString(6)
                     });
             }

@@ -45,13 +45,17 @@ IF OBJECT_ID(N'dbo.PhieuDatBan', N'U') IS NULL
 CREATE TABLE dbo.PhieuDatBan
 (
     MaPhieu int IDENTITY PRIMARY KEY,
-    MaBan int NOT NULL REFERENCES dbo.BanAn(MaBan),
+    MaBan int NULL REFERENCES dbo.BanAn(MaBan),
     TenKhach nvarchar(80) NOT NULL,
     SoDienThoai nvarchar(25) NOT NULL,
     GioHen datetime2(0) NOT NULL,
     SoKhach int NOT NULL CHECK (SoKhach > 0),
     TrangThai nvarchar(20) NOT NULL DEFAULT N'Đã đặt'
-        CHECK (TrangThai IN (N'Đã đặt', N'Đã nhận bàn', N'Đã hủy', N'Không đến'))
+        CONSTRAINT CK_PhieuDatBan_TrangThai CHECK (TrangThai IN (N'Chờ xác nhận', N'Đã đặt', N'Đã nhận bàn', N'Đã hủy', N'Không đến')),
+    CONSTRAINT CK_PhieuDatBan_GanBan CHECK (
+        (TrangThai = N'Chờ xác nhận' AND MaBan IS NULL)
+        OR (TrangThai IN (N'Đã đặt', N'Đã nhận bàn') AND MaBan IS NOT NULL)
+        OR TrangThai IN (N'Đã hủy', N'Không đến'))
 );
 IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE object_id = OBJECT_ID(N'dbo.PhieuDatBan') AND name = N'IX_PhieuDatBan_Ban_GioHen')
 CREATE INDEX IX_PhieuDatBan_Ban_GioHen

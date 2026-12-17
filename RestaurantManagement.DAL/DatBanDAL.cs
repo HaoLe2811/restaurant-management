@@ -15,8 +15,8 @@ namespace RestaurantManagement.DAL
             using (var lenh = new SqlCommand(@"
                 SELECT p.MaPhieu, p.MaBan, p.TenKhach, p.SoDienThoai, p.GioHen,
                        p.SoKhach, b.TenBan, p.TrangThai
-                FROM dbo.PhieuDatBan p JOIN dbo.BanAn b ON b.MaBan = p.MaBan
-                ORDER BY p.GioHen DESC, p.MaPhieu DESC", ketNoi))
+                FROM dbo.PhieuDatBan p LEFT JOIN dbo.BanAn b ON b.MaBan = p.MaBan
+                ORDER BY CASE WHEN p.TrangThai=N'Chờ xác nhận' THEN 0 ELSE 1 END, p.GioHen DESC, p.MaPhieu DESC", ketNoi))
             {
                 ketNoi.Open();
                 using (var doc = lenh.ExecuteReader())
@@ -25,12 +25,12 @@ namespace RestaurantManagement.DAL
                         danhSach.Add(new PhieuDatBanDTO
                         {
                             MaPhieu = doc.GetInt32(0),
-                            MaBan = doc.GetInt32(1),
+                            MaBan = doc.IsDBNull(1) ? (int?)null : doc.GetInt32(1),
                             TenKhach = doc.GetString(2),
                             SoDienThoai = doc.GetString(3),
                             GioHen = doc.GetDateTime(4),
                             SoKhach = doc.GetInt32(5),
-                            TenBan = doc.GetString(6),
+                            TenBan = doc.IsDBNull(6) ? "Chưa gán bàn" : doc.GetString(6),
                             TrangThai = doc.GetString(7)
                         });
                 }
@@ -52,14 +52,45 @@ namespace RestaurantManagement.DAL
                                WHERE MaBan=@ban AND TrangThai=N'Đã đặt'
                                  AND GioHen>DATEADD(hour,-2,@gio) AND GioHen<DATEADD(hour,2,@gio))
                         THROW 51011, N'Bàn đã có phiếu đặt trùng giờ.', 1;
-                    INSERT dbo.PhieuDatBan (MaBan,TenKhach,SoDienThoai,GioHen,SoKhach)
-                    VALUES (@ban,@ten,@dienThoai,@gio,@soKhach);", ketNoi, giaoDich))
+                    INSERT dbo.PhieuDatBan (MaBan,TenKhach,SoDienThoai,GioHen,SoKhach,TrangThai)
+                    VALUES (@ban,@ten,@dienThoai,@gio,@soKhach,N'Đã đặt');", ketNoi, giaoDich))
                 {
-                    lenh.Parameters.Add("@ban", SqlDbType.Int).Value = phieu.MaBan;
+                    lenh.Parameters.Add("@ban", SqlDbType.Int).Value = phieu.MaBan.Value;
                     lenh.Parameters.Add("@ten", SqlDbType.NVarChar, 80).Value = phieu.TenKhach;
                     lenh.Parameters.Add("@dienThoai", SqlDbType.NVarChar, 25).Value = phieu.SoDienThoai;
                     lenh.Parameters.Add("@gio", SqlDbType.DateTime2).Value = phieu.GioHen;
                     lenh.Parameters.Add("@soKhach", SqlDbType.Int).Value = phieu.SoKhach;
+                    lenh.ExecuteNonQuery();
+                    giaoDich.Commit();
+                }
+            }
+        }
+
+        public void XacNhanPhieu(int maPhieu, int maBan)
+        {
+            using (var ketNoi = KetNoi.Tao())
+            {
+                ketNoi.Open();
+                using (var giaoDich = ketNoi.BeginTransaction())
+                using (var lenh = new SqlCommand(@"
+                    DECLARE @sucChua int, @soKhach int, @gio datetime2;
+                    SELECT @sucChua=SucChua FROM dbo.BanAn WITH (UPDLOCK,HOLDLOCK) WHERE MaBan=@ban;
+                    SELECT @soKhach=SoKhach, @gio=GioHen FROM dbo.PhieuDatBan WITH (UPDLOCK,HOLDLOCK)
+                        WHERE MaPhieu=@phieu AND MaBan IS NULL AND TrangThai=N'Chờ xác nhận';
+                    IF @gio IS NULL
+                        THROW 51014, N'Phiếu đã được xử lý. Hãy tải lại danh sách.', 1;
+                    IF @gio <= SYSDATETIME()
+                        THROW 51015, N'Giờ hẹn đã qua.', 1;
+                    IF @sucChua IS NULL OR @sucChua < @soKhach
+                        THROW 51010, N'Bàn không còn đủ chỗ hoặc đã bị xóa.', 1;
+                    IF EXISTS (SELECT 1 FROM dbo.PhieuDatBan WITH (UPDLOCK,HOLDLOCK)
+                               WHERE MaBan=@ban AND TrangThai=N'Đã đặt'
+                                 AND GioHen>DATEADD(hour,-2,@gio) AND GioHen<DATEADD(hour,2,@gio))
+                        THROW 51011, N'Bàn đã có phiếu đặt trùng giờ.', 1;
+                    UPDATE dbo.PhieuDatBan SET MaBan=@ban, TrangThai=N'Đã đặt' WHERE MaPhieu=@phieu;", ketNoi, giaoDich))
+                {
+                    lenh.Parameters.Add("@phieu", SqlDbType.Int).Value = maPhieu;
+                    lenh.Parameters.Add("@ban", SqlDbType.Int).Value = maBan;
                     lenh.ExecuteNonQuery();
                     giaoDich.Commit();
                 }

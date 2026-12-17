@@ -44,12 +44,22 @@ namespace RestaurantManagement.BLL
             return null;
         }
 
+        public void XacNhanPhieu(PhieuDatBanDTO phieu, BanAnDTO ban)
+        {
+            phien.KiemTra("Phục vụ", "Quản lý");
+            if (phieu == null || phieu.TrangThai != "Chờ xác nhận")
+                throw new InvalidOperationException("Hãy chọn phiếu đang chờ xác nhận.");
+            if (ban == null || ban.SucChua < phieu.SoKhach)
+                throw new InvalidOperationException("Hãy chọn bàn đủ chỗ cho phiếu.");
+            dal.XacNhanPhieu(phieu.MaPhieu, ban.MaBan);
+        }
+
         public void NhanBan(PhieuDatBanDTO phieuDat)
         {
             phien.KiemTra("Phục vụ", "Quản lý");
-            if (phieuDat == null || phieuDat.TrangThai != "Đã đặt")
+            if (phieuDat == null || !phieuDat.MaBan.HasValue || phieuDat.TrangThai != "Đã đặt")
                 throw new InvalidOperationException("Hãy chọn một phiếu đang ở trạng thái Đã đặt.");
-            dal.NhanBan(phieuDat.MaPhieu, phieuDat.MaBan);
+            dal.NhanBan(phieuDat.MaPhieu, phieuDat.MaBan.Value);
         }
     }
 }

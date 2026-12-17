@@ -40,6 +40,24 @@ internal static class GoiMonTests
     {
         var bll = new GoiMonBLL(phucVu);
         int ban = new BanAnDAL().LayDanhSachBan().First().MaBan;
+        var datBan = new DatBanBLL(phucVu);
+        int phieuOnline = (int)Sql(@"INSERT dbo.PhieuDatBan(TenKhach,SoDienThoai,GioHen,SoKhach,TrangThai)
+            OUTPUT inserted.MaPhieu VALUES(N'Khách online thử',N'0900000000',DATEADD(day,2,SYSDATETIME()),1,N'Chờ xác nhận')");
+        var dangCho = datBan.LayDanhSach().Single(p => p.MaPhieu == phieuOnline);
+        Dung(dangCho.MaBan == null && dangCho.TenBan == "Chưa gán bàn", "App đọc được phiếu online chưa gán bàn");
+        var banXacNhan = new BanAnDAL().LayDanhSachBan().First(b => b.MaBan == ban);
+        datBan.XacNhanPhieu(dangCho, banXacNhan);
+        var daXacNhan = datBan.LayDanhSach().Single(p => p.MaPhieu == phieuOnline);
+        Dung(daXacNhan.MaBan == ban && daXacNhan.TrangThai == "Đã đặt", "Xác nhận phiếu online gán bàn đã chọn");
+        bool biChanXacNhanLai = false;
+        try { datBan.XacNhanPhieu(dangCho, banXacNhan); }
+        catch (SqlException loi)
+        {
+            if (loi.Number != 51014) throw;
+            biChanXacNhanLai = true;
+        }
+        Dung(biChanXacNhanLai, "Chặn xác nhận lại phiếu từ màn hình chưa tải lại");
+        Sql("DELETE dbo.PhieuDatBan WHERE MaPhieu=@ma", phieuOnline);
         var mon = bll.LayMon().First(m => m.TenMon == "Cơm gà");
         Dung(bll.TimDonMo(ban) == null, "Xem bàn trống không tạo đơn");
         Chan(() => bll.MoDon(ban), "Không mở đơn khi bàn còn Sẵn sàng");

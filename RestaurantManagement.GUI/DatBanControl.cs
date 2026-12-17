@@ -38,6 +38,31 @@ namespace RestaurantManagement.GUI
             TaiPhieu();
         }
 
+        private void gridPhieu_CurrentCellChanged(object sender, EventArgs e)
+        {
+            var phieu = gridPhieu.CurrentRow?.DataBoundItem as PhieuDatBanDTO;
+            buttonXacNhanPhieu.Enabled = phieu?.TrangThai == "Chờ xác nhận";
+            buttonNhanBan.Enabled = phieu?.TrangThai == "Đã đặt";
+            if (buttonXacNhanPhieu.Enabled)
+                comboBan.SelectedIndex = -1;
+        }
+
+        private void buttonXacNhanPhieu_Click(object sender, EventArgs e)
+        {
+            var phieu = gridPhieu.CurrentRow?.DataBoundItem as PhieuDatBanDTO;
+            var ban = comboBan.SelectedItem as BanAnDTO;
+            try
+            {
+                datBan.XacNhanPhieu(phieu, ban);
+                TaiPhieu();
+                MessageBox.Show(this, "Đã xác nhận phiếu và gán " + ban.TenBan + ".", "Đặt bàn");
+            }
+            catch (Exception loi)
+            {
+                ThongBao.HienThiLoi(this, loi);
+            }
+        }
+
         private void buttonNhanBan_Click(object sender, EventArgs e)
         {
             var phieu = gridPhieu.CurrentRow?.DataBoundItem as PhieuDatBanDTO;
@@ -48,7 +73,7 @@ namespace RestaurantManagement.GUI
                 return;
             }
 
-            DaNhanBan?.Invoke(phieu.MaBan);
+            DaNhanBan?.Invoke(phieu.MaBan.Value);
         }
 
         private void ButtonLuu_Click(object sender, EventArgs e)

@@ -30,7 +30,7 @@ namespace RestaurantManagement.GUI
             top.Controls.Add(new Label { Text = "Từ ngày", AutoSize = true }); top.Controls.Add(tu);
             top.Controls.Add(new Label { Text = "Đến ngày", AutoSize = true }); top.Controls.Add(den);
             khu.Items.Add("Tất cả khu vực"); khu.SelectedIndex = 0; top.Controls.Add(khu);
-            trangThai.Items.Add("Tất cả trạng thái"); trangThai.Items.AddRange(new object[] { "Đã đặt", "Đã nhận bàn", "Đã hủy", "Không đến" }); trangThai.SelectedIndex = 0; top.Controls.Add(trangThai);
+            trangThai.Items.Add("Tất cả trạng thái"); trangThai.Items.AddRange(new object[] { "Chờ xác nhận", "Đã đặt", "Đã nhận bàn", "Đã hủy", "Không đến" }); trangThai.SelectedIndex = 0; top.Controls.Add(trangThai);
             var cumTimKiem = new FlowLayoutPanel { AutoSize = true, WrapContents = false, Margin = new Padding(8, 0, 0, 0) };
             cumTimKiem.Controls.Add(new Label { Text = "Tìm kiếm", AutoSize = true, Padding = new Padding(0, 7, 4, 0) });
             cumTimKiem.Controls.Add(tim);
