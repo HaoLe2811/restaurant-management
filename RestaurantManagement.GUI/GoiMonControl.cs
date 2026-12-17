@@ -82,6 +82,8 @@ namespace RestaurantManagement.GUI
                 ? $"{donHienTai.TenBan} | Đơn D{donHienTai.MaDon:000}"
                 : BanDangChon != null ? $"{BanDangChon.TenBan} chưa có đơn"
                 : listBan.Items.Count == 0 ? "Chưa có bàn đang phục vụ" : "Chọn bàn để xem đơn";
+            if (!string.IsNullOrWhiteSpace(donHienTai?.TenKhach))
+                labelDon.Text += " | " + donHienTai.TenKhach;
             decimal tong = dong.Where(mon => mon.TrangThaiMon != "Đã hủy" && mon.TrangThaiMon != "Bị từ chối")
                 .Sum(mon => mon.ThanhTien);
             labelTong.Text = "Tạm tính: " + tong.ToString("N0") + " đ";

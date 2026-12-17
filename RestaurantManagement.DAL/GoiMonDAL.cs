@@ -31,7 +31,7 @@ namespace RestaurantManagement.DAL
             return danhSach;
         }
 
-        public DonGoiMonDTO MoDon(int maBan, int maNguoi, int? soKhach = null)
+        public DonGoiMonDTO MoDon(int maBan, int maNguoi, int? soKhach = null, string tenKhach = null)
         {
             using (SqlConnection ketNoi = KetNoi.Tao())
             {
@@ -58,13 +58,15 @@ namespace RestaurantManagement.DAL
                             maDon = (int)ma;
                         else
                         {
-                            lenh.CommandText = @"INSERT dbo.DonGoiMon(MaBan,MaNguoiMoDon,MaPhieu) OUTPUT INSERTED.MaDon
+                            lenh.CommandText = @"INSERT dbo.DonGoiMon(MaBan,MaNguoiMoDon,MaPhieu,TenKhach) OUTPUT INSERTED.MaDon
                                 VALUES(@ban,@nguoi,(SELECT TOP (1) p.MaPhieu
                                     FROM dbo.PhieuDatBan p WHERE @ganPhieu=1 AND p.MaBan=@ban AND p.TrangThai=N'Đã nhận bàn'
                                     AND NOT EXISTS (SELECT 1 FROM dbo.DonGoiMon d WHERE d.MaPhieu=p.MaPhieu)
-                                    ORDER BY p.MaPhieu DESC))";
+                                    ORDER BY p.MaPhieu DESC),@tenKhach)";
                             lenh.Parameters.Add("@nguoi", SqlDbType.Int).Value = maNguoi;
                             lenh.Parameters.Add("@ganPhieu", SqlDbType.Bit).Value = !soKhach.HasValue;
+                            lenh.Parameters.Add("@tenKhach", SqlDbType.NVarChar, 80).Value =
+                                string.IsNullOrWhiteSpace(tenKhach) ? (object)DBNull.Value : tenKhach;
                             maDon = (int)lenh.ExecuteScalar();
                         }
                     }
@@ -110,8 +112,9 @@ namespace RestaurantManagement.DAL
         public DonGoiMonDTO LayDon(int maDon)
         {
             using (SqlConnection ketNoi = KetNoi.Tao())
-            using (SqlCommand lenh = new SqlCommand(@"SELECT d.MaDon,d.MaBan,b.TenBan,d.MaNguoiMoDon,d.ThoiDiemMo,d.ThoiDiemDong
-                FROM dbo.DonGoiMon d JOIN dbo.BanAn b ON b.MaBan=d.MaBan WHERE d.MaDon=@don", ketNoi))
+            using (SqlCommand lenh = new SqlCommand(@"SELECT d.MaDon,d.MaBan,b.TenBan,d.MaNguoiMoDon,d.ThoiDiemMo,d.ThoiDiemDong,COALESCE(d.TenKhach,p.TenKhach)
+                FROM dbo.DonGoiMon d JOIN dbo.BanAn b ON b.MaBan=d.MaBan
+                LEFT JOIN dbo.PhieuDatBan p ON p.MaPhieu=d.MaPhieu WHERE d.MaDon=@don", ketNoi))
             {
                 lenh.Parameters.Add("@don", SqlDbType.Int).Value = maDon;
                 ketNoi.Open();
@@ -126,7 +129,8 @@ namespace RestaurantManagement.DAL
                         TenBan = doc.GetString(2),
                         MaNguoiMoDon = doc.GetInt32(3),
                         ThoiDiemMo = doc.GetDateTime(4),
-                        ThoiDiemDong = doc.IsDBNull(5) ? (DateTime?)null : doc.GetDateTime(5)
+                        ThoiDiemDong = doc.IsDBNull(5) ? (DateTime?)null : doc.GetDateTime(5),
+                        TenKhach = doc.IsDBNull(6) ? null : doc.GetString(6)
                     };
                 }
             }

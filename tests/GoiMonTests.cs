@@ -122,10 +122,12 @@ internal static class GoiMonTests
             ((RadioButton)form.Controls.Find("radioBanTrong", true)[0]).Checked = true;
             var combo = (ComboBox)form.Controls.Find("comboBan", true)[0];
             combo.SelectedItem = combo.Items.Cast<BanAnDTO>().Single(b => b.MaBan == ban2);
+            form.Controls.Find("textTenKhach", true)[0].Text = "Khách tại bàn thử";
             ((Button)form.Controls.Find("buttonXacNhan", true)[0]).PerformClick();
             Dung(form.DialogResult == DialogResult.OK && form.Don.MaBan == ban2,
                 "Popup mở lượt mới cho bàn trống đã chọn");
             don2 = form.Don.MaDon;
+            Dung(bll.LayDon(don2).TenKhach == "Khách tại bàn thử", "Lưu tên khách tùy chọn trên đơn");
         }
         Chan(() => bll.HuyMon(don2, ct.MaChiTiet), "Không cập nhật dòng của đơn khác");
         // Giả lập hai thao tác cạnh tranh trên cùng dòng, cả hai đều phải có điều kiện trạng thái.

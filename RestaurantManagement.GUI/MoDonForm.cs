@@ -36,7 +36,7 @@ namespace RestaurantManagement.GUI
         {
             if (danhSachBan == null) return;
             bool luotMoi = radioBanTrong.Checked;
-            numericSoKhach.Enabled = luotMoi;
+            numericSoKhach.Enabled = textTenKhach.Enabled = luotMoi;
             comboBan.DataSource = danhSachBan.FindAll(ban => luotMoi
                 ? ban.TrangThai == "Sẵn sàng" && ban.SucChua >= numericSoKhach.Value
                 : ban.TrangThai == "Đang phục vụ");
@@ -60,7 +60,7 @@ namespace RestaurantManagement.GUI
             try
             {
                 Don = radioBanTrong.Checked
-                    ? goiMon.MoLuotMoi(ban.MaBan, (int)numericSoKhach.Value)
+                    ? goiMon.MoLuotMoi(ban.MaBan, (int)numericSoKhach.Value, textTenKhach.Text)
                     : goiMon.MoDon(ban.MaBan);
                 DialogResult = DialogResult.OK;
             }

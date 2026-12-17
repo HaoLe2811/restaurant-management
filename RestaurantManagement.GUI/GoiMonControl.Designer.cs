@@ -58,6 +58,8 @@ namespace RestaurantManagement.GUI
 
             this.labelDon.Name = "labelDon";
             this.labelDon.Location = new Point(181, 14);
+            this.labelDon.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            this.labelDon.AutoEllipsis = true;
             this.labelDon.Size = new Size(460, 24);
             this.labelDon.Text = "Chọn bàn để xem đơn";
 

@@ -48,11 +48,13 @@ namespace RestaurantManagement.BLL
                 .FindAll(ban => ban.TrangThai == "Đang phục vụ" || ban.TrangThai == "Sẵn sàng");
         }
 
-        public DonGoiMonDTO MoLuotMoi(int maBan, int soKhach)
+        public DonGoiMonDTO MoLuotMoi(int maBan, int soKhach, string tenKhach = null)
         {
             QuyenGhi();
             if (soKhach < 1) throw new ArgumentException("Số khách phải lớn hơn 0.");
-            return goiMonDAL.MoDon(maBan, phien.Ma, soKhach);
+            tenKhach = tenKhach?.Trim();
+            if (tenKhach?.Length > 80) throw new ArgumentException("Tên khách tối đa 80 ký tự.");
+            return goiMonDAL.MoDon(maBan, phien.Ma, soKhach, tenKhach);
         }
 
         public List<MonAnDTO> LayMon()

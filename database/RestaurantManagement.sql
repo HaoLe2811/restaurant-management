@@ -87,7 +87,8 @@ CREATE TABLE dbo.DonGoiMon
     MaPhieu int NULL REFERENCES dbo.PhieuDatBan(MaPhieu),
     MaNguoiMoDon int NOT NULL REFERENCES dbo.TaiKhoan(MaTaiKhoan),
     ThoiDiemMo datetime2(0) NOT NULL DEFAULT SYSDATETIME(),
-    ThoiDiemDong datetime2(0) NULL
+    ThoiDiemDong datetime2(0) NULL,
+    TenKhach nvarchar(80) NULL
 );
 IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE object_id = OBJECT_ID(N'dbo.DonGoiMon') AND name = N'UX_DonGoiMon_BanDangMo')
 CREATE UNIQUE INDEX UX_DonGoiMon_BanDangMo
