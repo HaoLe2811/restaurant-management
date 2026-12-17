@@ -321,30 +321,5 @@ namespace RestaurantManagement.GUI
             }
         }
 
-        private void buttonCapNhatTrangThai_Click(object sender, EventArgs e)
-        {
-            if (!(gridMonAn.CurrentRow?.DataBoundItem is MonAnDTO mon))
-            {
-                MessageBox.Show("Vui lòng chọn món ăn cần cập nhật tình trạng.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
-            }
-
-            try
-            {
-                string tinhTrang = comboTinhTrang.SelectedItem?.ToString() ?? string.Empty;
-                string loi = thucDonBll.CapNhatTinhTrangBan(mon.MaMon, tinhTrang);
-                if (!string.IsNullOrEmpty(loi))
-                {
-                    MessageBox.Show(loi, "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                    return;
-                }
-
-                TaiDanhSachMonAn();
-            }
-            catch (SqlException ex)
-            {
-                MessageBox.Show("Lỗi cập nhật tình trạng món: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
-        }
     }
 }

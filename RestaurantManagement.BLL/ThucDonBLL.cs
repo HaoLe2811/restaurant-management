@@ -105,17 +105,6 @@ namespace RestaurantManagement.BLL
             return string.Empty;
         }
 
-        public string CapNhatTinhTrangBan(int maMon, string tinhTrangBan)
-        {
-            if (maMon <= 0)
-                return "Vui lòng chọn món ăn.";
-            if (!TrangThaiHopLe.Contains(tinhTrangBan))
-                return "Tình trạng bán không hợp lệ.";
-
-            dal.CapNhatTinhTrangBan(maMon, tinhTrangBan);
-            return string.Empty;
-        }
-
         private static string KiemTraMonAn(MonAnDTO mon, bool kiemTraMaMon)
         {
             if (mon == null)

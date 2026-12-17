@@ -314,7 +314,7 @@
             this.buttonDaDon.Size = new System.Drawing.Size(136, 26);
             this.buttonDaDon.TabIndex = 11;
             this.buttonDaDon.Text = "Đã dọn xong";
-            this.buttonDaDon.Enabled = false;
+            this.buttonDaDon.Visible = false;
             this.buttonDaDon.UseVisualStyleBackColor = true;
             this.buttonDaDon.Click += this.buttonDaDon_Click;
 

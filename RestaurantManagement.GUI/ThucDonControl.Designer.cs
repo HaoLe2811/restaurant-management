@@ -33,7 +33,6 @@
         private System.Windows.Forms.Button buttonThemMon;
         private System.Windows.Forms.Button buttonSuaMon;
         private System.Windows.Forms.Button buttonXoaMon;
-        private System.Windows.Forms.Button buttonCapNhatTrangThai;
         private System.Windows.Forms.DataGridView gridMonAn;
         private System.Windows.Forms.DataGridViewTextBoxColumn colMonNhom;
         private System.Windows.Forms.DataGridViewTextBoxColumn colMaMon;
@@ -81,7 +80,6 @@
             this.buttonThemMon = new System.Windows.Forms.Button();
             this.buttonSuaMon = new System.Windows.Forms.Button();
             this.buttonXoaMon = new System.Windows.Forms.Button();
-            this.buttonCapNhatTrangThai = new System.Windows.Forms.Button();
             this.gridMonAn = new System.Windows.Forms.DataGridView();
             this.colMonNhom = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colMaMon = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -229,7 +227,6 @@
             // groupMonAn
             this.groupMonAn.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right)));
             this.groupMonAn.Controls.Add(this.gridMonAn);
-            this.groupMonAn.Controls.Add(this.buttonCapNhatTrangThai);
             this.groupMonAn.Controls.Add(this.buttonXoaMon);
             this.groupMonAn.Controls.Add(this.buttonSuaMon);
             this.groupMonAn.Controls.Add(this.buttonThemMon);
@@ -327,13 +324,6 @@
             this.buttonXoaMon.UseVisualStyleBackColor = true;
             this.buttonXoaMon.Click += new System.EventHandler(this.buttonXoaMon_Click);
 
-            this.buttonCapNhatTrangThai.Location = new System.Drawing.Point(278, 82);
-            this.buttonCapNhatTrangThai.Name = "buttonCapNhatTrangThai";
-            this.buttonCapNhatTrangThai.Size = new System.Drawing.Size(130, 26);
-            this.buttonCapNhatTrangThai.TabIndex = 11;
-            this.buttonCapNhatTrangThai.Text = "Cập nhật tình trạng";
-            this.buttonCapNhatTrangThai.UseVisualStyleBackColor = true;
-            this.buttonCapNhatTrangThai.Click += new System.EventHandler(this.buttonCapNhatTrangThai_Click);
 
             this.gridMonAn.AllowUserToAddRows = false;
             this.gridMonAn.AllowUserToDeleteRows = false;

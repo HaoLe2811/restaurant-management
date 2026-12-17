@@ -10,6 +10,7 @@ namespace RestaurantManagement.GUI
     public partial class BanAnControl : UserControl
     {
         private BanAnBLL banAnBLL;
+        private bool coQuyenDonBan;
         private List<BanAnDTO> danhSachBan;
 
         public BanAnControl()
@@ -22,7 +23,7 @@ namespace RestaurantManagement.GUI
             this.danhSachBan = danhSachBan;
             banAnBLL = new BanAnBLL(phien);
             bool quanLy = phien.TaiKhoan.TenVaiTro == "Quản lý";
-            buttonDaDon.Visible = quanLy || phien.TaiKhoan.TenVaiTro == "Phục vụ";
+            coQuyenDonBan = quanLy || phien.TaiKhoan.TenVaiTro == "Phục vụ";
             buttonThemBan.Enabled = buttonSuaBan.Enabled = buttonXoaBan.Enabled = quanLy;
             buttonThemKhuVuc.Enabled = buttonSuaKhuVuc.Enabled = buttonXoaKhuVuc.Enabled = quanLy;
             textTenBan.ReadOnly = textTenKhuVuc.ReadOnly = !quanLy;
@@ -141,7 +142,7 @@ namespace RestaurantManagement.GUI
         private void gridBanAn_CurrentCellChanged(object sender, EventArgs e)
         {
             BanAnDTO ban = BanDangChon();
-            buttonDaDon.Enabled = ban?.TrangThai == "Chờ dọn";
+            buttonDaDon.Visible = coQuyenDonBan && ban?.TrangThai == "Chờ dọn";
             if (ban == null) return;
             textTenBan.Text = ban.TenBan;
             numericSucChua.Value = ban.SucChua;
