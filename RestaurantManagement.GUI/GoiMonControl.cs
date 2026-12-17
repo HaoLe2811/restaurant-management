@@ -78,38 +78,40 @@ namespace RestaurantManagement.GUI
                 if (!cacKhu.ContainsKey(ban.TenKhuVuc))
                     cacKhu.Add(ban.TenKhuVuc, TaoKhung(flowKhu, ban.TenKhuVuc, 860, FlowDirection.LeftToRight));
 
-                Button nut = new Button();
-                nut.Name = "buttonBan" + ban.MaBan;
-                nut.Size = new Size(134, 62);
-                nut.Text = ban.TenBan + " · " + ban.SucChua + " chỗ\n" + ban.TrangThai + GioHienThi(ban);
-                nut.Tag = ban;
-                nut.UseVisualStyleBackColor = true;
-                // Xanh: bàn trống. Vàng: đã đặt. Đỏ: đang phục vụ.
-                if (ban.TrangThai == "Sẵn sàng")
-                    nut.BackColor = Color.FromArgb(214, 240, 214);
-                else if (ban.TrangThai == "Đã đặt")
-                    nut.BackColor = Color.FromArgb(255, 242, 190);
-                else if (ban.TrangThai == "Đang phục vụ")
-                    nut.BackColor = Color.FromArgb(250, 214, 214);
-                else
-                    nut.BackColor = Color.Gainsboro;
-                nut.Click += buttonBan_Click;
-                cacKhu[ban.TenKhuVuc].Controls.Add(nut);
+                cacKhu[ban.TenKhuVuc].Controls.Add(TaoNutBan(ban));
             }
         }
 
-        // Bàn trống có phiếu đặt trong ngày (hoặc trong 2 giờ tới) thì hiện là Đã đặt.
+        private Button TaoNutBan(BanAnDTO ban)
+        {
+            Button nut = new Button();
+            nut.Name = "buttonBan" + ban.MaBan;
+            nut.Size = new Size(134, 62);
+            nut.Text = ban.TenBan + " · " + ban.SucChua + " chỗ\n" + ban.TrangThai + GioHienThi(ban);
+            nut.BackColor = MauBan(ban.TrangThai);
+            nut.Tag = ban;
+            nut.Click += buttonBan_Click;
+            return nut;
+        }
+
+        // Mỗi trạng thái bàn một màu.
+        private Color MauBan(string trangThai)
+        {
+            if (trangThai == "Sẵn sàng") return Color.FromArgb(214, 240, 214);     // xanh: bàn trống
+            if (trangThai == "Đã đặt") return Color.FromArgb(255, 242, 190);       // vàng
+            if (trangThai == "Đang phục vụ") return Color.FromArgb(250, 214, 214); // đỏ
+            return Color.Gainsboro;                                                // xám: chờ dọn
+        }
+
+        // Database không đổi trạng thái bàn lúc khách đặt, nên phải xét các phiếu đặt:
+        // bàn đang trống mà có phiếu còn hiệu lực thì hiện là Đã đặt.
         private void DanhDauBanDaDat(List<BanAnDTO> danhSach)
         {
-            List<PhieuDatBanDTO> cacPhieu = datBanBLL.LayDanhSach();
-            DateTime hienTai = DateTime.Now;
+            // gioDat lưu giờ hẹn sớm nhất của từng bàn.
             gioDat.Clear();
-            foreach (PhieuDatBanDTO phieu in cacPhieu)
+            foreach (PhieuDatBanDTO phieu in datBanBLL.LayDanhSach())
             {
-                if (phieu.TrangThai != "Đã đặt" || !phieu.MaBan.HasValue) continue;
-                if (phieu.GioHen < hienTai.AddMinutes(-15)) continue;
-                if (phieu.GioHen.Date != hienTai.Date && phieu.GioHen >= hienTai.AddHours(2)) continue;
-
+                if (!PhieuConHieuLuc(phieu)) continue;
                 int maBan = phieu.MaBan.Value;
                 if (!gioDat.ContainsKey(maBan) || phieu.GioHen < gioDat[maBan])
                     gioDat[maBan] = phieu.GioHen;
@@ -119,6 +121,15 @@ namespace RestaurantManagement.GUI
                 if (ban.TrangThai == "Sẵn sàng" && gioDat.ContainsKey(ban.MaBan))
                     ban.TrangThai = "Đã đặt";
             }
+        }
+
+        private bool PhieuConHieuLuc(PhieuDatBanDTO phieu)
+        {
+            DateTime bayGio = DateTime.Now;
+            bool daGiuBan = phieu.TrangThai == "Đã đặt" && phieu.MaBan.HasValue;
+            bool chuaTreQua15Phut = phieu.GioHen >= bayGio.AddMinutes(-15);
+            bool homNayHoacSapToi = phieu.GioHen.Date == bayGio.Date || phieu.GioHen < bayGio.AddHours(2);
+            return daGiuBan && chuaTreQua15Phut && homNayHoacSapToi;
         }
 
         private string GioHienThi(BanAnDTO ban)
