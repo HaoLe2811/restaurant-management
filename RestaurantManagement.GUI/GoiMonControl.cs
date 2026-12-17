@@ -11,6 +11,7 @@ namespace RestaurantManagement.GUI
     public partial class GoiMonControl : UserControl
     {
         private GoiMonBLL goiMonBLL;
+        private DatBanBLL datBanBLL;
         private Dictionary<int, BindingList<ChiTietDonDTO>> cacLuot;
         private BanAnDTO banDangChon;
         private DonGoiMonDTO donHienTai;
@@ -29,6 +30,7 @@ namespace RestaurantManagement.GUI
         public GoiMonControl(PhienDangNhap phien, Dictionary<int, BindingList<ChiTietDonDTO>> cacLuot, int maBan = 0) : this()
         {
             goiMonBLL = new GoiMonBLL(phien);
+            datBanBLL = new DatBanBLL(phien);
             this.cacLuot = cacLuot;
             ThucHien(() =>
             {
@@ -57,6 +59,7 @@ namespace RestaurantManagement.GUI
         {
             List<BanAnDTO> danhSach = goiMonBLL.LayTatCaBan();
             danhSach.Sort(SoSanhTenBan);
+            DanhDauBanDaDat(danhSach);
 
             string duLieu = "";
             foreach (BanAnDTO ban in danhSach)
@@ -77,14 +80,40 @@ namespace RestaurantManagement.GUI
                 nut.Text = ban.TenBan + " · " + ban.SucChua + " chỗ\n" + ban.TrangThai;
                 nut.Tag = ban;
                 nut.UseVisualStyleBackColor = true;
-                if (ban.TrangThai == "Đang phục vụ")
+                // Xanh: bàn trống. Vàng: đã đặt. Đỏ: đang phục vụ.
+                if (ban.TrangThai == "Sẵn sàng")
                 {
-                    nut.BackColor = Color.FromArgb(22, 44, 49);
+                    nut.BackColor = Color.ForestGreen;
                     nut.ForeColor = Color.White;
                 }
-                nut.Enabled = ban.TrangThai == "Đang phục vụ" || ban.TrangThai == "Sẵn sàng";
+                else if (ban.TrangThai == "Đã đặt")
+                {
+                    nut.BackColor = Color.Gold;
+                }
+                else if (ban.TrangThai == "Đang phục vụ")
+                {
+                    nut.BackColor = Color.Firebrick;
+                    nut.ForeColor = Color.White;
+                }
+                nut.Enabled = ban.TrangThai != "Chờ dọn";
                 nut.Click += buttonBan_Click;
                 cacKhu[ban.TenKhuVuc].Controls.Add(nut);
+            }
+        }
+
+        // Bàn trống có phiếu đặt sắp đến giờ thì hiện là Đã đặt.
+        private void DanhDauBanDaDat(List<BanAnDTO> danhSach)
+        {
+            List<PhieuDatBanDTO> cacPhieu = datBanBLL.LayDanhSach();
+            DateTime hienTai = DateTime.Now;
+            foreach (BanAnDTO ban in danhSach)
+            {
+                foreach (PhieuDatBanDTO phieu in cacPhieu)
+                {
+                    if (ban.TrangThai == "Sẵn sàng" && phieu.MaBan == ban.MaBan && phieu.TrangThai == "Đã đặt"
+                        && phieu.GioHen >= hienTai.AddMinutes(-15) && phieu.GioHen < hienTai.AddHours(2))
+                        ban.TrangThai = "Đã đặt";
+                }
             }
         }
 
@@ -96,22 +125,12 @@ namespace RestaurantManagement.GUI
         private void buttonBan_Click(object sender, EventArgs e)
         {
             BanAnDTO ban = (BanAnDTO)((Button)sender).Tag;
-            ThucHien(() =>
+            if (ban.TrangThai == "Đã đặt")
             {
-                // Bàn trống thì nhận khách trước rồi mới hiện menu.
-                if (ban.TrangThai == "Sẵn sàng")
-                {
-                    using (var form = new MoDonForm(goiMonBLL, ban.MaBan))
-                    {
-                        if (form.ShowDialog(this) != DialogResult.OK) return;
-                        foreach (BanAnDTO banMoi in goiMonBLL.LayTatCaBan())
-                        {
-                            if (banMoi.MaBan == form.Don.MaBan) ban = banMoi;
-                        }
-                    }
-                }
-                MoMenu(ban);
-            });
+                MessageBox.Show(this, ban.TenBan + " đã được đặt trước. Khi khách tới, vào mục Đặt bàn và bấm Nhận bàn.", "Gọi món");
+                return;
+            }
+            ThucHien(() => MoMenu(ban));
         }
 
         // ----- Menu và đơn của bàn đang chọn -----
@@ -214,17 +233,27 @@ namespace RestaurantManagement.GUI
 
             donHienTai = don;
             monDaGui = chiTiet;
-            luotChuaGui = null;
-            if (don != null) GanLuotChuaGui(don.MaDon);
+            GanLuotChuaGui();
             HienThiDon();
         }
 
-        private void GanLuotChuaGui(int maDon)
+        // Món chưa gửi được giữ theo mã đơn. Bàn chưa có đơn thì giữ theo số âm của mã bàn.
+        private void GanLuotChuaGui()
         {
-            if (!cacLuot.TryGetValue(maDon, out luotChuaGui))
+            int khoaBan = -banDangChon.MaBan;
+            int khoa = donHienTai == null ? khoaBan : donHienTai.MaDon;
+            if (!cacLuot.TryGetValue(khoa, out luotChuaGui))
             {
                 luotChuaGui = new BindingList<ChiTietDonDTO>();
-                cacLuot.Add(maDon, luotChuaGui);
+                cacLuot.Add(khoa, luotChuaGui);
+            }
+
+            BindingList<ChiTietDonDTO> monCuaBan;
+            if (khoa != khoaBan && cacLuot.TryGetValue(khoaBan, out monCuaBan))
+            {
+                foreach (ChiTietDonDTO mon in monCuaBan)
+                    luotChuaGui.Add(mon);
+                cacLuot.Remove(khoaBan);
             }
         }
 
@@ -264,7 +293,7 @@ namespace RestaurantManagement.GUI
 
         private void CapNhatNut()
         {
-            bool dangMo = donHienTai != null && !donHienTai.ThoiDiemDong.HasValue;
+            bool dangMo = donHienTai == null || !donHienTai.ThoiDiemDong.HasValue;
             ChiTietDonDTO mon = MonDangChon;
             bool suaDuoc = dangMo && mon != null &&
                 (mon.TrangThaiMon == "Chưa gửi" || mon.TrangThaiMon == "Đã gửi bếp");
@@ -285,12 +314,6 @@ namespace RestaurantManagement.GUI
             MonAnDTO mon = (MonAnDTO)((Button)sender).Tag;
             ThucHien(() =>
             {
-                if (donHienTai == null)
-                {
-                    donHienTai = goiMonBLL.MoDon(banDangChon.MaBan);
-                    GanLuotChuaGui(donHienTai.MaDon);
-                }
-
                 foreach (ChiTietDonDTO dong in luotChuaGui)
                 {
                     if (dong.MaMon == mon.MaMon && string.IsNullOrEmpty(dong.GhiChu))
@@ -390,10 +413,26 @@ namespace RestaurantManagement.GUI
         {
             ThucHien(() =>
             {
+                if (donHienTai == null) MoDonKhiGui();
                 goiMonBLL.GuiBep(donHienTai.MaDon, new List<ChiTietDonDTO>(luotChuaGui));
                 luotChuaGui.Clear();
                 TaiDonCuaBan();
             });
+        }
+
+        // Bàn chỉ chuyển sang Đang phục vụ khi gửi món đầu tiên, bấm nhầm bàn không bị giữ bàn.
+        private void MoDonKhiGui()
+        {
+            bool banTrong = false;
+            foreach (BanAnDTO ban in goiMonBLL.LayTatCaBan())
+            {
+                if (ban.MaBan == banDangChon.MaBan && ban.TrangThai == "Sẵn sàng")
+                    banTrong = true;
+            }
+            donHienTai = banTrong
+                ? goiMonBLL.MoLuotMoi(banDangChon.MaBan, 1)
+                : goiMonBLL.MoDon(banDangChon.MaBan);
+            GanLuotChuaGui();
         }
 
         private void buttonPhucVu_Click(object sender, EventArgs e)
