@@ -36,7 +36,7 @@ namespace RestaurantManagement.GUI
             YeuCauDangNhapLai = false;
             string vaiTro = phien.TaiKhoan.TenVaiTro;
             bool coQuyenPhucVu = vaiTro == "Phục vụ" || vaiTro == "Quản lý";
-            buttonDatBan.Visible = coQuyenPhucVu;
+            buttonDatBan.Visible = coQuyenPhucVu || vaiTro == "Thu ngân";
             buttonGoiMon.Visible = coQuyenPhucVu;
             buttonThanhToan.Visible = vaiTro == "Thu ngân" || vaiTro == "Quản lý";
             buttonBaoCao.Visible = buttonThucDon.Visible = vaiTro == "Quản lý";
@@ -47,9 +47,11 @@ namespace RestaurantManagement.GUI
 
         private void buttonDatBan_Click(object sender, System.EventArgs e)
         {
-            if (!CoQuyen("Phục vụ", "Quản lý"))
+            if (!CoQuyen("Phục vụ", "Quản lý", "Thu ngân"))
                 return;
             var trangDatBan = new DatBanControl(datBan, danhSachBan);
+            if (phien.TaiKhoan.TenVaiTro == "Thu ngân")
+                trangDatBan.ChiTraCuu();
             trangDatBan.DaNhanBan += HienThiGoiMon;
             trangDatBan.Dock = DockStyle.Fill;
             DoiTrang("Đặt bàn", trangDatBan);

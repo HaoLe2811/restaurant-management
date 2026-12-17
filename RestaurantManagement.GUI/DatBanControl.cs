@@ -35,6 +35,7 @@ namespace RestaurantManagement.GUI
             comboBan.DataSource = danhSachBan;
 
             gridPhieu.AutoGenerateColumns = false;
+            comboLoc.SelectedIndex = 0;
             TaiPhieu();
             timerCapNhat.Start();
         }
@@ -47,12 +48,14 @@ namespace RestaurantManagement.GUI
 
         private void VeDanhSachPhieu()
         {
-            // Tra cứu theo tên khách hoặc số điện thoại.
-            string tuKhoa = textTim.Text.Trim().ToLower();
+            // Tra cứu theo tên khách hoặc số điện thoại, lọc theo trạng thái phiếu.
+            string tuKhoa = textTim.Text.Trim();
             List<PhieuDatBanDTO> danhSach = new List<PhieuDatBanDTO>();
             foreach (PhieuDatBanDTO p in datBan.LayDanhSach())
             {
-                if (tuKhoa == "" || p.TenKhach.ToLower().Contains(tuKhoa) || p.SoDienThoai.Contains(tuKhoa))
+                bool dungTuKhoa = tuKhoa == "" || CoChua(p.TenKhach, tuKhoa) || p.SoDienThoai.Contains(tuKhoa);
+                bool dungTrangThai = comboLoc.SelectedIndex <= 0 || p.TrangThai == comboLoc.Text;
+                if (dungTuKhoa && dungTrangThai)
                     danhSach.Add(p);
             }
             string duLieu = "";
@@ -76,6 +79,31 @@ namespace RestaurantManagement.GUI
             }
         }
 
+        // Thu ngân: chỉ xem và tra cứu, ẩn phần nhập phiếu.
+        public void ChiTraCuu()
+        {
+            Control[] phanNhap = { nhan0, nhan1, nhan2, nhan3, nhan4, textTenKhach, textSoDienThoai, dateGioHen,
+                numericSoKhach, comboBan, buttonLuu, buttonNhanBan, buttonXacNhanPhieu };
+            foreach (Control o in phanNhap) o.Visible = false;
+            int dich = textTim.Top - nhan0.Top;
+            labelTim.Top -= dich; textTim.Top -= dich; comboLoc.Top -= dich;
+            gridPhieu.Top -= dich; gridPhieu.Height += dich;
+        }
+
+        // So tên không phân biệt hoa thường và dấu: gõ "tran" vẫn ra "Trần".
+        private bool CoChua(string ten, string tuKhoa)
+        {
+            var boQua = System.Globalization.CompareOptions.IgnoreCase | System.Globalization.CompareOptions.IgnoreNonSpace;
+            ten = ten.Replace('Đ', 'D').Replace('đ', 'd');
+            tuKhoa = tuKhoa.Replace('Đ', 'D').Replace('đ', 'd');
+            return System.Globalization.CultureInfo.InvariantCulture.CompareInfo.IndexOf(ten, tuKhoa, boQua) >= 0;
+        }
+
+        private void comboLoc_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (datBan != null) TaiPhieu();
+        }
+
         private void textTim_TextChanged(object sender, EventArgs e)
         {
             TaiPhieu();
@@ -85,7 +113,7 @@ namespace RestaurantManagement.GUI
         {
             try
             {
-                if (!comboBan.DroppedDown) VeDanhSachPhieu();
+                if (!comboBan.DroppedDown && !comboLoc.DroppedDown) VeDanhSachPhieu();
             }
             catch (Exception)
             {

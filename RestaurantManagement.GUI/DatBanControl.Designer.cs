@@ -21,6 +21,7 @@ namespace RestaurantManagement.GUI
         private Label nhan4;
         private Label labelTim;
         private TextBox textTim;
+        private System.Windows.Forms.ComboBox comboLoc;
 
         private System.ComponentModel.IContainer components = null;
         private System.Windows.Forms.Timer timerCapNhat;
@@ -55,12 +56,14 @@ namespace RestaurantManagement.GUI
             ((System.ComponentModel.ISupportInitialize)(this.gridPhieu)).BeginInit();
             this.labelTim = new Label();
             this.textTim = new TextBox();
+            this.comboLoc = new System.Windows.Forms.ComboBox();
             this.SuspendLayout();
             this.labelTim.Name = "labelTim";
             this.labelTim.Location = new System.Drawing.Point(16, 242);
             this.labelTim.Size = new System.Drawing.Size(132, 24);
             this.labelTim.Text = "Tìm tên / SĐT";
             this.textTim.Name = "textTim";
+            this.textTim.Enter += new System.EventHandler(this.OSo_Enter);
             this.textTim.Location = new System.Drawing.Point(150, 239);
             this.textTim.Size = new System.Drawing.Size(220, 26);
             this.textTim.TabIndex = 6;
@@ -230,6 +233,13 @@ namespace RestaurantManagement.GUI
             this.Controls.Add(this.gridPhieu);
             this.Controls.Add(this.labelTim);
             this.Controls.Add(this.textTim);
+            this.comboLoc.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.comboLoc.Items.AddRange(new object[] { "Tất cả trạng thái", "Chờ xác nhận", "Đã đặt", "Đã nhận bàn", "Đã hủy", "Không đến" });
+            this.comboLoc.Location = new System.Drawing.Point(390, 239);
+            this.comboLoc.Name = "comboLoc";
+            this.comboLoc.Size = new System.Drawing.Size(184, 28);
+            this.comboLoc.SelectedIndexChanged += new System.EventHandler(this.comboLoc_SelectedIndexChanged);
+            this.Controls.Add(this.comboLoc);
             this.Controls.Add(this.nhan0);
             this.Controls.Add(this.nhan1);
             this.Controls.Add(this.nhan2);

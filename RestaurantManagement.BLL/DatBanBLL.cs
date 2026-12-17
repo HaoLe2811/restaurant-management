@@ -17,7 +17,8 @@ namespace RestaurantManagement.BLL
 
         public List<PhieuDatBanDTO> LayDanhSach()
         {
-            phien.KiemTra("Phục vụ", "Quản lý");
+            // Thu ngân chỉ được tra cứu, các thao tác ghi bên dưới vẫn không được.
+            phien.KiemTra("Phục vụ", "Quản lý", "Thu ngân");
             return dal.LayDanhSach();
         }
 
