@@ -11,7 +11,6 @@ namespace RestaurantManagement.GUI
         private readonly bool khoiTaoQuanLy;
 
         public string TenDangNhap => textTen.Text.Trim();
-        public string MatKhauTam { get; private set; }
 
         public TaoTaiKhoanForm()
         {
@@ -29,8 +28,10 @@ namespace RestaurantManagement.GUI
                 Text = "Tạo quản lý đầu tiên";
                 labelLienHe.Visible = textLienHe.Visible = false;
                 labelVaiTro.Visible = comboVaiTro.Visible = false;
-                labelMatKhau.Visible = textMatKhau.Visible = true;
-                labelXacNhan.Visible = textXacNhan.Visible = true;
+                int khoangCach = textLienHe.Top - textMatKhau.Top;
+                buttonTao.Top -= khoangCach;
+                buttonHuy.Top -= khoangCach;
+                Height -= khoangCach;
             }
         }
 
@@ -38,21 +39,22 @@ namespace RestaurantManagement.GUI
         {
             try
             {
+                if (textMatKhau.Text != textXacNhan.Text)
+                    throw new InvalidOperationException("Mật khẩu xác nhận chưa khớp.");
+
                 if (khoiTaoQuanLy)
                 {
-                    if (textMatKhau.Text != textXacNhan.Text)
-                        throw new InvalidOperationException("Mật khẩu xác nhận chưa khớp.");
                     taiKhoanBLL.TaoQuanLyDauTien(TenDangNhap, textHoTen.Text, textMatKhau.Text);
                 }
                 else
                 {
-                    MatKhauTam = taiKhoanBLL.Luu(new TaiKhoanDTO
+                    taiKhoanBLL.Luu(new TaiKhoanDTO
                     {
                         TenDangNhap = TenDangNhap,
                         HoTen = textHoTen.Text.Trim(),
                         LienHe = textLienHe.Text.Trim(),
                         TenVaiTro = comboVaiTro.SelectedItem as string
-                    });
+                    }, textMatKhau.Text);
                 }
 
                 DialogResult = DialogResult.OK;

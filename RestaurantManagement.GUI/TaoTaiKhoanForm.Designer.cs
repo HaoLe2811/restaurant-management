@@ -55,54 +55,54 @@ namespace RestaurantManagement.GUI
 
             this.labelLienHe = new Label();
             this.labelLienHe.Name = "labelLienHe";
-            this.labelLienHe.Location = new Point(18, 96);
+            this.labelLienHe.Location = new Point(18, 172);
             this.labelLienHe.Size = new Size(145, 24);
-            this.labelLienHe.TabIndex = 4;
+            this.labelLienHe.TabIndex = 8;
             this.labelLienHe.Text = "Liên hệ (tùy chọn)";
             this.Controls.Add(this.labelLienHe);
 
             this.textLienHe = new TextBox();
             this.textLienHe.Name = "textLienHe";
-            this.textLienHe.Location = new Point(165, 93);
+            this.textLienHe.Location = new Point(165, 169);
             this.textLienHe.Size = new Size(295, 26);
-            this.textLienHe.TabIndex = 5;
+            this.textLienHe.TabIndex = 9;
             this.Controls.Add(this.textLienHe);
 
             this.labelVaiTro = new Label();
             this.labelVaiTro.Name = "labelVaiTro";
-            this.labelVaiTro.Location = new Point(18, 134);
+            this.labelVaiTro.Location = new Point(18, 210);
             this.labelVaiTro.Size = new Size(145, 24);
-            this.labelVaiTro.TabIndex = 6;
+            this.labelVaiTro.TabIndex = 10;
             this.labelVaiTro.Text = "Vai trò";
             this.Controls.Add(this.labelVaiTro);
 
             this.comboVaiTro = new ComboBox();
             this.comboVaiTro.Name = "comboVaiTro";
-            this.comboVaiTro.Location = new Point(165, 131);
+            this.comboVaiTro.Location = new Point(165, 207);
             this.comboVaiTro.Size = new Size(295, 26);
-            this.comboVaiTro.TabIndex = 7;
+            this.comboVaiTro.TabIndex = 11;
             this.Controls.Add(this.comboVaiTro);
 
             this.labelMatKhau = new Label();
             this.labelMatKhau.Name = "labelMatKhau";
             this.labelMatKhau.Location = new Point(18, 96);
             this.labelMatKhau.Size = new Size(145, 24);
-            this.labelMatKhau.TabIndex = 8;
-            this.labelMatKhau.Text = "Mật khẩu";
+            this.labelMatKhau.TabIndex = 4;
+            this.labelMatKhau.Text = "Mật khẩu (từ 8 ký tự)";
             this.Controls.Add(this.labelMatKhau);
 
             this.textMatKhau = new TextBox();
             this.textMatKhau.Name = "textMatKhau";
             this.textMatKhau.Location = new Point(165, 93);
             this.textMatKhau.Size = new Size(295, 26);
-            this.textMatKhau.TabIndex = 9;
+            this.textMatKhau.TabIndex = 5;
             this.Controls.Add(this.textMatKhau);
 
             this.labelXacNhan = new Label();
             this.labelXacNhan.Name = "labelXacNhan";
             this.labelXacNhan.Location = new Point(18, 134);
             this.labelXacNhan.Size = new Size(145, 24);
-            this.labelXacNhan.TabIndex = 10;
+            this.labelXacNhan.TabIndex = 6;
             this.labelXacNhan.Text = "Nhập lại mật khẩu";
             this.Controls.Add(this.labelXacNhan);
 
@@ -110,12 +110,12 @@ namespace RestaurantManagement.GUI
             this.textXacNhan.Name = "textXacNhan";
             this.textXacNhan.Location = new Point(165, 131);
             this.textXacNhan.Size = new Size(295, 26);
-            this.textXacNhan.TabIndex = 11;
+            this.textXacNhan.TabIndex = 7;
             this.Controls.Add(this.textXacNhan);
 
             this.buttonTao = new Button();
             this.buttonTao.Name = "buttonTao";
-            this.buttonTao.Location = new Point(265, 178);
+            this.buttonTao.Location = new Point(265, 254);
             this.buttonTao.Size = new Size(100, 32);
             this.buttonTao.TabIndex = 12;
             this.buttonTao.Text = "Tạo tài khoản";
@@ -123,7 +123,7 @@ namespace RestaurantManagement.GUI
 
             this.buttonHuy = new Button();
             this.buttonHuy.Name = "buttonHuy";
-            this.buttonHuy.Location = new Point(375, 178);
+            this.buttonHuy.Location = new Point(375, 254);
             this.buttonHuy.Size = new Size(85, 32);
             this.buttonHuy.TabIndex = 13;
             this.buttonHuy.Text = "Hủy";
@@ -135,14 +135,13 @@ namespace RestaurantManagement.GUI
             this.comboVaiTro.Items.AddRange(new object[] { "Phục vụ", "Thu ngân", "Quản lý" });
             this.textMatKhau.UseSystemPasswordChar = true;
             this.textXacNhan.UseSystemPasswordChar = true;
-            this.labelMatKhau.Visible = this.textMatKhau.Visible = false;
-            this.labelXacNhan.Visible = this.textXacNhan.Visible = false;
             this.buttonTao.Click += this.buttonTao_Click;
             this.buttonHuy.DialogResult = DialogResult.Cancel;
             this.AcceptButton = this.buttonTao;
             this.CancelButton = this.buttonHuy;
-            this.ClientSize = new Size(480, 228);
+            this.ClientSize = new Size(480, 304);
             this.Font = new Font("Segoe UI", 10F);
+            this.AutoScaleDimensions = new SizeF(7F, 17F);
             this.AutoScaleMode = AutoScaleMode.Font;
             this.FormBorderStyle = FormBorderStyle.FixedDialog;
             this.StartPosition = FormStartPosition.CenterParent;

@@ -56,8 +56,7 @@ namespace RestaurantManagement.GUI
             {
                 if (form.ShowDialog(this) != DialogResult.OK) return;
                 TaiLai();
-                MessageBox.Show(this, "Đã tạo " + form.TenDangNhap + ".\nMật khẩu tạm: " + form.MatKhauTam +
-                    "\nNhân viên cần đổi mật khẩu khi đăng nhập.", "Thêm tài khoản");
+                MessageBox.Show(this, "Đã tạo tài khoản " + form.TenDangNhap + ".", "Thêm tài khoản");
             }
         }
 
@@ -110,8 +109,9 @@ namespace RestaurantManagement.GUI
             try
             {
                 string matKhauTam = taiKhoanBLL.DatLaiMatKhau(taiKhoan.MaTaiKhoan);
+                MessageBox.Show(this, "Mật khẩu tạm của " + taiKhoan.TenDangNhap + " (chỉ hiện lần này)\n"
+                    + matKhauTam + "\nHãy đổi mật khẩu ngay khi đăng nhập.", "Đặt lại mật khẩu");
                 TaiLai();
-                MessageBox.Show(this, "Mật khẩu tạm (chỉ hiện lần này):\n" + matKhauTam);
             }
             catch (Exception loi)
             {

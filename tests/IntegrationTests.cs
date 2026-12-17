@@ -57,24 +57,25 @@ internal static class IntegrationTests
         Chan(() => auth.DangNhap("' OR 1=1--", mk), "SQL injection không đăng nhập được");
         var admin = auth.DangNhap("quanly", mk);
         var bll = new TaiKhoanBLL(admin);
-        string tam;
+        string matKhauNhap = Guid.NewGuid().ToString("N");
         using (var tao = new TaoTaiKhoanForm(bll))
         {
             tao.Show(); Application.DoEvents();
             tao.Controls.Find("textTen", true)[0].Text = "phucvu";
             tao.Controls.Find("textHoTen", true)[0].Text = "Phục vụ thử";
+            Dung(tao.Controls.Find("textMatKhau", true)[0].Visible &&
+                tao.Controls.Find("textXacNhan", true)[0].Visible, "Có hai ô nhập mật khẩu");
+            tao.Controls.Find("textMatKhau", true)[0].Text = matKhauNhap;
+            tao.Controls.Find("textXacNhan", true)[0].Text = matKhauNhap;
             ((Button)tao.Controls.Find("buttonTao", true)[0]).PerformClick();
-            tam = tao.MatKhauTam;
-            Dung(tao.DialogResult == DialogResult.OK && !string.IsNullOrEmpty(tam),
-                "Thêm nhân viên từ hộp thoại riêng và nhận mật khẩu tạm");
+            Dung(tao.DialogResult == DialogResult.OK, "Tạo nhân viên bằng mật khẩu nhập tay");
             tao.Close();
         }
-        var pv = auth.DangNhap("phucvu", tam);
-        Chan(() => pv.KiemTra("Phục vụ"), "Mật khẩu tạm bắt đổi trước khi vào nghiệp vụ");
-        Chan(() => new TaiKhoanBLL(pv).DoiMatKhau(tam, mk, mk + "x"), "Chặn xác nhận mật khẩu không trùng");
-        new TaiKhoanBLL(pv).DoiMatKhau(tam, mk, mk);
+        var pv = auth.DangNhap("phucvu", matKhauNhap);
         pv.KiemTra("Phục vụ");
-        Dung(true, "Đổi mật khẩu tạm và sử dụng quyền phục vụ");
+        Chan(() => new TaiKhoanBLL(pv).DoiMatKhau(matKhauNhap, mk, mk + "x"), "Chặn xác nhận mật khẩu không trùng");
+        new TaiKhoanBLL(pv).DoiMatKhau(matKhauNhap, mk, mk);
+        Dung(true, "Đổi mật khẩu và sử dụng quyền phục vụ");
         Chan(() => new TaiKhoanBLL(pv).LayDanhSach(), "BLL chặn Phục vụ quản lý tài khoản");
         Chan(() => pv.KiemTra("Thu ngân"), "BLL chặn Phục vụ thực hiện quyền Thu ngân");
         Chan(() => bll.DatHoatDong(admin.TaiKhoan.MaTaiKhoan, false), "Không tự khóa quản lý đang đăng nhập");
@@ -84,6 +85,8 @@ internal static class IntegrationTests
         Chan(() => auth.DangNhap("phucvu", mk), "Tài khoản bị khóa không đăng nhập được");
         bll.DatHoatDong(ma, true);
         string moi = bll.DatLaiMatKhau(ma);
+        Dung(moi.Length == 10 && moi.All(char.IsDigit), "Mật khẩu tạm gồm 10 chữ số");
+        Chan(() => auth.DangNhap("phucvu", mk), "Mật khẩu cũ hết hiệu lực sau khi đặt lại");
         var reset = auth.DangNhap("phucvu", moi);
         Chan(() => reset.KiemTra("Phục vụ"), "Đặt lại mật khẩu yêu cầu đổi lại");
         new TaiKhoanBLL(reset).DoiMatKhau(moi, mk, mk);

@@ -85,22 +85,20 @@ namespace RestaurantManagement.BLL
             return taiKhoanDAL.LayDanhSach();
         }
 
-        public string Luu(TaiKhoanDTO taiKhoan)
+        public void Luu(TaiKhoanDTO taiKhoan, string matKhau = null)
         {
             KiemTraQuyenQuanLy();
             KiemTraThongTin(taiKhoan.TenDangNhap, taiKhoan.HoTen, taiKhoan.LienHe, taiKhoan.TenVaiTro);
             if (taiKhoan.MaTaiKhoan == phien.Ma && taiKhoan.TenVaiTro != "Quản lý")
                 throw new InvalidOperationException("Không được tự bỏ quyền Quản lý của mình.");
             // Mã bằng 0 là tạo mới; mã khác 0 là sửa tài khoản có sẵn.
-            string matKhauTam = null;
             string matKhauBam = null;
             if (taiKhoan.MaTaiKhoan == 0)
             {
-                matKhauTam = TaoMatKhauTam();
-                matKhauBam = BamMatKhau(matKhauTam);
+                KiemTraMatKhau(matKhau);
+                matKhauBam = BamMatKhau(matKhau);
             }
             taiKhoanDAL.Luu(taiKhoan, matKhauBam);
-            return matKhauTam;
         }
 
         public void DatHoatDong(int ma, bool hoatDong)
@@ -149,7 +147,7 @@ namespace RestaurantManagement.BLL
 
         private static void KiemTraMatKhau(string matKhau)
         {
-            if (string.IsNullOrEmpty(matKhau) || matKhau.Length < 8 || Encoding.UTF8.GetByteCount(matKhau) > 72)
+            if (string.IsNullOrWhiteSpace(matKhau) || matKhau.Length < 8 || Encoding.UTF8.GetByteCount(matKhau) > 72)
                 throw new InvalidOperationException("Mật khẩu cần ít nhất 8 ký tự và tối đa 72 byte UTF-8.");
         }
         private static string BamMatKhau(string matKhau)
@@ -158,10 +156,23 @@ namespace RestaurantManagement.BLL
         }
         private static string TaoMatKhauTam()
         {
-            var bytes = new byte[15];
+            var ma = new StringBuilder(10);
+            var bytes = new byte[10];
             using (var rng = RandomNumberGenerator.Create())
-                rng.GetBytes(bytes);
-            return Convert.ToBase64String(bytes);
+            {
+                while (ma.Length < 10)
+                {
+                    rng.GetBytes(bytes);
+                    foreach (byte b in bytes)
+                    {
+                        // 0 đến 249 cho mỗi chữ số cùng xác suất.
+                        if (b >= 250) continue;
+                        ma.Append((char)('0' + b % 10));
+                        if (ma.Length == 10) break;
+                    }
+                }
+            }
+            return ma.ToString();
         }
     }
 }

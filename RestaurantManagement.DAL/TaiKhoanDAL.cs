@@ -105,7 +105,7 @@ namespace RestaurantManagement.DAL
             if (t.MaTaiKhoan == 0)
             {
                 cauLenh = @"INSERT dbo.TaiKhoan(MaVaiTro,TenDangNhap,HoTen,LienHe,MatKhauBam,PhaiDoiMatKhau)
-                    SELECT MaVaiTro,@ten,@hoten,@lienhe,@matKhauBam,1 FROM dbo.VaiTro WHERE TenVaiTro=@vaitro";
+                    SELECT MaVaiTro,@ten,@hoten,@lienhe,@matKhauBam,0 FROM dbo.VaiTro WHERE TenVaiTro=@vaitro";
             }
             else
             {
