@@ -125,7 +125,7 @@ namespace RestaurantManagement.DAL
                 JOIN dbo.NhomMon AS n ON n.MaNhomMon = m.MaNhomMon
                 JOIN dbo.HoaDon AS h ON h.MaDon = c.MaDon
                 WHERE h.TrangThai = N'Đã thanh toán'
-                  AND c.TrangThaiMon = N'Đã phục vụ'
+                  AND c.TrangThaiMon IN (N'Đã phục vụ', N'Sẵn sàng phục vụ')
                   AND h.ThoiDiemThanhToan >= @tuNgay
                   AND h.ThoiDiemThanhToan < @ngaySau
                   AND (@maNhomMon = 0 OR m.MaNhomMon = @maNhomMon)

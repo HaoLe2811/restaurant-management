@@ -40,8 +40,8 @@ namespace RestaurantManagement.BLL
                 throw new InvalidOperationException("Chưa có hóa đơn đủ điều kiện thanh toán.");
             if (h.DanhSachMon.Count == 0) throw new InvalidOperationException("Đơn chưa có món.");
             foreach (var mon in h.DanhSachMon)
-                if (mon.TrangThai != "Đã phục vụ" && mon.TrangThai != "Đã hủy" && mon.TrangThai != "Bị từ chối")
-                    throw new InvalidOperationException("Còn món chưa xử lý xong.");
+                if (mon.BepChuaXong)
+                    throw new InvalidOperationException("Còn món bếp chưa làm xong.");
         }
         public decimal TinhTienThua(HoaDonDTO h, decimal tien)
         {

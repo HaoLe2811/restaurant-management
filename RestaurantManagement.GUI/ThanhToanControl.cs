@@ -106,8 +106,7 @@ namespace RestaurantManagement.GUI
         private void HienThiHoaDon()
         {
             gridMon.DataSource = hoaDon == null ? null : hoaDon.DanhSachMon;
-            textHoaDon.Text = hoaDon == null ? "Chọn bàn đang phục vụ." : (hoaDon.MaHoaDon == 0 ? "Chưa đủ điều kiện chốt hóa đơn" : "Hóa đơn HD" + hoaDon.MaHoaDon.ToString("D3") + " - " + hoaDon.TrangThai);
-            textTong.Text = Tien(hoaDon == null ? 0 : hoaDon.TongTien);
+            HienThiTieuDe();
             textCanThu.Text = Tien(hoaDon == null ? 0 : hoaDon.CanThu);
             textGiaoDich.Text = giaoDich == null ? "Chưa có giao dịch ví đang chờ." : "Mã: " + giaoDich.MaGiaoDich + "\nHạn: " + giaoDich.HetHan.ToString("HH:mm:ss dd/MM") + " - " + giaoDich.TrangThai;
             if (pictureQR.Image != null) { var cu = pictureQR.Image; pictureQR.Image = null; cu.Dispose(); }
@@ -120,11 +119,34 @@ namespace RestaurantManagement.GUI
             }
             CapNhatNut();
         }
+        // Dòng tiêu đề cho biết bàn nào, đã thanh toán được chưa.
+        private void HienThiTieuDe()
+        {
+            textHoaDon.ForeColor = Color.Black;
+            if (hoaDon == null) { textHoaDon.Text = "Bấm vào một bàn để xem hóa đơn."; return; }
+            if (hoaDon.MaHoaDon > 0) { textHoaDon.Text = hoaDon.TenBan + " · Hóa đơn HD" + hoaDon.MaHoaDon.ToString("D3"); return; }
+            int chuaXong = 0;
+            foreach (MonThanhToanDTO mon in hoaDon.DanhSachMon)
+                if (mon.BepChuaXong) chuaXong++;
+            textHoaDon.Text = hoaDon.TenBan + (chuaXong == 0 ? " · Chưa có món" : " · Còn " + chuaXong + " món bếp chưa làm xong");
+            textHoaDon.ForeColor = Color.FromArgb(190, 90, 0);
+        }
+        // Món bếp chưa làm xong được tô vàng nhạt.
+        private void gridMon_DataBindingComplete(object sender, DataGridViewBindingCompleteEventArgs e)
+        {
+            foreach (DataGridViewRow dong in gridMon.Rows)
+            {
+                var mon = dong.DataBoundItem as MonThanhToanDTO;
+                if (mon != null && mon.BepChuaXong) dong.DefaultCellStyle.BackColor = Color.FromArgb(255, 242, 190);
+            }
+            gridMon.ClearSelection();
+        }
         private void CapNhatNut()
         {
             bool hopLe = !dangXuLy && hoaDon != null && hoaDon.MaHoaDon > 0;
             flowBan.Enabled = !dangXuLy;
             buttonTienMat.Enabled = hopLe && giaoDich == null;
+            buttonTienMat.BackColor = buttonTienMat.Enabled ? Color.FromArgb(214, 240, 214) : Color.Gainsboro;
             buttonTaoQR.Enabled = hopLe && giaoDich == null && hoaDon.CanThu > 0 && ThanhToanBLL.CheDoDemo;
             buttonKiemTra.Enabled = hopLe && giaoDich != null;
             numericTien.Enabled = hopLe && giaoDich == null && hoaDon.CanThu > 0;

@@ -106,8 +106,8 @@ WHERE d.MaDon=@don AND d.ThoiDiemDong IS NULL AND b.TrangThai=N'Đang phục v�
         {
             if(h.DanhSachMon.Count==0) throw new InvalidOperationException("Đơn chưa có món.");
             foreach(var m in h.DanhSachMon)
-                if(m.TrangThai!="Đã phục vụ" && m.TrangThai!="Đã hủy" && m.TrangThai!="Bị từ chối")
-                    throw new InvalidOperationException("Còn món chưa xử lý xong. Vui lòng liên hệ phục vụ/bếp.");
+                if(m.BepChuaXong)
+                    throw new InvalidOperationException("Còn món bếp chưa làm xong.");
         }
         private GiaoDichThanhToanDTO LayGiaoDichMo(SqlConnection c,SqlTransaction t,int maHoaDon)
         {

@@ -16,7 +16,10 @@ namespace RestaurantManagement.DTO
         public int SoLuong { get; set; }
         public decimal DonGia { get; set; }
         public string TrangThai { get; set; }
-        public decimal ThanhTien { get { return TrangThai == "Đã phục vụ" ? SoLuong * DonGia : 0; } }
+        // Bếp đã làm xong (hoặc món đã mang ra, đã hủy, bị từ chối) thì mới được thanh toán.
+        public bool BepChuaXong { get { return TrangThai != "Sẵn sàng phục vụ" && TrangThai != "Đã phục vụ" && !KhongTinhTien; } }
+        private bool KhongTinhTien { get { return TrangThai == "Đã hủy" || TrangThai == "Bị từ chối"; } }
+        public decimal ThanhTien { get { return KhongTinhTien ? 0 : SoLuong * DonGia; } }
     }
     public class HoaDonDTO
     {
