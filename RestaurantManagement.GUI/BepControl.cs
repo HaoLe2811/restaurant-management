@@ -11,6 +11,7 @@ namespace RestaurantManagement.GUI
     {
         private readonly BepBLL bep;
         private string duLieuDangHien;
+        private int maMonDangChon;
 
         public BepControl()
         {
@@ -125,6 +126,20 @@ namespace RestaurantManagement.GUI
                     monChuaXong.Add(mon);
                 }
                 phieu.Controls.Add(buttonMon);
+
+                // Món đang được chọn thì hiện nút đỏ để xác nhận, tránh bấm nhầm.
+                if (mon.MaChiTiet == maMonDangChon && mon.TrangThaiMon != "Sẵn sàng phục vụ")
+                {
+                    Button buttonBung = new Button();
+                    buttonBung.Text = "Bung";
+                    buttonBung.Size = new Size(80, 32);
+                    buttonBung.FlatStyle = FlatStyle.Flat;
+                    buttonBung.BackColor = Color.Red;
+                    buttonBung.ForeColor = Color.White;
+                    buttonBung.Tag = mon;
+                    buttonBung.Click += buttonBung_Click;
+                    phieu.Controls.Add(buttonBung);
+                }
             }
 
             // Danh sách đã xếp theo giờ gửi nên món chưa xong đầu tiên là món gửi sớm nhất.
@@ -140,7 +155,16 @@ namespace RestaurantManagement.GUI
             return phieu;
         }
 
+        // Bấm vào món chỉ để chọn, bấm lại lần nữa thì bỏ chọn.
         private void buttonMon_Click(object sender, EventArgs e)
+        {
+            MonBepDTO mon = (MonBepDTO)((Button)sender).Tag;
+            maMonDangChon = maMonDangChon == mon.MaChiTiet ? 0 : mon.MaChiTiet;
+            duLieuDangHien = null; // vẽ lại để hiện hoặc ẩn nút Bung
+            TaiDanhSach();
+        }
+
+        private void buttonBung_Click(object sender, EventArgs e)
         {
             List<MonBepDTO> cacMon = new List<MonBepDTO>();
             cacMon.Add((MonBepDTO)((Button)sender).Tag);
