@@ -141,7 +141,7 @@ namespace RestaurantManagement.BLL
             if (string.IsNullOrWhiteSpace(ten) || ten.Trim().Length > 50 ||
                 string.IsNullOrWhiteSpace(hoTen) || hoTen.Trim().Length > 100 || (lienHe ?? "").Length > 100)
                 throw new InvalidOperationException("Nhập tên đăng nhập (tối đa 50), họ tên và liên hệ (tối đa 100 ký tự).");
-            if (vaiTro != "Quản lý" && vaiTro != "Phục vụ" && vaiTro != "Thu ngân")
+            if (vaiTro != "Quản lý" && vaiTro != "Phục vụ" && vaiTro != "Thu ngân" && vaiTro != "Bếp")
                 throw new InvalidOperationException("Vai trò không hợp lệ.");
         }
 

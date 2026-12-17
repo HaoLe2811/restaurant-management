@@ -18,20 +18,20 @@ namespace RestaurantManagement.BLL
 
         public List<MonBepDTO> LayDanhSach()
         {
-            phien.KiemTra("Quản lý");
+            phien.KiemTra("Quản lý", "Bếp");
             return bep.LayDanhSach();
         }
 
         public bool BatDau(MonBepDTO mon)
         {
-            phien.KiemTra("Quản lý");
+            phien.KiemTra("Quản lý", "Bếp");
             KiemTra(mon, "Đã gửi bếp");
             return bep.BatDau(mon);
         }
 
         public bool HoanThanh(MonBepDTO mon)
         {
-            phien.KiemTra("Quản lý");
+            phien.KiemTra("Quản lý", "Bếp");
             KiemTra(mon, "Đang chế biến");
             return bep.HoanThanh(mon);
         }

@@ -40,7 +40,8 @@ namespace RestaurantManagement.GUI
             buttonGoiMon.Visible = coQuyenPhucVu;
             buttonThanhToan.Visible = vaiTro == "Thu ngân" || vaiTro == "Quản lý";
             buttonBaoCao.Visible = buttonThucDon.Visible = vaiTro == "Quản lý";
-            buttonBep.Visible = vaiTro == "Quản lý";
+            buttonBanAn.Visible = vaiTro != "Bếp";
+            buttonBep.Visible = vaiTro == "Quản lý" || vaiTro == "Bếp";
             Text += " - " + phien.TaiKhoan.HoTen + " (" + vaiTro + ")";
         }
 
@@ -75,7 +76,7 @@ namespace RestaurantManagement.GUI
 
         private void buttonBep_Click(object sender, System.EventArgs e)
         {
-            if (!CoQuyen("Quản lý"))
+            if (!CoQuyen("Quản lý", "Bếp"))
                 return;
 
             DoiTrang("Bếp", new BepControl(phien) { Dock = DockStyle.Fill });
@@ -151,7 +152,7 @@ namespace RestaurantManagement.GUI
 
         private void buttonTaiKhoan_Click(object sender, EventArgs e)
         {
-            if (!CoQuyen("Quản lý", "Phục vụ", "Thu ngân"))
+            if (!CoQuyen("Quản lý", "Phục vụ", "Thu ngân", "Bếp"))
                 return;
 
             var trang = new TaiKhoanCaNhanControl(phien) { Dock = DockStyle.Fill };
@@ -168,7 +169,10 @@ namespace RestaurantManagement.GUI
 
         private void MainForm_Shown(object sender, System.EventArgs e)
         {
-            HienThiBanAn();
+            if (phien.TaiKhoan.TenVaiTro == "Bếp")
+                buttonBep_Click(sender, e);
+            else
+                HienThiBanAn();
         }
 
         private void DoiTrang(string ten, Control trang)
@@ -197,7 +201,8 @@ namespace RestaurantManagement.GUI
             }
 
             var trangBanAn = new BanAnControl(danhSachBan, phien);
-            trangBanAn.DaNhanKhach += HienThiGoiMon;
+            trangBanAn.DaNhanKhach += maBan =>
+                DoiTrang("Gọi món", new GoiMonControl(phien, cacLuot, maBan, moDonNgay: true) { Dock = DockStyle.Fill });
             trangBanAn.Dock = DockStyle.Fill;
             DoiTrang(tenTrang, trangBanAn);
         }

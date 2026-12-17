@@ -6,3 +6,6 @@ IF COL_LENGTH(N'dbo.TaiKhoan', N'LienHe') IS NULL
 IF COL_LENGTH(N'dbo.TaiKhoan', N'PhaiDoiMatKhau') IS NULL
     ALTER TABLE dbo.TaiKhoan ADD PhaiDoiMatKhau bit NOT NULL CONSTRAINT DF_TaiKhoan_DoiMatKhau DEFAULT 0;
 GO
+IF NOT EXISTS (SELECT 1 FROM dbo.VaiTro WHERE TenVaiTro = N'Bếp')
+    INSERT dbo.VaiTro(TenVaiTro) VALUES (N'Bếp');
+GO

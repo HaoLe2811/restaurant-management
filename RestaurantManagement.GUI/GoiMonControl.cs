@@ -21,11 +21,16 @@ namespace RestaurantManagement.GUI
             InitializeComponent();
         }
 
-        public GoiMonControl(PhienDangNhap phien, Dictionary<int, BindingList<ChiTietDonDTO>> cacLuot, int maBan = 0) : this()
+        public GoiMonControl(PhienDangNhap phien, Dictionary<int, BindingList<ChiTietDonDTO>> cacLuot, int maBan = 0, bool moDonNgay = false) : this()
         {
             goiMonBLL = new GoiMonBLL(phien);
             this.cacLuot = cacLuot;
-            ThucHien(() => TaiBan(maBan));
+            ThucHien(() =>
+            {
+                TaiBan(maBan);
+                if (moDonNgay && BanDangChon?.MaBan == maBan && donHienTai == null)
+                    GanDon(goiMonBLL.MoDon(maBan));
+            });
         }
 
         private BanAnDTO BanDangChon => listBan.SelectedItem as BanAnDTO;

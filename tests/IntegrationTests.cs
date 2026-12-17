@@ -120,6 +120,20 @@ internal static class IntegrationTests
             form.Close();
             Dung(true, "Mở MainForm bằng tài khoản quản lý");
         }
+        bll.Luu(new TaiKhoanDTO { TenDangNhap = "bep", HoTen = "Nhân viên bếp", LienHe = "", TenVaiTro = "Bếp" }, mk);
+        var phienBep = auth.DangNhap("bep", mk);
+        using (var form = new MainForm(phienBep))
+        {
+            form.Show();
+            Application.DoEvents();
+            Dung(form.Controls.OfType<Panel>().Any(panel => panel.Controls.OfType<BepControl>().Any()),
+                "Tài khoản Bếp mở thẳng màn hình Bếp");
+            Dung(form.Controls.Find("buttonBep", true)[0].Visible &&
+                !form.Controls.Find("buttonGoiMon", true)[0].Visible, "Phân quyền menu cho Bếp");
+            ((Button)form.Controls.Find("buttonTaiKhoan", true)[0]).PerformClick();
+            Dung(form.Controls.Find("buttonDoiMatKhau", true)[0].Visible, "Bếp mở được tài khoản cá nhân");
+        }
+        Chan(() => new BepBLL(reset).LayDanhSach(), "Phục vụ không có quyền Bếp");
         soKiemTra += GoiMonTests.Run(admin, reset);
         admin.DangXuat();
         Chan(() => bll.LayDanhSach(), "Đăng xuất vô hiệu hóa phiên");

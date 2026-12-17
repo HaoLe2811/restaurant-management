@@ -99,7 +99,9 @@ internal static class GoiMonTests
         Dung(bll.LayChiTiet(don).Last().LyDoTuChoi == "Hết nguyên liệu" && bll.TongTamTinh(bll.LayChiTiet(don)) == 3 * mon.GiaBan, "Hiện lý do từ chối và loại khỏi tạm tính");
         int ban2 = new BanAnDAL().LayDanhSachBan().Last().MaBan;
         Sql("UPDATE dbo.BanAn SET TrangThai=N'Đang phục vụ' WHERE MaBan=@ma", ban2);
-        int don2 = bll.MoDon(ban2).MaDon;
+        using (var trangMoi = new GoiMonControl(phucVu, new Dictionary<int, BindingList<ChiTietDonDTO>>(), ban2, moDonNgay: true))
+            Dung(trangMoi.Controls.Find("buttonThem", true)[0].Enabled, "Nhận khách mở đơn mới và bật Thêm món");
+        int don2 = bll.TimDonMo(ban2).MaDon;
         Chan(() => bll.HuyMon(don2, ct.MaChiTiet), "Không cập nhật dòng của đơn khác");
         // Giả lập hai thao tác cạnh tranh trên cùng dòng, cả hai đều phải có điều kiện trạng thái.
         bll.GuiBep(don, new[] { Dong(mon.MaMon) });

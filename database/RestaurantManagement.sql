@@ -124,7 +124,7 @@ CREATE TABLE dbo.HoaDon
 -- Dữ liệu mẫu cho màn hình Bàn ăn.
 IF NOT EXISTS (SELECT 1 FROM dbo.VaiTro)
 INSERT INTO dbo.VaiTro(TenVaiTro)
-VALUES (N'Quản lý'), (N'Phục vụ'), (N'Thu ngân');
+VALUES (N'Quản lý'), (N'Phục vụ'), (N'Thu ngân'), (N'Bếp');
 
 IF NOT EXISTS (SELECT 1 FROM dbo.KhuVuc)
 INSERT INTO dbo.KhuVuc(TenKhuVuc)

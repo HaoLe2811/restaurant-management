@@ -132,7 +132,7 @@ namespace RestaurantManagement.GUI
             this.textHoTen.MaxLength = 100;
             this.textLienHe.MaxLength = 100;
             this.comboVaiTro.DropDownStyle = ComboBoxStyle.DropDownList;
-            this.comboVaiTro.Items.AddRange(new object[] { "Phục vụ", "Thu ngân", "Quản lý" });
+            this.comboVaiTro.Items.AddRange(new object[] { "Phục vụ", "Thu ngân", "Bếp", "Quản lý" });
             this.textMatKhau.UseSystemPasswordChar = true;
             this.textXacNhan.UseSystemPasswordChar = true;
             this.buttonTao.Click += this.buttonTao_Click;

@@ -67,7 +67,7 @@ namespace RestaurantManagement.GUI
             this.comboVaiTro.Name = "comboVaiTro";
             this.comboVaiTro.Location = new Point(190, 120);
             this.comboVaiTro.Size = new Size(280, 28);
-            this.comboVaiTro.DropDownStyle = ComboBoxStyle.DropDownList; this.comboVaiTro.Items.AddRange(new object[] { "Quản lý", "Phục vụ", "Thu ngân" }); this.comboVaiTro.SelectedIndex = 1;
+            this.comboVaiTro.DropDownStyle = ComboBoxStyle.DropDownList; this.comboVaiTro.Items.AddRange(new object[] { "Quản lý", "Phục vụ", "Thu ngân", "Bếp" }); this.comboVaiTro.SelectedIndex = 1;
             this.Controls.Add(this.comboVaiTro);
             this.buttonMoi = new Button();
             this.buttonMoi.Name = "buttonMoi";
