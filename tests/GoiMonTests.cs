@@ -43,7 +43,18 @@ internal static class GoiMonTests
         var mon = bll.LayMon().First(m => m.TenMon == "Cơm gà");
         Dung(bll.TimDonMo(ban) == null, "Xem bàn trống không tạo đơn");
         Chan(() => bll.MoDon(ban), "Không mở đơn khi bàn còn Sẵn sàng");
-        Sql("UPDATE dbo.BanAn SET TrangThai=N'Đang phục vụ' WHERE MaBan=@ma", ban);
+        var banBLL = new BanAnBLL(phucVu);
+        int sucChua = (int)Sql("SELECT SucChua FROM dbo.BanAn WHERE MaBan=@ma", ban);
+        Chan(() => banBLL.NhanKhachVangLai(ban, sucChua + 1), "Chặn nhận khách vượt sức chứa");
+        int phieu = (int)Sql(@"INSERT dbo.PhieuDatBan(MaBan,TenKhach,SoDienThoai,GioHen,SoKhach)
+            OUTPUT inserted.MaPhieu
+            VALUES (@ma,N'Khách thử',N'0900000000',DATEADD(minute,30,SYSDATETIME()),1)", ban);
+        Chan(() => banBLL.NhanKhachVangLai(ban, 1), "Giữ bàn cho phiếu đặt gần giờ");
+        Sql("DELETE dbo.PhieuDatBan WHERE MaPhieu=@ma", phieu);
+        banBLL.NhanKhachVangLai(ban, 1);
+        Dung((string)Sql("SELECT TrangThai FROM dbo.BanAn WHERE MaBan=@ma", ban) == "Đang phục vụ",
+            "Nhận khách vãng lai chuyển bàn sang Đang phục vụ");
+        Chan(() => banBLL.NhanKhachVangLai(ban, 1), "Chặn nhận khách lần hai tại bàn đang phục vụ");
         var tasks = Enumerable.Range(0, 6).Select(i => Task.Run(() => new GoiMonBLL(phucVu).MoDon(ban).MaDon)).ToArray();
         Task.WaitAll(tasks);
         int don = tasks[0].Result;

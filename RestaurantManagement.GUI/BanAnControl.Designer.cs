@@ -31,6 +31,9 @@
         private System.Windows.Forms.Button buttonThemBan;
         private System.Windows.Forms.Button buttonSuaBan;
         private System.Windows.Forms.Button buttonXoaBan;
+        private System.Windows.Forms.Button buttonNhanKhach;
+        private System.Windows.Forms.Label labelSoKhach;
+        private System.Windows.Forms.NumericUpDown numericSoKhach;
         private System.Windows.Forms.DataGridView gridBanAn;
         private System.Windows.Forms.DataGridViewTextBoxColumn colKhuVuc;
         private System.Windows.Forms.DataGridViewTextBoxColumn colMaBan;
@@ -76,6 +79,10 @@
             this.buttonThemBan = new System.Windows.Forms.Button();
             this.buttonSuaBan = new System.Windows.Forms.Button();
             this.buttonXoaBan = new System.Windows.Forms.Button();
+            this.buttonNhanKhach = new System.Windows.Forms.Button();
+            this.labelSoKhach = new System.Windows.Forms.Label();
+            this.numericSoKhach = new System.Windows.Forms.NumericUpDown();
+            ((System.ComponentModel.ISupportInitialize)this.numericSoKhach).BeginInit();
             this.gridBanAn = new System.Windows.Forms.DataGridView();
             this.colKhuVuc = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colMaBan = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -225,6 +232,9 @@
             this.groupBanAn.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right)));
             this.groupBanAn.Controls.Add(this.gridBanAn);
             this.groupBanAn.Controls.Add(this.buttonXoaBan);
+            this.groupBanAn.Controls.Add(this.buttonNhanKhach);
+            this.groupBanAn.Controls.Add(this.labelSoKhach);
+            this.groupBanAn.Controls.Add(this.numericSoKhach);
             this.groupBanAn.Controls.Add(this.buttonSuaBan);
             this.groupBanAn.Controls.Add(this.buttonThemBan);
             this.groupBanAn.Controls.Add(this.numericSucChua);
@@ -306,6 +316,24 @@
             this.buttonXoaBan.Text = "Xóa bàn";
             this.buttonXoaBan.UseVisualStyleBackColor = true;
             this.buttonXoaBan.Click += new System.EventHandler(this.buttonXoaBan_Click);
+            this.labelSoKhach.Name = "labelSoKhach";
+            this.labelSoKhach.Text = "Số khách";
+            this.labelSoKhach.AutoSize = true;
+            this.labelSoKhach.Location = new System.Drawing.Point(268, 54);
+            this.numericSoKhach.Name = "numericSoKhach";
+            this.numericSoKhach.Location = new System.Drawing.Point(338, 50);
+            this.numericSoKhach.Size = new System.Drawing.Size(80, 20);
+            this.numericSoKhach.Minimum = 1;
+            this.numericSoKhach.Maximum = int.MaxValue;
+            this.numericSoKhach.TabIndex = 6;
+            this.buttonNhanKhach.Name = "buttonNhanKhach";
+            this.buttonNhanKhach.Text = "Nhận khách vãng lai";
+            this.buttonNhanKhach.Location = new System.Drawing.Point(278, 82);
+            this.buttonNhanKhach.Size = new System.Drawing.Size(155, 26);
+            this.buttonNhanKhach.TabIndex = 11;
+            this.buttonNhanKhach.UseVisualStyleBackColor = true;
+            this.buttonNhanKhach.Click += this.buttonNhanKhach_Click;
+            ((System.ComponentModel.ISupportInitialize)this.numericSoKhach).EndInit();
 
 
             this.gridBanAn.AllowUserToAddRows = false;

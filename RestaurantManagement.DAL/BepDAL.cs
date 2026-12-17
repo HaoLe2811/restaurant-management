@@ -47,7 +47,7 @@ namespace RestaurantManagement.DAL
                 FROM dbo.ChiTietDon c
                 JOIN dbo.DonGoiMon d WITH (UPDLOCK) ON d.MaDon = c.MaDon
                 WHERE c.MaChiTiet = @ma AND c.SoLuong = @soLuong
-                    AND d.ThoiDiemDong IS NULL AND c.TrangThaiMon = N'Đã gửi bếp'", null);
+                    AND d.ThoiDiemDong IS NULL AND c.TrangThaiMon = N'Đã gửi bếp'");
         }
 
         public bool HoanThanh(MonBepDTO mon)
@@ -56,28 +56,16 @@ namespace RestaurantManagement.DAL
                 FROM dbo.ChiTietDon c
                 JOIN dbo.DonGoiMon d WITH (UPDLOCK) ON d.MaDon = c.MaDon
                 WHERE c.MaChiTiet = @ma AND c.SoLuong = @soLuong
-                    AND d.ThoiDiemDong IS NULL AND c.TrangThaiMon = N'Đang chế biến'", null);
+                    AND d.ThoiDiemDong IS NULL AND c.TrangThaiMon = N'Đang chế biến'");
         }
 
-        public bool TuChoi(MonBepDTO mon, string lyDo)
-        {
-            return CapNhat(mon, @"UPDATE c SET TrangThaiMon = N'Bị từ chối',
-                    LyDoTuChoi = @lyDo, ThoiDiemHuyHoacTuChoi = SYSDATETIME()
-                FROM dbo.ChiTietDon c
-                JOIN dbo.DonGoiMon d WITH (UPDLOCK) ON d.MaDon = c.MaDon
-                WHERE c.MaChiTiet = @ma AND c.SoLuong = @soLuong
-                    AND d.ThoiDiemDong IS NULL AND c.TrangThaiMon = N'Đã gửi bếp'", lyDo);
-        }
-
-        private bool CapNhat(MonBepDTO mon, string sql, string lyDo)
+        private bool CapNhat(MonBepDTO mon, string sql)
         {
             using (SqlConnection ketNoi = KetNoi.Tao())
             using (SqlCommand lenh = new SqlCommand(sql, ketNoi))
             {
                 lenh.Parameters.Add("@ma", SqlDbType.Int).Value = mon.MaChiTiet;
                 lenh.Parameters.Add("@soLuong", SqlDbType.Int).Value = mon.SoLuong;
-                if (lyDo != null)
-                    lenh.Parameters.Add("@lyDo", SqlDbType.NVarChar, 250).Value = lyDo;
                 ketNoi.Open();
                 return lenh.ExecuteNonQuery() == 1;
             }

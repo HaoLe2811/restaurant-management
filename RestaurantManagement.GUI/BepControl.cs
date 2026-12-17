@@ -55,8 +55,6 @@ namespace RestaurantManagement.GUI
             MonBepDTO mon = MonDangChon();
             buttonBatDau.Enabled = mon != null && mon.TrangThaiMon == "Đã gửi bếp";
             buttonHoanThanh.Enabled = mon != null && mon.TrangThaiMon == "Đang chế biến";
-            textLyDo.Clear();
-            textLyDo.Enabled = buttonTuChoi.Enabled = buttonBatDau.Enabled;
         }
 
         private void BepControl_Load(object sender, EventArgs e)
@@ -94,16 +92,5 @@ namespace RestaurantManagement.GUI
             }
         }
 
-        private void buttonTuChoi_Click(object sender, EventArgs e)
-        {
-            try
-            {
-                SauCapNhat(bep.TuChoi(MonDangChon(), textLyDo.Text));
-            }
-            catch (Exception loi)
-            {
-                ThongBao.HienThiLoi(this, loi);
-            }
-        }
     }
 }
