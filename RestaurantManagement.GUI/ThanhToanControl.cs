@@ -18,7 +18,23 @@ namespace RestaurantManagement.GUI
         private DonThanhToanDTO donChon;
         // Danh sách bàn đang hiển thị, chỉ vẽ lại khi có thay đổi.
         private string duLieuBan;
+        // Tắt bộ gõ tiếng Việt cho ô tiền, nếu không số gõ vào bị giữ ở khung nổi.
+        [System.Runtime.InteropServices.DllImport("imm32.dll")]
+        private static extern IntPtr ImmAssociateContext(IntPtr hWnd, IntPtr hIMC);
         public ThanhToanControl() { InitializeComponent(); }
+        private void numericTien_Enter(object sender, EventArgs e)
+        {
+            foreach (Control o in numericTien.Controls)
+                ImmAssociateContext(o.Handle, IntPtr.Zero);
+        }
+        // Tính tiền thừa ngay khi đang gõ (không đọc Value để con trỏ không bị nhảy).
+        private void numericTien_KeyUp(object sender, KeyEventArgs e)
+        {
+            if (bll == null) return;
+            decimal tien;
+            decimal.TryParse(numericTien.Text, out tien);
+            textThua.Text = Tien(bll.TinhTienThua(hoaDon, tien));
+        }
         public ThanhToanControl(int maTaiKhoan) : this()
         {
             bll = new ThanhToanBLL(maTaiKhoan);

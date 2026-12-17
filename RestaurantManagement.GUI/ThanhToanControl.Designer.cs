@@ -236,6 +236,8 @@
             this.numericTien.ThousandsSeparator = true;
             this.numericTien.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
             this.numericTien.ValueChanged += new System.EventHandler(this.numericTien_ValueChanged);
+            this.numericTien.Enter += new System.EventHandler(this.numericTien_Enter);
+            this.numericTien.KeyUp += new System.Windows.Forms.KeyEventHandler(this.numericTien_KeyUp);
             this.labelThua.Location = new System.Drawing.Point(360, 478);
             this.labelThua.Size = new System.Drawing.Size(150, 26);
             this.labelThua.Name = "labelThua";
