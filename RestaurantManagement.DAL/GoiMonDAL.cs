@@ -31,13 +31,16 @@ namespace RestaurantManagement.DAL
             return danhSach;
         }
 
-        public DonGoiMonDTO MoDon(int maBan, int maNguoi)
+        public DonGoiMonDTO MoDon(int maBan, int maNguoi, int? soKhach = null)
         {
             using (SqlConnection ketNoi = KetNoi.Tao())
             {
                 ketNoi.Open();
                 using (SqlTransaction giaoDich = ketNoi.BeginTransaction())
                 {
+                    if (soKhach.HasValue)
+                        BatDauLuotMoi(ketNoi, giaoDich, maBan, soKhach.Value);
+
                     // Khóa bàn trước khi tìm/tạo đơn, hai nhân viên không tạo hai đơn cho cùng bàn.
                     using (SqlCommand lenh = new SqlCommand("SELECT TrangThai FROM dbo.BanAn WITH(UPDLOCK,HOLDLOCK) WHERE MaBan=@ban", ketNoi, giaoDich))
                     {
@@ -57,16 +60,37 @@ namespace RestaurantManagement.DAL
                         {
                             lenh.CommandText = @"INSERT dbo.DonGoiMon(MaBan,MaNguoiMoDon,MaPhieu) OUTPUT INSERTED.MaDon
                                 VALUES(@ban,@nguoi,(SELECT TOP (1) p.MaPhieu
-                                    FROM dbo.PhieuDatBan p WHERE p.MaBan=@ban AND p.TrangThai=N'Đã nhận bàn'
+                                    FROM dbo.PhieuDatBan p WHERE @ganPhieu=1 AND p.MaBan=@ban AND p.TrangThai=N'Đã nhận bàn'
                                     AND NOT EXISTS (SELECT 1 FROM dbo.DonGoiMon d WHERE d.MaPhieu=p.MaPhieu)
                                     ORDER BY p.MaPhieu DESC))";
                             lenh.Parameters.Add("@nguoi", SqlDbType.Int).Value = maNguoi;
+                            lenh.Parameters.Add("@ganPhieu", SqlDbType.Bit).Value = !soKhach.HasValue;
                             maDon = (int)lenh.ExecuteScalar();
                         }
                     }
                     giaoDich.Commit();
                     return LayDon(maDon);
                 }
+            }
+        }
+
+        private static void BatDauLuotMoi(SqlConnection ketNoi, SqlTransaction giaoDich, int maBan, int soKhach)
+        {
+            using (var lenh = new SqlCommand(@"
+                DECLARE @hienTai datetime2 = SYSDATETIME();
+                UPDATE b SET TrangThai=N'Đang phục vụ'
+                FROM dbo.BanAn b WITH (UPDLOCK, HOLDLOCK)
+                WHERE b.MaBan=@ban AND b.TrangThai=N'Sẵn sàng' AND b.SucChua>=@soKhach
+                  AND NOT EXISTS (SELECT 1 FROM dbo.DonGoiMon WHERE MaBan=@ban AND ThoiDiemDong IS NULL)
+                  AND NOT EXISTS (SELECT 1 FROM dbo.PhieuDatBan WITH (UPDLOCK, HOLDLOCK)
+                                  WHERE MaBan=@ban AND TrangThai=N'Đã đặt'
+                                    AND GioHen>=DATEADD(minute,-15,@hienTai)
+                                    AND GioHen<DATEADD(hour,2,@hienTai));", ketNoi, giaoDich))
+            {
+                lenh.Parameters.Add("@ban", SqlDbType.Int).Value = maBan;
+                lenh.Parameters.Add("@soKhach", SqlDbType.Int).Value = soKhach;
+                if (lenh.ExecuteNonQuery() != 1)
+                    throw new InvalidOperationException("Bàn không còn sẵn sàng, không đủ chỗ hoặc có lịch đặt gần giờ hiện tại. Hãy chọn bàn khác.");
             }
         }
 

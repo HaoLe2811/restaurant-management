@@ -43,22 +43,21 @@ internal static class GoiMonTests
         var mon = bll.LayMon().First(m => m.TenMon == "Cơm gà");
         Dung(bll.TimDonMo(ban) == null, "Xem bàn trống không tạo đơn");
         Chan(() => bll.MoDon(ban), "Không mở đơn khi bàn còn Sẵn sàng");
-        var banBLL = new BanAnBLL(phucVu);
         int sucChua = (int)Sql("SELECT SucChua FROM dbo.BanAn WHERE MaBan=@ma", ban);
-        Chan(() => banBLL.NhanKhachVangLai(ban, sucChua + 1), "Chặn nhận khách vượt sức chứa");
+        Chan(() => bll.MoLuotMoi(ban, sucChua + 1), "Chặn nhận khách vượt sức chứa");
         int phieu = (int)Sql(@"INSERT dbo.PhieuDatBan(MaBan,TenKhach,SoDienThoai,GioHen,SoKhach)
             OUTPUT inserted.MaPhieu
             VALUES (@ma,N'Khách thử',N'0900000000',DATEADD(minute,30,SYSDATETIME()),1)", ban);
-        Chan(() => banBLL.NhanKhachVangLai(ban, 1), "Giữ bàn cho phiếu đặt gần giờ");
+        Chan(() => bll.MoLuotMoi(ban, 1), "Giữ bàn cho phiếu đặt gần giờ");
         Sql("DELETE dbo.PhieuDatBan WHERE MaPhieu=@ma", phieu);
-        banBLL.NhanKhachVangLai(ban, 1);
+        int donMoi = bll.MoLuotMoi(ban, 1).MaDon;
         Dung((string)Sql("SELECT TrangThai FROM dbo.BanAn WHERE MaBan=@ma", ban) == "Đang phục vụ",
             "Nhận khách vãng lai chuyển bàn sang Đang phục vụ");
-        Chan(() => banBLL.NhanKhachVangLai(ban, 1), "Chặn nhận khách lần hai tại bàn đang phục vụ");
+        Chan(() => bll.MoLuotMoi(ban, 1), "Chặn nhận khách lần hai tại bàn đang phục vụ");
         var tasks = Enumerable.Range(0, 6).Select(i => Task.Run(() => new GoiMonBLL(phucVu).MoDon(ban).MaDon)).ToArray();
         Task.WaitAll(tasks);
         int don = tasks[0].Result;
-        Dung(tasks.All(t => t.Result == don), "Sáu lượt mở đồng thời dùng cùng một đơn");
+        Dung(donMoi == don && tasks.All(t => t.Result == don), "Sáu lượt mở đồng thời dùng cùng một đơn");
         Dung(bll.LayDon(don).MaNguoiMoDon == phucVu.TaiKhoan.MaTaiKhoan, "Người mở đơn lấy từ phiên đăng nhập");
         Chan(() => bll.GuiBep(don, new List<ChiTietDonDTO>()), "Chặn gửi lượt rỗng");
         Chan(() => bll.GuiBep(don, new[] { Dong(mon.MaMon, 0) }), "Chặn số lượng bằng 0");
@@ -98,10 +97,18 @@ internal static class GoiMonTests
         Sql("UPDATE dbo.ChiTietDon SET TrangThaiMon=N'Bị từ chối',LyDoTuChoi=N'Hết nguyên liệu',ThoiDiemHuyHoacTuChoi=SYSDATETIME() WHERE MaChiTiet=@ma", tuChoi);
         Dung(bll.LayChiTiet(don).Last().LyDoTuChoi == "Hết nguyên liệu" && bll.TongTamTinh(bll.LayChiTiet(don)) == 3 * mon.GiaBan, "Hiện lý do từ chối và loại khỏi tạm tính");
         int ban2 = new BanAnDAL().LayDanhSachBan().Last().MaBan;
-        Sql("UPDATE dbo.BanAn SET TrangThai=N'Đang phục vụ' WHERE MaBan=@ma", ban2);
-        using (var trangMoi = new GoiMonControl(phucVu, new Dictionary<int, BindingList<ChiTietDonDTO>>(), ban2, moDonNgay: true))
-            Dung(trangMoi.Controls.Find("buttonThem", true)[0].Enabled, "Nhận khách mở đơn mới và bật Thêm món");
-        int don2 = bll.TimDonMo(ban2).MaDon;
+        int don2;
+        using (var form = new MoDonForm(bll, ban))
+        {
+            form.Show();
+            ((RadioButton)form.Controls.Find("radioBanTrong", true)[0]).Checked = true;
+            var combo = (ComboBox)form.Controls.Find("comboBan", true)[0];
+            combo.SelectedItem = combo.Items.Cast<BanAnDTO>().Single(b => b.MaBan == ban2);
+            ((Button)form.Controls.Find("buttonXacNhan", true)[0]).PerformClick();
+            Dung(form.DialogResult == DialogResult.OK && form.Don.MaBan == ban2,
+                "Popup mở lượt mới cho bàn trống đã chọn");
+            don2 = form.Don.MaDon;
+        }
         Chan(() => bll.HuyMon(don2, ct.MaChiTiet), "Không cập nhật dòng của đơn khác");
         // Giả lập hai thao tác cạnh tranh trên cùng dòng, cả hai đều phải có điều kiện trạng thái.
         bll.GuiBep(don, new[] { Dong(mon.MaMon) });

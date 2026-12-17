@@ -92,27 +92,6 @@ namespace RestaurantManagement.DAL
             }
         }
 
-        public bool NhanKhachVangLai(int maBan, int soKhach)
-        {
-            using (var ketNoi = KetNoi.Tao())
-            using (var lenh = new SqlCommand(@"
-                DECLARE @hienTai datetime2 = SYSDATETIME();
-                UPDATE b SET TrangThai = N'Đang phục vụ'
-                FROM dbo.BanAn b WITH (UPDLOCK, HOLDLOCK)
-                WHERE b.MaBan = @ban AND b.TrangThai = N'Sẵn sàng' AND b.SucChua >= @soKhach
-                  AND NOT EXISTS (SELECT 1 FROM dbo.DonGoiMon WHERE MaBan = @ban AND ThoiDiemDong IS NULL)
-                  AND NOT EXISTS (SELECT 1 FROM dbo.PhieuDatBan WITH (UPDLOCK, HOLDLOCK)
-                                  WHERE MaBan = @ban AND TrangThai = N'Đã đặt'
-                                    AND GioHen >= DATEADD(minute, -15, @hienTai)
-                                    AND GioHen < DATEADD(hour, 2, @hienTai));", ketNoi))
-            {
-                lenh.Parameters.Add("@ban", System.Data.SqlDbType.Int).Value = maBan;
-                lenh.Parameters.Add("@soKhach", System.Data.SqlDbType.Int).Value = soKhach;
-                ketNoi.Open();
-                return lenh.ExecuteNonQuery() == 1;
-            }
-        }
-
         public bool XoaBan(int maBan)
         {
             using (var ketNoi = KetNoi.Tao())

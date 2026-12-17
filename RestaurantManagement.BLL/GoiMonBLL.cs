@@ -41,6 +41,20 @@ namespace RestaurantManagement.BLL
             }
             return banDangPhucVu;
         }
+        public List<BanAnDTO> LayBanDeMoDon()
+        {
+            QuyenGhi();
+            return new BanAnDAL().LayDanhSachBan()
+                .FindAll(ban => ban.TrangThai == "Đang phục vụ" || ban.TrangThai == "Sẵn sàng");
+        }
+
+        public DonGoiMonDTO MoLuotMoi(int maBan, int soKhach)
+        {
+            QuyenGhi();
+            if (soKhach < 1) throw new ArgumentException("Số khách phải lớn hơn 0.");
+            return goiMonDAL.MoDon(maBan, phien.Ma, soKhach);
+        }
+
         public List<MonAnDTO> LayMon()
         {
             QuyenDoc();

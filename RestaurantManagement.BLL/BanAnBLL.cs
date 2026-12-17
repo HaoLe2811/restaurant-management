@@ -48,15 +48,6 @@ namespace RestaurantManagement.BLL
             return dal.LuuBan(ban);
         }
 
-        public void NhanKhachVangLai(int maBan, int soKhach)
-        {
-            phien.KiemTra("Phục vụ", "Quản lý");
-            if (soKhach < 1)
-                throw new System.ArgumentException("Số khách phải lớn hơn 0.");
-            if (!dal.NhanKhachVangLai(maBan, soKhach))
-                throw new System.InvalidOperationException("Bàn không còn sẵn sàng, không đủ chỗ hoặc có lịch đặt gần giờ hiện tại. Hãy chọn bàn khác.");
-        }
-
         public bool XoaBan(int maBan) {
             phien.KiemTra("Quản lý");
             return dal.XoaBan(maBan);

@@ -9,7 +9,6 @@ namespace RestaurantManagement.GUI
 {
     public partial class BanAnControl : UserControl
     {
-        public event Action<int> DaNhanKhach;
         private BanAnBLL banAnBLL;
         private List<BanAnDTO> danhSachBan;
 
@@ -25,8 +24,6 @@ namespace RestaurantManagement.GUI
             bool quanLy = phien.TaiKhoan.TenVaiTro == "Quản lý";
             buttonThemBan.Enabled = buttonSuaBan.Enabled = buttonXoaBan.Enabled = quanLy;
             buttonThemKhuVuc.Enabled = buttonSuaKhuVuc.Enabled = buttonXoaKhuVuc.Enabled = quanLy;
-            bool coQuyenNhanKhach = quanLy || phien.TaiKhoan.TenVaiTro == "Phục vụ";
-            labelSoKhach.Visible = numericSoKhach.Visible = buttonNhanKhach.Visible = coQuyenNhanKhach;
             textTenBan.ReadOnly = textTenKhuVuc.ReadOnly = !quanLy;
             numericSucChua.Enabled = comboKhuVuc.Enabled = quanLy;
             XuLy(TaiLaiKhuVuc);
@@ -147,16 +144,6 @@ namespace RestaurantManagement.GUI
             textTenBan.Text = ban.TenBan;
             numericSucChua.Value = ban.SucChua;
             comboKhuVuc.SelectedValue = ban.MaKhuVuc;
-        }
-
-        private void buttonNhanKhach_Click(object sender, EventArgs e)
-        {
-            XuLy(() =>
-            {
-                var ban = LayBanCoTheSuaXoa();
-                banAnBLL.NhanKhachVangLai(ban.MaBan, (int)numericSoKhach.Value);
-                DaNhanKhach?.Invoke(ban.MaBan);
-            });
         }
 
         private void buttonThemBan_Click(object sender, EventArgs e)

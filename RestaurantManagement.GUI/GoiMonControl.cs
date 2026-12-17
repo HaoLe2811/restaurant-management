@@ -21,16 +21,11 @@ namespace RestaurantManagement.GUI
             InitializeComponent();
         }
 
-        public GoiMonControl(PhienDangNhap phien, Dictionary<int, BindingList<ChiTietDonDTO>> cacLuot, int maBan = 0, bool moDonNgay = false) : this()
+        public GoiMonControl(PhienDangNhap phien, Dictionary<int, BindingList<ChiTietDonDTO>> cacLuot, int maBan = 0) : this()
         {
             goiMonBLL = new GoiMonBLL(phien);
             this.cacLuot = cacLuot;
-            ThucHien(() =>
-            {
-                TaiBan(maBan);
-                if (moDonNgay && BanDangChon?.MaBan == maBan && donHienTai == null)
-                    GanDon(goiMonBLL.MoDon(maBan));
-            });
+            ThucHien(() => TaiBan(maBan));
         }
 
         private BanAnDTO BanDangChon => listBan.SelectedItem as BanAnDTO;
@@ -99,7 +94,7 @@ namespace RestaurantManagement.GUI
             var mon = MonDangChon;
             bool suaDuoc = dangMo && mon != null &&
                 (mon.TrangThaiMon == "Chưa gửi" || mon.TrangThaiMon == "Đã gửi bếp");
-            buttonMoDon.Enabled = BanDangChon != null && donHienTai == null;
+            buttonMoDon.Enabled = goiMonBLL != null;
             buttonThem.Enabled = dangMo;
             buttonSua.Enabled = buttonXoa.Enabled = suaDuoc;
             buttonXoa.Text = mon?.TrangThaiMon == "Đã gửi bếp" ? "Hủy món" : "Xóa món";
@@ -114,7 +109,14 @@ namespace RestaurantManagement.GUI
 
         private void buttonMoDon_Click(object sender, EventArgs e)
         {
-            if (BanDangChon != null) ThucHien(() => GanDon(goiMonBLL.MoDon(BanDangChon.MaBan)));
+            ThucHien(() =>
+            {
+                using (var form = new MoDonForm(goiMonBLL, BanDangChon?.MaBan ?? 0))
+                {
+                    if (form.ShowDialog(this) != DialogResult.OK) return;
+                    TaiBan(form.Don.MaBan);
+                }
+            });
         }
 
         private void buttonTaiLai_Click(object sender, EventArgs e)

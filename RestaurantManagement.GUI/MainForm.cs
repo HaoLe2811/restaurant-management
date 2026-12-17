@@ -201,8 +201,6 @@ namespace RestaurantManagement.GUI
             }
 
             var trangBanAn = new BanAnControl(danhSachBan, phien);
-            trangBanAn.DaNhanKhach += maBan =>
-                DoiTrang("Gọi món", new GoiMonControl(phien, cacLuot, maBan, moDonNgay: true) { Dock = DockStyle.Fill });
             trangBanAn.Dock = DockStyle.Fill;
             DoiTrang(tenTrang, trangBanAn);
         }

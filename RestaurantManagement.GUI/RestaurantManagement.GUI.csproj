@@ -168,6 +168,12 @@
     </Compile>
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="MoDonForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="MoDonForm.Designer.cs">
+      <DependentUpon>MoDonForm.cs</DependentUpon>
+    </Compile>
     <Compile Include="NhapMonForm.cs">
       <SubType>Form</SubType>
     </Compile>
