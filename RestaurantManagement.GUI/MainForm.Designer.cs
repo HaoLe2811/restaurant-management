@@ -22,6 +22,8 @@ namespace RestaurantManagement.GUI
             this.buttonThucDon = new System.Windows.Forms.Button();
             this.buttonDatBan = new System.Windows.Forms.Button();
             this.buttonBanAn = new System.Windows.Forms.Button();
+            this.buttonMonCho = new System.Windows.Forms.Button();
+            this.timerMonCho = new System.Windows.Forms.Timer();
             this.panelMenu.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -76,6 +78,7 @@ namespace RestaurantManagement.GUI
             this.panelMenu.Controls.Add(this.buttonThanhToan);
             this.panelMenu.Controls.Add(this.buttonBaoCao);
             this.panelMenu.Controls.Add(this.buttonTaiKhoan);
+            this.panelMenu.Controls.Add(this.buttonMonCho);
             this.panelMenu.Dock = System.Windows.Forms.DockStyle.Left;
             this.panelMenu.Location = new System.Drawing.Point(0, 0);
             this.panelMenu.Name = "panelMenu";
@@ -171,7 +174,25 @@ namespace RestaurantManagement.GUI
             this.buttonBanAn.Click += new System.EventHandler(this.buttonBanAn_Click);
             // 
             // 
-            // 
+            //
+            // buttonMonCho
+            //
+            this.buttonMonCho.AutoSize = true;
+            this.buttonMonCho.BackColor = System.Drawing.Color.Gold;
+            this.buttonMonCho.Margin = new Padding(0, 12, 0, 4);
+            this.buttonMonCho.MaximumSize = new System.Drawing.Size(181, 0);
+            this.buttonMonCho.MinimumSize = new System.Drawing.Size(181, 39);
+            this.buttonMonCho.Name = "buttonMonCho";
+            this.buttonMonCho.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.buttonMonCho.UseMnemonic = false;
+            this.buttonMonCho.Visible = false;
+            this.buttonMonCho.Click += new System.EventHandler(this.buttonMonCho_Click);
+            //
+            // timerMonCho
+            //
+            this.timerMonCho.Interval = 3000;
+            this.timerMonCho.Tick += new System.EventHandler(this.timerMonCho_Tick);
+            //
             // MainForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(11F, 28F);
@@ -187,6 +208,7 @@ namespace RestaurantManagement.GUI
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Quản lý nhà hàng";
             this.Shown += new System.EventHandler(this.MainForm_Shown);
+            this.FormClosed += new System.Windows.Forms.FormClosedEventHandler(this.MainForm_FormClosed);
             this.panelMenu.ResumeLayout(false);
             this.ResumeLayout(false);
 
@@ -202,5 +224,7 @@ namespace RestaurantManagement.GUI
         private Button buttonThanhToan;
         private Button buttonBaoCao;
         private Button buttonTaiKhoan;
+        private Button buttonMonCho;
+        private System.Windows.Forms.Timer timerMonCho;
     }
 }

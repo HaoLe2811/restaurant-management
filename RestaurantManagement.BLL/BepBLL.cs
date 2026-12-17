@@ -22,24 +22,18 @@ namespace RestaurantManagement.BLL
             return bep.LayDanhSach();
         }
 
-        public bool BatDau(MonBepDTO mon)
+        public List<MonBepDTO> LayMonSanSang()
         {
-            phien.KiemTra("Quản lý", "Bếp");
-            KiemTra(mon, "Đã gửi bếp");
-            return bep.BatDau(mon);
+            phien.KiemTra("Quản lý", "Phục vụ");
+            return bep.LayMonSanSang();
         }
 
         public bool HoanThanh(MonBepDTO mon)
         {
             phien.KiemTra("Quản lý", "Bếp");
-            KiemTra(mon, "Đang chế biến");
+            if (mon == null || (mon.TrangThaiMon != "Đã gửi bếp" && mon.TrangThaiMon != "Đang chế biến"))
+                throw new InvalidOperationException("Món này không còn chờ chế biến.");
             return bep.HoanThanh(mon);
-        }
-
-        private void KiemTra(MonBepDTO mon, string trangThai)
-        {
-            if (mon == null || mon.TrangThaiMon != trangThai)
-                throw new InvalidOperationException("Chọn món có trạng thái " + trangThai + ".");
         }
     }
 }
