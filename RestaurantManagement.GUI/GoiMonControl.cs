@@ -12,6 +12,8 @@ namespace RestaurantManagement.GUI
     {
         private GoiMonBLL goiMonBLL;
         private DatBanBLL datBanBLL;
+        // Giờ khách hẹn của các bàn đã đặt trong ngày.
+        private readonly Dictionary<int, DateTime> gioDat = new Dictionary<int, DateTime>();
         private Dictionary<int, BindingList<ChiTietDonDTO>> cacLuot;
         private BanAnDTO banDangChon;
         private DonGoiMonDTO donHienTai;
@@ -63,7 +65,7 @@ namespace RestaurantManagement.GUI
 
             string duLieu = "";
             foreach (BanAnDTO ban in danhSach)
-                duLieu += ban.TenKhuVuc + "|" + ban.TenBan + "|" + ban.SucChua + "|" + ban.TrangThai + ";";
+                duLieu += ban.TenKhuVuc + "|" + ban.TenBan + "|" + ban.SucChua + "|" + ban.TrangThai + "|" + GioHienThi(ban) + ";";
             if (duLieu == duLieuBan) return;
             duLieuBan = duLieu;
 
@@ -77,7 +79,7 @@ namespace RestaurantManagement.GUI
                 Button nut = new Button();
                 nut.Name = "buttonBan" + ban.MaBan;
                 nut.Size = new Size(134, 62);
-                nut.Text = ban.TenBan + " · " + ban.SucChua + " chỗ\n" + ban.TrangThai;
+                nut.Text = ban.TenBan + " · " + ban.SucChua + " chỗ\n" + ban.TrangThai + GioHienThi(ban);
                 nut.Tag = ban;
                 nut.UseVisualStyleBackColor = true;
                 // Xanh: bàn trống. Vàng: đã đặt. Đỏ: đang phục vụ.
@@ -93,20 +95,33 @@ namespace RestaurantManagement.GUI
             }
         }
 
-        // Bàn trống có phiếu đặt sắp đến giờ thì hiện là Đã đặt.
+        // Bàn trống có phiếu đặt trong ngày (hoặc trong 2 giờ tới) thì hiện là Đã đặt.
         private void DanhDauBanDaDat(List<BanAnDTO> danhSach)
         {
             List<PhieuDatBanDTO> cacPhieu = datBanBLL.LayDanhSach();
             DateTime hienTai = DateTime.Now;
+            gioDat.Clear();
+            foreach (PhieuDatBanDTO phieu in cacPhieu)
+            {
+                if (phieu.TrangThai != "Đã đặt" || !phieu.MaBan.HasValue) continue;
+                if (phieu.GioHen < hienTai.AddMinutes(-15)) continue;
+                if (phieu.GioHen.Date != hienTai.Date && phieu.GioHen >= hienTai.AddHours(2)) continue;
+
+                int maBan = phieu.MaBan.Value;
+                if (!gioDat.ContainsKey(maBan) || phieu.GioHen < gioDat[maBan])
+                    gioDat[maBan] = phieu.GioHen;
+            }
             foreach (BanAnDTO ban in danhSach)
             {
-                foreach (PhieuDatBanDTO phieu in cacPhieu)
-                {
-                    if (ban.TrangThai == "Sẵn sàng" && phieu.MaBan == ban.MaBan && phieu.TrangThai == "Đã đặt"
-                        && phieu.GioHen >= hienTai.AddMinutes(-15) && phieu.GioHen < hienTai.AddHours(2))
-                        ban.TrangThai = "Đã đặt";
-                }
+                if (ban.TrangThai == "Sẵn sàng" && gioDat.ContainsKey(ban.MaBan))
+                    ban.TrangThai = "Đã đặt";
             }
+        }
+
+        private string GioHienThi(BanAnDTO ban)
+        {
+            if (ban.TrangThai != "Đã đặt" || !gioDat.ContainsKey(ban.MaBan)) return "";
+            return " " + gioDat[ban.MaBan].ToString("HH:mm");
         }
 
         private static int SoSanhTenBan(BanAnDTO ban1, BanAnDTO ban2)
@@ -117,7 +132,9 @@ namespace RestaurantManagement.GUI
         private void buttonBan_Click(object sender, EventArgs e)
         {
             BanAnDTO ban = (BanAnDTO)((Button)sender).Tag;
-            if (ban.TrangThai == "Đã đặt")
+            // Còn hơn 2 tiếng mới tới giờ hẹn thì bàn vẫn nhận khách vãng lai được.
+            bool conSom = gioDat.ContainsKey(ban.MaBan) && gioDat[ban.MaBan] >= DateTime.Now.AddHours(2);
+            if (ban.TrangThai == "Đã đặt" && !conSom)
             {
                 MessageBox.Show(this, ban.TenBan + " đã được đặt trước. Khi khách tới, vào mục Đặt bàn và bấm Nhận bàn.", "Gọi món");
                 return;

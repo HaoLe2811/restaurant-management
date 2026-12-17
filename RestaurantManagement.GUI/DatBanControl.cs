@@ -38,7 +38,14 @@ namespace RestaurantManagement.GUI
 
         private void VeDanhSachPhieu()
         {
-            List<PhieuDatBanDTO> danhSach = datBan.LayDanhSach();
+            // Tra cứu theo tên khách hoặc số điện thoại.
+            string tuKhoa = textTim.Text.Trim().ToLower();
+            List<PhieuDatBanDTO> danhSach = new List<PhieuDatBanDTO>();
+            foreach (PhieuDatBanDTO p in datBan.LayDanhSach())
+            {
+                if (tuKhoa == "" || p.TenKhach.ToLower().Contains(tuKhoa) || p.SoDienThoai.Contains(tuKhoa))
+                    danhSach.Add(p);
+            }
             string duLieu = "";
             foreach (PhieuDatBanDTO p in danhSach)
                 duLieu += p.MaPhieu + "|" + p.TenKhach + "|" + p.GioHen + "|" + p.SoKhach + "|" + p.TenBan + "|" + p.TrangThai + ";";
@@ -58,6 +65,11 @@ namespace RestaurantManagement.GUI
                     comboBan.SelectedItem = banCu;
                 }
             }
+        }
+
+        private void textTim_TextChanged(object sender, EventArgs e)
+        {
+            TaiPhieu();
         }
 
         private void timerCapNhat_Tick(object sender, EventArgs e)

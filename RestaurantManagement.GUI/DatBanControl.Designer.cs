@@ -19,6 +19,8 @@ namespace RestaurantManagement.GUI
         private Label nhan2;
         private Label nhan3;
         private Label nhan4;
+        private Label labelTim;
+        private TextBox textTim;
 
         private System.ComponentModel.IContainer components = null;
         private System.Windows.Forms.Timer timerCapNhat;
@@ -51,7 +53,18 @@ namespace RestaurantManagement.GUI
             this.nhan4 = new System.Windows.Forms.Label();
             ((System.ComponentModel.ISupportInitialize)(this.numericSoKhach)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.gridPhieu)).BeginInit();
+            this.labelTim = new Label();
+            this.textTim = new TextBox();
             this.SuspendLayout();
+            this.labelTim.Name = "labelTim";
+            this.labelTim.Location = new System.Drawing.Point(16, 242);
+            this.labelTim.Size = new System.Drawing.Size(132, 24);
+            this.labelTim.Text = "Tìm tên / SĐT";
+            this.textTim.Name = "textTim";
+            this.textTim.Location = new System.Drawing.Point(150, 239);
+            this.textTim.Size = new System.Drawing.Size(220, 26);
+            this.textTim.TabIndex = 6;
+            this.textTim.TextChanged += this.textTim_TextChanged;
             // 
             // textTenKhach
             // 
@@ -137,14 +150,14 @@ namespace RestaurantManagement.GUI
                 new DataGridViewTextBoxColumn { DataPropertyName = "TenBan", HeaderText = "Bàn", FillWeight = 75 },
                 new DataGridViewTextBoxColumn { DataPropertyName = "TrangThai", HeaderText = "Trạng thái" }
             });
-            this.gridPhieu.Location = new System.Drawing.Point(16, 239);
+            this.gridPhieu.Location = new System.Drawing.Point(16, 275);
             this.gridPhieu.Name = "gridPhieu";
             this.gridPhieu.ReadOnly = true;
             this.gridPhieu.MultiSelect = false;
             this.gridPhieu.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             this.gridPhieu.RowHeadersVisible = false;
             this.gridPhieu.RowHeadersWidth = 62;
-            this.gridPhieu.Size = new System.Drawing.Size(648, 205);
+            this.gridPhieu.Size = new System.Drawing.Size(648, 169);
             this.gridPhieu.TabIndex = 6;
             this.gridPhieu.CurrentCellChanged += this.gridPhieu_CurrentCellChanged;
             // 
@@ -207,12 +220,14 @@ namespace RestaurantManagement.GUI
             this.buttonXacNhanPhieu.Name = "buttonXacNhanPhieu";
             this.buttonXacNhanPhieu.Text = "Xác nhận phiếu";
             this.buttonXacNhanPhieu.Location = new Point(414, 199);
-            this.buttonXacNhanPhieu.Size = new Size(125, 30);
+            this.buttonXacNhanPhieu.Size = new Size(160, 30);
             this.buttonXacNhanPhieu.Enabled = false;
             this.buttonXacNhanPhieu.Click += this.buttonXacNhanPhieu_Click;
             this.Controls.Add(this.buttonXacNhanPhieu);
             this.Controls.Add(this.buttonNhanBan);
             this.Controls.Add(this.gridPhieu);
+            this.Controls.Add(this.labelTim);
+            this.Controls.Add(this.textTim);
             this.Controls.Add(this.nhan0);
             this.Controls.Add(this.nhan1);
             this.Controls.Add(this.nhan2);
