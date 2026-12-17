@@ -26,7 +26,7 @@
       <Textbox Name="GhiChu">
         <CanGrow>true</CanGrow>
         <Paragraphs><Paragraph><TextRuns><TextRun>
-          <Value>Thực thu ròng là số tiền thu khi chốt hóa đơn sau khi trừ tiền cọc đã nhận trước. Số âm thể hiện khoản hoàn cọc dư.</Value>
+          <Value>Thực thu ròng là số tiền thu khi chốt hóa đơn.</Value>
           <Style><FontFamily>Times New Roman</FontFamily><FontSize>11pt</FontSize><FontStyle>Italic</FontStyle></Style>
         </TextRun></TextRuns></Paragraph></Paragraphs>
         <Top>0in</Top><Left>0in</Left><Height>0.38in</Height><Width>6.7in</Width>

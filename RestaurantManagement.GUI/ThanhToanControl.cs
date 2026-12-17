@@ -101,17 +101,14 @@ namespace RestaurantManagement.GUI
             hoaDon = bll.MoHoaDon(don.MaDon);
             giaoDich = bll.LayGiaoDichMo(hoaDon);
             if (giaoDich != null) textMaMoPhong.Text = giaoDich.MaGiaoDich.ToString();
-            numericTien.Value = 0; checkTraCoc.Checked = false; HienThiHoaDon();
+            numericTien.Value = 0; HienThiHoaDon();
         }
         private void HienThiHoaDon()
         {
             gridMon.DataSource = hoaDon == null ? null : hoaDon.DanhSachMon;
             textHoaDon.Text = hoaDon == null ? "Chọn bàn đang phục vụ." : (hoaDon.MaHoaDon == 0 ? "Chưa đủ điều kiện chốt hóa đơn" : "Hóa đơn HD" + hoaDon.MaHoaDon.ToString("D3") + " - " + hoaDon.TrangThai);
             textTong.Text = Tien(hoaDon == null ? 0 : hoaDon.TongTien);
-            textCoc.Text = Tien(hoaDon == null ? 0 : hoaDon.TienCoc);
             textCanThu.Text = Tien(hoaDon == null ? 0 : hoaDon.CanThu);
-            checkTraCoc.Text = "Đã trả cọc dư: " + Tien(hoaDon == null ? 0 : hoaDon.CocDu);
-            checkTraCoc.Visible = hoaDon != null && hoaDon.CocDu > 0;
             textGiaoDich.Text = giaoDich == null ? "Chưa có giao dịch ví đang chờ." : "Mã: " + giaoDich.MaGiaoDich + "\nHạn: " + giaoDich.HetHan.ToString("HH:mm:ss dd/MM") + " - " + giaoDich.TrangThai;
             if (pictureQR.Image != null) { var cu = pictureQR.Image; pictureQR.Image = null; cu.Dispose(); }
             if (giaoDich != null)
@@ -131,7 +128,6 @@ namespace RestaurantManagement.GUI
             buttonTaoQR.Enabled = hopLe && giaoDich == null && hoaDon.CanThu > 0 && ThanhToanBLL.CheDoDemo;
             buttonKiemTra.Enabled = hopLe && giaoDich != null;
             numericTien.Enabled = hopLe && giaoDich == null && hoaDon.CanThu > 0;
-            checkTraCoc.Enabled = hopLe && giaoDich == null;
             textThua.Text = Tien(bll == null ? 0 : bll.TinhTienThua(hoaDon, numericTien.Value));
         }
         // Tự cập nhật danh sách bàn và hóa đơn đang xem.
@@ -169,8 +165,8 @@ namespace RestaurantManagement.GUI
                 decimal tien = hoaDon.CanThu == 0 ? 0 : numericTien.Value;
                 // Không tự cập nhật trong lúc thu ngân đang xác nhận số tiền.
                 timerCapNhat.Stop();
-                if (MessageBox.Show("Xác nhận đã nhận đủ tiền và trả lại tiền thừa/cọc dư (nếu có)?", "Xác nhận", MessageBoxButtons.YesNo) != DialogResult.Yes) return;
-                int ma = bll.ThanhToanTienMat(hoaDon, tien, checkTraCoc.Checked);
+                if (MessageBox.Show("Xác nhận đã nhận đủ tiền và trả lại tiền thừa (nếu có)?", "Xác nhận", MessageBoxButtons.YesNo) != DialogResult.Yes) return;
+                int ma = bll.ThanhToanTienMat(hoaDon, tien);
                 MessageBox.Show("Đã thanh toán hóa đơn HD" + ma.ToString("D3") + ". Bàn chuyển sang Chờ dọn."); TaiDanhSach();
             }
             catch (Exception ex) { BaoLoi(ex); }
@@ -236,7 +232,7 @@ namespace RestaurantManagement.GUI
         {
             var h = gridLichSu.CurrentRow == null ? null : gridLichSu.CurrentRow.DataBoundItem as HoaDonDTO;
             gridLichSuMon.DataSource = h == null ? null : h.DanhSachMon;
-            textChiTietLichSu.Text = h == null ? "Chưa chọn hóa đơn" : "HD" + h.MaHoaDon.ToString("D3") + " | " + h.PhuongThuc + " | Cọc: " + Tien(h.TienCoc) + " | Thu thêm: " + Tien(h.TienKhachDua) + " | Trả cọc: " + Tien(h.TienTraCoc);
+            textChiTietLichSu.Text = h == null ? "Chưa chọn hóa đơn" : "HD" + h.MaHoaDon.ToString("D3") + " | " + h.PhuongThuc + " | Khách đưa: " + Tien(h.TienKhachDua);
         }
         private void gridLichSu_SelectionChanged(object sender, EventArgs e) { HienThiChiTietLichSu(); }
         private void buttonLuuCaiDat_Click(object sender, EventArgs e) { try { bll.CaiDatHanQR((int)numericHanQR.Value); MessageBox.Show("Đã lưu hạn QR cho giao dịch mới."); } catch (Exception ex) { BaoLoi(ex); } }
