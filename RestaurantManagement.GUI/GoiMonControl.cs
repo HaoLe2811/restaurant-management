@@ -82,19 +82,11 @@ namespace RestaurantManagement.GUI
                 nut.UseVisualStyleBackColor = true;
                 // Xanh: bàn trống. Vàng: đã đặt. Đỏ: đang phục vụ.
                 if (ban.TrangThai == "Sẵn sàng")
-                {
-                    nut.BackColor = Color.ForestGreen;
-                    nut.ForeColor = Color.White;
-                }
+                    nut.BackColor = Color.FromArgb(214, 240, 214);
                 else if (ban.TrangThai == "Đã đặt")
-                {
-                    nut.BackColor = Color.Gold;
-                }
+                    nut.BackColor = Color.FromArgb(255, 242, 190);
                 else if (ban.TrangThai == "Đang phục vụ")
-                {
-                    nut.BackColor = Color.Firebrick;
-                    nut.ForeColor = Color.White;
-                }
+                    nut.BackColor = Color.FromArgb(250, 214, 214);
                 nut.Enabled = ban.TrangThai != "Chờ dọn";
                 nut.Click += buttonBan_Click;
                 cacKhu[ban.TenKhuVuc].Controls.Add(nut);
