@@ -79,6 +79,7 @@ namespace RestaurantManagement.GUI
             this.textSoDienThoai.Location = new System.Drawing.Point(150, 59);
             this.textSoDienThoai.MaxLength = 25;
             this.textSoDienThoai.Name = "textSoDienThoai";
+            this.textSoDienThoai.Enter += new System.EventHandler(this.OSo_Enter);
             this.textSoDienThoai.Size = new System.Drawing.Size(220, 26);
             this.textSoDienThoai.TabIndex = 1;
             // 
@@ -105,6 +106,7 @@ namespace RestaurantManagement.GUI
             0,
             0});
             this.numericSoKhach.Name = "numericSoKhach";
+            this.numericSoKhach.Enter += new System.EventHandler(this.OSo_Enter);
             this.numericSoKhach.Size = new System.Drawing.Size(220, 26);
             this.numericSoKhach.TabIndex = 3;
             this.numericSoKhach.Value = new decimal(new int[] {

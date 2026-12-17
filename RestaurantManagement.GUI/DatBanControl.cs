@@ -13,6 +13,15 @@ namespace RestaurantManagement.GUI
         private string duLieuCu = "";
         public event Action<int> DaNhanBan;
 
+        // Tắt bộ gõ tiếng Việt cho ô số, nếu không số gõ vào bị giữ ở khung nổi.
+        [System.Runtime.InteropServices.DllImport("imm32.dll")]
+        private static extern IntPtr ImmAssociateContext(IntPtr hWnd, IntPtr hIMC);
+        private void OSo_Enter(object sender, EventArgs e)
+        {
+            Control o = (Control)sender;
+            ImmAssociateContext(o.Handle, IntPtr.Zero);
+            foreach (Control con in o.Controls) ImmAssociateContext(con.Handle, IntPtr.Zero);
+        }
         public DatBanControl()
         {
             InitializeComponent();
