@@ -48,6 +48,13 @@ namespace RestaurantManagement.BLL
             return dal.LuuBan(ban);
         }
 
+        public string XacNhanDaDon(int maBan)
+        {
+            phien.KiemTra("Phục vụ", "Quản lý");
+            return dal.XacNhanDaDon(maBan)
+                ?? throw new System.InvalidOperationException("Bàn không còn ở trạng thái Chờ dọn hoặc vẫn có đơn đang mở.");
+        }
+
         public bool XoaBan(int maBan) {
             phien.KiemTra("Quản lý");
             return dal.XoaBan(maBan);

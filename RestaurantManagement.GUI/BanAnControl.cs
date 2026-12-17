@@ -22,6 +22,7 @@ namespace RestaurantManagement.GUI
             this.danhSachBan = danhSachBan;
             banAnBLL = new BanAnBLL(phien);
             bool quanLy = phien.TaiKhoan.TenVaiTro == "Quản lý";
+            buttonDaDon.Visible = quanLy || phien.TaiKhoan.TenVaiTro == "Phục vụ";
             buttonThemBan.Enabled = buttonSuaBan.Enabled = buttonXoaBan.Enabled = quanLy;
             buttonThemKhuVuc.Enabled = buttonSuaKhuVuc.Enabled = buttonXoaKhuVuc.Enabled = quanLy;
             textTenBan.ReadOnly = textTenKhuVuc.ReadOnly = !quanLy;
@@ -137,13 +138,30 @@ namespace RestaurantManagement.GUI
             return gridBanAn.CurrentRow?.DataBoundItem as BanAnDTO;
         }
 
-        private void gridBanAn_SelectionChanged(object sender, EventArgs e)
+        private void gridBanAn_CurrentCellChanged(object sender, EventArgs e)
         {
             BanAnDTO ban = BanDangChon();
+            buttonDaDon.Enabled = ban?.TrangThai == "Chờ dọn";
             if (ban == null) return;
             textTenBan.Text = ban.TenBan;
             numericSucChua.Value = ban.SucChua;
             comboKhuVuc.SelectedValue = ban.MaKhuVuc;
+        }
+
+        private void buttonDaDon_Click(object sender, EventArgs e)
+        {
+            XuLy(() =>
+            {
+                var ban = BanDangChon();
+                if (ban == null) return;
+
+                string trangThai = banAnBLL.XacNhanDaDon(ban.MaBan);
+                TaiLaiBang();
+                string thongBao = trangThai == "Đã đặt"
+                    ? ban.TenBan + " đã dọn xong và được giữ cho phiếu đặt gần giờ."
+                    : ban.TenBan + " đã dọn xong và sẵn sàng đón khách.";
+                MessageBox.Show(this, thongBao, "Quản lý bàn");
+            });
         }
 
         private void buttonThemBan_Click(object sender, EventArgs e)

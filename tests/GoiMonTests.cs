@@ -41,6 +41,20 @@ internal static class GoiMonTests
         var bll = new GoiMonBLL(phucVu);
         int ban = new BanAnDAL().LayDanhSachBan().First().MaBan;
         var datBan = new DatBanBLL(phucVu);
+        var banBLL = new BanAnBLL(phucVu);
+        Chan(() => banBLL.XacNhanDaDon(ban), "Không dọn bàn khi bàn chưa chờ dọn");
+        Sql("UPDATE dbo.BanAn SET TrangThai=N'Chờ dọn' WHERE MaBan=@ma", ban);
+        Dung(banBLL.XacNhanDaDon(ban) == "Sẵn sàng", "Dọn xong bàn không có lịch gần thì trả về Sẵn sàng");
+        int phieuGanGio = (int)Sql(@"INSERT dbo.PhieuDatBan(MaBan,TenKhach,SoDienThoai,GioHen,SoKhach)
+            OUTPUT inserted.MaPhieu VALUES(@ma,N'Khách sắp đến',N'0000000000',DATEADD(minute,20,SYSDATETIME()),1)", ban);
+        Sql("UPDATE dbo.BanAn SET TrangThai=N'Chờ dọn' WHERE MaBan=@ma", ban);
+        Dung(banBLL.XacNhanDaDon(ban) == "Đã đặt", "Dọn xong giữ bàn cho phiếu có hẹn trong 30 phút");
+        Chan(() => bll.MoLuotMoi(ban, 1), "Bàn giữ cho phiếu không nhận lượt vãng lai");
+        datBan.NhanBan(datBan.LayDanhSach().Single(p => p.MaPhieu == phieuGanGio));
+        Dung((string)Sql("SELECT TrangThai FROM dbo.BanAn WHERE MaBan=@ma", ban) == "Đang phục vụ",
+            "Khách đã đặt vẫn nhận được bàn vừa giữ");
+        Sql("DELETE dbo.PhieuDatBan WHERE MaPhieu=@ma", phieuGanGio);
+        Sql("UPDATE dbo.BanAn SET TrangThai=N'Sẵn sàng' WHERE MaBan=@ma", ban);
         int phieuOnline = (int)Sql(@"INSERT dbo.PhieuDatBan(TenKhach,SoDienThoai,GioHen,SoKhach,TrangThai)
             OUTPUT inserted.MaPhieu VALUES(N'Khách online thử',N'0900000000',DATEADD(day,2,SYSDATETIME()),1,N'Chờ xác nhận')");
         var dangCho = datBan.LayDanhSach().Single(p => p.MaPhieu == phieuOnline);

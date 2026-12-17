@@ -31,6 +31,7 @@
         private System.Windows.Forms.Button buttonThemBan;
         private System.Windows.Forms.Button buttonSuaBan;
         private System.Windows.Forms.Button buttonXoaBan;
+        private System.Windows.Forms.Button buttonDaDon;
         private System.Windows.Forms.DataGridView gridBanAn;
         private System.Windows.Forms.DataGridViewTextBoxColumn colKhuVuc;
         private System.Windows.Forms.DataGridViewTextBoxColumn colMaBan;
@@ -76,6 +77,7 @@
             this.buttonThemBan = new System.Windows.Forms.Button();
             this.buttonSuaBan = new System.Windows.Forms.Button();
             this.buttonXoaBan = new System.Windows.Forms.Button();
+            this.buttonDaDon = new System.Windows.Forms.Button();
             this.gridBanAn = new System.Windows.Forms.DataGridView();
             this.colKhuVuc = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colMaBan = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -225,6 +227,7 @@
             this.groupBanAn.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right)));
             this.groupBanAn.Controls.Add(this.gridBanAn);
             this.groupBanAn.Controls.Add(this.buttonXoaBan);
+            this.groupBanAn.Controls.Add(this.buttonDaDon);
             this.groupBanAn.Controls.Add(this.buttonSuaBan);
             this.groupBanAn.Controls.Add(this.buttonThemBan);
             this.groupBanAn.Controls.Add(this.numericSucChua);
@@ -306,6 +309,14 @@
             this.buttonXoaBan.Text = "Xóa bàn";
             this.buttonXoaBan.UseVisualStyleBackColor = true;
             this.buttonXoaBan.Click += new System.EventHandler(this.buttonXoaBan_Click);
+            this.buttonDaDon.Location = new System.Drawing.Point(278, 82);
+            this.buttonDaDon.Name = "buttonDaDon";
+            this.buttonDaDon.Size = new System.Drawing.Size(136, 26);
+            this.buttonDaDon.TabIndex = 11;
+            this.buttonDaDon.Text = "Đã dọn xong";
+            this.buttonDaDon.Enabled = false;
+            this.buttonDaDon.UseVisualStyleBackColor = true;
+            this.buttonDaDon.Click += this.buttonDaDon_Click;
 
 
             this.gridBanAn.AllowUserToAddRows = false;
@@ -329,7 +340,7 @@
             this.gridBanAn.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.gridBanAn.Size = new System.Drawing.Size(484, 284);
             this.gridBanAn.TabIndex = 12;
-            this.gridBanAn.SelectionChanged += new System.EventHandler(this.gridBanAn_SelectionChanged);
+            this.gridBanAn.CurrentCellChanged += new System.EventHandler(this.gridBanAn_CurrentCellChanged);
 
             this.colKhuVuc.DataPropertyName = "TenKhuVuc";
             this.colKhuVuc.HeaderText = "Khu vực";
