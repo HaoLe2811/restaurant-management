@@ -11,10 +11,9 @@ namespace RestaurantManagement.GUI
     public partial class GoiMonControl : UserControl
     {
         private GoiMonBLL goiMonBLL;
-        private DatBanBLL datBanBLL;
         private BanAnBLL banAnBLL;
         // Giờ khách hẹn của các bàn đã đặt trong ngày.
-        private readonly Dictionary<int, DateTime> gioDat = new Dictionary<int, DateTime>();
+        private Dictionary<int, DateTime> gioDat = new Dictionary<int, DateTime>();
         private Dictionary<int, BindingList<ChiTietDonDTO>> cacLuot;
         private BanAnDTO banDangChon;
         private DonGoiMonDTO donHienTai;
@@ -33,7 +32,6 @@ namespace RestaurantManagement.GUI
         public GoiMonControl(PhienDangNhap phien, Dictionary<int, BindingList<ChiTietDonDTO>> cacLuot, int maBan = 0) : this()
         {
             goiMonBLL = new GoiMonBLL(phien);
-            datBanBLL = new DatBanBLL(phien);
             banAnBLL = new BanAnBLL(phien);
             this.cacLuot = cacLuot;
             ThucHien(() =>
@@ -63,7 +61,7 @@ namespace RestaurantManagement.GUI
         {
             List<BanAnDTO> danhSach = goiMonBLL.LayTatCaBan();
             danhSach.Sort(SoSanhTenBan);
-            DanhDauBanDaDat(danhSach);
+            gioDat = goiMonBLL.DanhDauBanDaDat(danhSach);
 
             string duLieu = "";
             foreach (BanAnDTO ban in danhSach)
@@ -101,35 +99,6 @@ namespace RestaurantManagement.GUI
             if (trangThai == "Đã đặt") return Color.FromArgb(255, 242, 190);       // vàng
             if (trangThai == "Đang phục vụ") return Color.FromArgb(250, 214, 214); // đỏ
             return Color.Gainsboro;                                                // xám: chờ dọn
-        }
-
-        // Database không đổi trạng thái bàn lúc khách đặt, nên phải xét các phiếu đặt:
-        // bàn đang trống mà có phiếu còn hiệu lực thì hiện là Đã đặt.
-        private void DanhDauBanDaDat(List<BanAnDTO> danhSach)
-        {
-            // gioDat lưu giờ hẹn sớm nhất của từng bàn.
-            gioDat.Clear();
-            foreach (PhieuDatBanDTO phieu in datBanBLL.LayDanhSach())
-            {
-                if (!PhieuConHieuLuc(phieu)) continue;
-                int maBan = phieu.MaBan.Value;
-                if (!gioDat.ContainsKey(maBan) || phieu.GioHen < gioDat[maBan])
-                    gioDat[maBan] = phieu.GioHen;
-            }
-            foreach (BanAnDTO ban in danhSach)
-            {
-                if (ban.TrangThai == "Sẵn sàng" && gioDat.ContainsKey(ban.MaBan))
-                    ban.TrangThai = "Đã đặt";
-            }
-        }
-
-        private bool PhieuConHieuLuc(PhieuDatBanDTO phieu)
-        {
-            DateTime bayGio = DateTime.Now;
-            bool daGiuBan = phieu.TrangThai == "Đã đặt" && phieu.MaBan.HasValue;
-            bool chuaTreQua15Phut = phieu.GioHen >= bayGio.AddMinutes(-15);
-            bool homNayHoacSapToi = phieu.GioHen.Date == bayGio.Date || phieu.GioHen < bayGio.AddHours(2);
-            return daGiuBan && chuaTreQua15Phut && homNayHoacSapToi;
         }
 
         private string GioHienThi(BanAnDTO ban)
