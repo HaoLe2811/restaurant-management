@@ -13,7 +13,6 @@ namespace RestaurantManagement.GUI
         private Button buttonLuu;
         private Button buttonNhanBan;
         private Button buttonXacNhanPhieu;
-        private Button buttonTaiPhieu;
         private DataGridView gridPhieu;
         private Label nhan0;
         private Label nhan1;
@@ -21,8 +20,21 @@ namespace RestaurantManagement.GUI
         private Label nhan3;
         private Label nhan4;
 
+        private System.ComponentModel.IContainer components = null;
+        private System.Windows.Forms.Timer timerCapNhat;
+
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing && components != null) components.Dispose();
+            base.Dispose(disposing);
+        }
+
         private void InitializeComponent()
         {
+            this.components = new System.ComponentModel.Container();
+            this.timerCapNhat = new System.Windows.Forms.Timer(this.components);
+            this.timerCapNhat.Interval = 5000;
+            this.timerCapNhat.Tick += new System.EventHandler(this.timerCapNhat_Tick);
             this.textTenKhach = new System.Windows.Forms.TextBox();
             this.textSoDienThoai = new System.Windows.Forms.TextBox();
             this.dateGioHen = new System.Windows.Forms.DateTimePicker();
@@ -31,7 +43,6 @@ namespace RestaurantManagement.GUI
             this.buttonLuu = new System.Windows.Forms.Button();
             this.buttonNhanBan = new Button();
             this.buttonXacNhanPhieu = new Button();
-            this.buttonTaiPhieu = new Button();
             this.gridPhieu = new System.Windows.Forms.DataGridView();
             this.nhan0 = new System.Windows.Forms.Label();
             this.nhan1 = new System.Windows.Forms.Label();
@@ -192,11 +203,6 @@ namespace RestaurantManagement.GUI
             this.buttonNhanBan.Size = new System.Drawing.Size(120, 30);
             this.buttonNhanBan.Enabled = false;
             this.buttonNhanBan.Click += this.buttonNhanBan_Click;
-            this.buttonTaiPhieu.Name = "buttonTaiPhieu";
-            this.buttonTaiPhieu.Text = "Tải lại phiếu";
-            this.buttonTaiPhieu.Location = new System.Drawing.Point(544, 199);
-            this.buttonTaiPhieu.Size = new System.Drawing.Size(120, 30);
-            this.buttonTaiPhieu.Click += this.buttonTaiPhieu_Click;
             this.Controls.Add(this.buttonLuu);
             this.buttonXacNhanPhieu.Name = "buttonXacNhanPhieu";
             this.buttonXacNhanPhieu.Text = "Xác nhận phiếu";
@@ -206,7 +212,6 @@ namespace RestaurantManagement.GUI
             this.buttonXacNhanPhieu.Click += this.buttonXacNhanPhieu_Click;
             this.Controls.Add(this.buttonXacNhanPhieu);
             this.Controls.Add(this.buttonNhanBan);
-            this.Controls.Add(this.buttonTaiPhieu);
             this.Controls.Add(this.gridPhieu);
             this.Controls.Add(this.nhan0);
             this.Controls.Add(this.nhan1);

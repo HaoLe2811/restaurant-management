@@ -160,23 +160,12 @@ internal static class GoiMonTests
             host.Show(); Application.DoEvents();
             Dung(((DataGridView)trang.Controls.Find("gridChiTiet", true)[0]).Rows.Count > 0,
                 "Chọn bàn hiện ngay các món đã gửi");
-            var them = (Button)trang.Controls.Find("buttonThem", true)[0];
-            Dung(them.Enabled, "Có đơn mở thì bật nút Thêm món");
-            using (var timer = new Timer { Interval = 100 })
-            {
-                timer.Tick += (sender, args) =>
-                {
-                    var popup = Application.OpenForms.OfType<NhapMonForm>().FirstOrDefault();
-                    if (popup == null) return;
-                    timer.Stop();
-                    ((ComboBox)popup.Controls.Find("comboMon", true)[0]).SelectedIndex = 0;
-                    ((Button)popup.Controls.Find("buttonLuu", true)[0]).PerformClick();
-                };
-                timer.Start();
-                them.PerformClick();
-            }
+            var nutMon = (Button)trang.Controls.Find("buttonMon" + mon.MaMon, true)[0];
+            nutMon.PerformClick();
+            nutMon.PerformClick();
+            Dung(nhap[don][0].SoLuong == 2, "Bấm món hai lần thì tăng số lượng");
             Dung(nhap[don].Count == 1 && nhap[don][0].TrangThaiMon == "Chưa gửi",
-                "Lưu hộp thoại thêm đúng một dòng món chưa gửi");
+                "Bấm món trên menu thêm đúng một dòng chưa gửi");
             using (var anh = new System.Drawing.Bitmap(host.Width, host.Height))
             { host.DrawToBitmap(anh, new System.Drawing.Rectangle(0, 0, host.Width, host.Height)); anh.Save("tests/order-preview.png"); }
             Dung(((Label)trang.Controls.Find("labelDon", true)[0]).Text.Contains("Đơn"), "Mở trang Gọi món, chọn bàn và tải chi tiết thực tế");

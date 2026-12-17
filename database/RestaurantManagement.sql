@@ -68,6 +68,10 @@ CREATE TABLE dbo.NhomMon
     TenNhom nvarchar(80) NOT NULL UNIQUE
 );
 
+-- Phân biệt nhóm thức ăn và nhóm nước uống trên menu gọi món.
+IF COL_LENGTH(N'dbo.NhomMon', N'LaNuocUong') IS NULL
+    ALTER TABLE dbo.NhomMon ADD LaNuocUong bit NOT NULL DEFAULT 0;
+
 IF OBJECT_ID(N'dbo.MonAn', N'U') IS NULL
 CREATE TABLE dbo.MonAn
 (
@@ -148,6 +152,7 @@ SELECT MaKhuVuc, N'Bàn 02', 6 FROM dbo.KhuVuc WHERE TenKhuVuc = N'Sân vườn'
 IF NOT EXISTS (SELECT 1 FROM dbo.NhomMon)
 INSERT INTO dbo.NhomMon(TenNhom)
 VALUES (N'Món chính'), (N'Đồ uống');
+EXEC(N'UPDATE dbo.NhomMon SET LaNuocUong = 1 WHERE TenNhom = N''Đồ uống''');
 
 IF NOT EXISTS (SELECT 1 FROM dbo.MonAn)
 INSERT INTO dbo.MonAn(MaNhomMon, TenMon, GiaBan)

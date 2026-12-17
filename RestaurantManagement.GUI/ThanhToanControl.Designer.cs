@@ -10,7 +10,6 @@
         private System.Windows.Forms.TabPage tabCaiDat;
         private System.Windows.Forms.Label labelBan;
         private System.Windows.Forms.ComboBox comboBan;
-        private System.Windows.Forms.Button buttonTai;
         private System.Windows.Forms.Label textHoaDon;
         private System.Windows.Forms.DataGridView gridMon;
         private System.Windows.Forms.DataGridViewTextBoxColumn gridMonTenMon;
@@ -68,6 +67,7 @@
         private System.Windows.Forms.NumericUpDown numericHanQR;
         private System.Windows.Forms.Button buttonLuuCaiDat;
         private System.Windows.Forms.Timer timerGiaoDich;
+        private System.Windows.Forms.Timer timerCapNhat;
         protected override void Dispose(bool disposing)
         {
             if (disposing)
@@ -87,7 +87,6 @@
             this.tabCaiDat = new System.Windows.Forms.TabPage();
             this.labelBan = new System.Windows.Forms.Label();
             this.comboBan = new System.Windows.Forms.ComboBox();
-            this.buttonTai = new System.Windows.Forms.Button();
             this.textHoaDon = new System.Windows.Forms.Label();
             this.gridMon = new System.Windows.Forms.DataGridView();
             this.gridMonTenMon = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -145,6 +144,7 @@
             this.numericHanQR = new System.Windows.Forms.NumericUpDown();
             this.buttonLuuCaiDat = new System.Windows.Forms.Button();
             this.timerGiaoDich = new System.Windows.Forms.Timer(this.components);
+            this.timerCapNhat = new System.Windows.Forms.Timer(this.components);
             this.SuspendLayout();
             this.tabChinh.Name = "tabChinh";
             this.tabChinh.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -173,12 +173,6 @@
             this.comboBan.Name = "comboBan";
             this.comboBan.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.comboBan.SelectedIndexChanged += new System.EventHandler(this.comboBan_SelectedIndexChanged);
-            this.buttonTai.Location = new System.Drawing.Point(550, 7);
-            this.buttonTai.Size = new System.Drawing.Size(140, 30);
-            this.buttonTai.Name = "buttonTai";
-            this.buttonTai.Text = "Làm mới";
-            this.buttonTai.UseVisualStyleBackColor = true;
-            this.buttonTai.Click += new System.EventHandler(this.buttonTai_Click);
             this.textHoaDon.Location = new System.Drawing.Point(10, 45);
             this.textHoaDon.Size = new System.Drawing.Size(680, 23);
             this.textHoaDon.Name = "textHoaDon";
@@ -463,13 +457,14 @@
             this.buttonLuuCaiDat.Click += new System.EventHandler(this.buttonLuuCaiDat_Click);
             this.timerGiaoDich.Interval = 3000;
             this.timerGiaoDich.Tick += new System.EventHandler(this.timerGiaoDich_Tick);
+            this.timerCapNhat.Interval = 5000;
+            this.timerCapNhat.Tick += new System.EventHandler(this.timerCapNhat_Tick);
             this.tabChinh.TabPages.Add(this.tabThanhToan);
             this.tabChinh.TabPages.Add(this.tabLichSu);
             this.tabChinh.TabPages.Add(this.tabMoPhong);
             this.tabChinh.TabPages.Add(this.tabCaiDat);
             this.tabThanhToan.Controls.Add(this.labelBan);
             this.tabThanhToan.Controls.Add(this.comboBan);
-            this.tabThanhToan.Controls.Add(this.buttonTai);
             this.tabThanhToan.Controls.Add(this.textHoaDon);
             this.tabThanhToan.Controls.Add(this.gridMon);
             this.tabThanhToan.Controls.Add(this.labelTong);

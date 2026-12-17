@@ -9,6 +9,8 @@ namespace RestaurantManagement.GUI
     public partial class DatBanControl : UserControl
     {
         private DatBanBLL datBan;
+        // Dữ liệu đang hiển thị, chỉ vẽ lại khi có thay đổi.
+        private string duLieuCu = "";
         public event Action<int> DaNhanBan;
 
         public DatBanControl()
@@ -25,17 +27,49 @@ namespace RestaurantManagement.GUI
 
             gridPhieu.AutoGenerateColumns = false;
             TaiPhieu();
+            timerCapNhat.Start();
         }
 
         private void TaiPhieu()
         {
-            try { gridPhieu.DataSource = datBan.LayDanhSach(); }
+            try { VeDanhSachPhieu(); }
             catch (Exception loi) { ThongBao.HienThiLoi(this, loi); }
         }
 
-        private void buttonTaiPhieu_Click(object sender, EventArgs e)
+        private void VeDanhSachPhieu()
         {
-            TaiPhieu();
+            List<PhieuDatBanDTO> danhSach = datBan.LayDanhSach();
+            string duLieu = "";
+            foreach (PhieuDatBanDTO p in danhSach)
+                duLieu += p.MaPhieu + "|" + p.TenKhach + "|" + p.GioHen + "|" + p.SoKhach + "|" + p.TenBan + "|" + p.TrangThai + ";";
+            if (duLieu == duLieuCu) return;
+            duLieuCu = duLieu;
+
+            // Giữ phiếu và bàn đang chọn sau khi cập nhật.
+            var phieuCu = gridPhieu.CurrentRow?.DataBoundItem as PhieuDatBanDTO;
+            object banCu = comboBan.SelectedItem;
+            gridPhieu.DataSource = danhSach;
+            if (phieuCu == null) return;
+            foreach (DataGridViewRow hang in gridPhieu.Rows)
+            {
+                if (((PhieuDatBanDTO)hang.DataBoundItem).MaPhieu == phieuCu.MaPhieu)
+                {
+                    gridPhieu.CurrentCell = hang.Cells[gridPhieu.Columns.GetFirstColumn(DataGridViewElementStates.Visible).Index];
+                    comboBan.SelectedItem = banCu;
+                }
+            }
+        }
+
+        private void timerCapNhat_Tick(object sender, EventArgs e)
+        {
+            try
+            {
+                if (!comboBan.DroppedDown) VeDanhSachPhieu();
+            }
+            catch (Exception)
+            {
+                // Lần sau Timer thử lại, không hiện hộp thoại liên tục.
+            }
         }
 
         private void gridPhieu_CurrentCellChanged(object sender, EventArgs e)

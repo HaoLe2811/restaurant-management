@@ -25,21 +25,11 @@ namespace RestaurantManagement.BLL
                 throw new UnauthorizedAccessException("Vui lòng đăng nhập.");
             phien.KiemTra("Phục vụ", "Thu ngân", "Quản lý");
         }
-        // Đọc tất cả bàn rồi chọn các bàn đang phục vụ bằng vòng lặp.
-        public List<BanAnDTO> LayBan()
+        // Màn hình gọi món hiện tất cả bàn theo khu vực.
+        public List<BanAnDTO> LayTatCaBan()
         {
             QuyenDoc();
-            BanAnDAL banAnDAL = new BanAnDAL();
-            List<BanAnDTO> tatCaBan = banAnDAL.LayDanhSachBan();
-            List<BanAnDTO> banDangPhucVu = new List<BanAnDTO>();
-            foreach (BanAnDTO ban in tatCaBan)
-            {
-                if (ban.TrangThai == "Đang phục vụ")
-                {
-                    banDangPhucVu.Add(ban);
-                }
-            }
-            return banDangPhucVu;
+            return new BanAnDAL().LayDanhSachBan();
         }
         public List<BanAnDTO> LayBanDeMoDon()
         {

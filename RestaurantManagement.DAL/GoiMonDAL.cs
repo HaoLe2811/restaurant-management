@@ -12,7 +12,7 @@ namespace RestaurantManagement.DAL
         {
             List<MonAnDTO> danhSach = new List<MonAnDTO>();
             using (SqlConnection ketNoi = KetNoi.Tao())
-            using (SqlCommand lenh = new SqlCommand(@"SELECT m.MaMon,m.MaNhomMon,n.TenNhom,m.TenMon,m.GiaBan,m.TinhTrangBan
+            using (SqlCommand lenh = new SqlCommand(@"SELECT m.MaMon,m.MaNhomMon,n.TenNhom,m.TenMon,m.GiaBan,m.TinhTrangBan,n.LaNuocUong
                 FROM dbo.MonAn m JOIN dbo.NhomMon n ON n.MaNhomMon=m.MaNhomMon ORDER BY n.TenNhom,m.TenMon", ketNoi))
             {
                 ketNoi.Open();
@@ -25,7 +25,8 @@ namespace RestaurantManagement.DAL
                             TenNhom = doc.GetString(2),
                             TenMon = doc.GetString(3),
                             GiaBan = doc.GetDecimal(4),
-                            TinhTrangBan = doc.GetString(5)
+                            TinhTrangBan = doc.GetString(5),
+                            LaNuocUong = doc.GetBoolean(6)
                         });
             }
             return danhSach;

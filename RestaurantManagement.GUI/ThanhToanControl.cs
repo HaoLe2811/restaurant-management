@@ -30,7 +30,7 @@ namespace RestaurantManagement.GUI
                 if (vaiTro != "Thu ngân" && vaiTro != "Quản lý") { tabChinh.Enabled = false; BaoLoi(new InvalidOperationException("Chưa có tài khoản Thu ngân hoặc Quản lý. Xem HUONG_DAN_THANH_TOAN.md.")); return; }
                 dateTu.Value = DateTime.Today.AddDays(-7);
                 dateDen.Value = DateTime.Today;
-                TaiDanhSach(); timerGiaoDich.Start();
+                TaiDanhSach(); timerGiaoDich.Start(); timerCapNhat.Start();
                 TaiLichSu();
             }
             catch (Exception ex) { BaoLoi(ex); }
@@ -80,7 +80,7 @@ namespace RestaurantManagement.GUI
         private void CapNhatNut()
         {
             bool hopLe = !dangXuLy && hoaDon != null && hoaDon.MaHoaDon > 0;
-            comboBan.Enabled = !dangXuLy; buttonTai.Enabled = !dangXuLy;
+            comboBan.Enabled = !dangXuLy;
             buttonTienMat.Enabled = hopLe && giaoDich == null;
             buttonTaoQR.Enabled = hopLe && giaoDich == null && hoaDon.CanThu > 0 && ThanhToanBLL.CheDoDemo;
             buttonKiemTra.Enabled = hopLe && giaoDich != null;
@@ -89,7 +89,54 @@ namespace RestaurantManagement.GUI
             textThua.Text = Tien(bll == null ? 0 : bll.TinhTienThua(hoaDon, numericTien.Value));
         }
         private void comboBan_SelectedIndexChanged(object sender, EventArgs e) { if (bll == null || dangTai || dangXuLy) return; try { TaiHoaDon(); } catch (Exception ex) { BaoLoi(ex); } }
-        private void buttonTai_Click(object sender, EventArgs e) { try { var don = comboBan.SelectedItem as DonThanhToanDTO; TaiDanhSach(); if (don != null) { foreach (DonThanhToanDTO d in comboBan.Items) if (d.MaDon == don.MaDon) { comboBan.SelectedItem = d; break; } } } catch (Exception ex) { BaoLoi(ex); } }
+        // Tự cập nhật danh sách bàn và hóa đơn đang xem.
+        private void timerCapNhat_Tick(object sender, EventArgs e)
+        {
+            if (dangXuLy || giaoDich != null || comboBan.DroppedDown) return;
+            try
+            {
+                CapNhatDanhSach();
+                var don = comboBan.SelectedItem as DonThanhToanDTO;
+                if (don == null) return;
+                HoaDonDTO moi = bll.MoHoaDon(don.MaDon);
+                if (NoiDung(moi) == NoiDung(hoaDon)) return;
+                hoaDon = moi;
+                HienThiHoaDon();
+            }
+            catch (Exception)
+            {
+                // Lần sau Timer thử lại, không hiện hộp thoại liên tục.
+            }
+        }
+        private void CapNhatDanhSach()
+        {
+            var danhSach = bll.LayDonDangMo();
+            string moi = "", cu = "";
+            foreach (DonThanhToanDTO d in danhSach) moi += d.MaDon + "|" + d.HienThi + ";";
+            foreach (DonThanhToanDTO d in comboBan.Items) cu += d.MaDon + "|" + d.HienThi + ";";
+            if (moi == cu) return;
+
+            var donCu = comboBan.SelectedItem as DonThanhToanDTO;
+            dangTai = true;
+            try
+            {
+                comboBan.DataSource = danhSach;
+                comboBan.SelectedIndex = -1;
+                if (donCu != null)
+                    foreach (DonThanhToanDTO d in comboBan.Items)
+                        if (d.MaDon == donCu.MaDon) { comboBan.SelectedItem = d; break; }
+            }
+            finally { dangTai = false; }
+            if (comboBan.SelectedItem == null && hoaDon != null) { hoaDon = null; HienThiHoaDon(); }
+        }
+        private string NoiDung(HoaDonDTO h)
+        {
+            if (h == null) return "";
+            string s = h.MaHoaDon + "|" + h.TrangThai + "|" + h.TongTien + "|" + h.TienCoc + ";";
+            foreach (var mon in h.DanhSachMon)
+                s += mon.TenMon + "|" + mon.SoLuong + "|" + mon.DonGia + "|" + mon.TrangThai + ";";
+            return s;
+        }
         private void numericTien_ValueChanged(object sender, EventArgs e) { CapNhatNut(); }
         private void buttonTienMat_Click(object sender, EventArgs e)
         {
@@ -97,11 +144,14 @@ namespace RestaurantManagement.GUI
             {
                 if (hoaDon == null) return;
                 decimal tien = hoaDon.CanThu == 0 ? 0 : numericTien.Value;
+                // Không tự cập nhật trong lúc thu ngân đang xác nhận số tiền.
+                timerCapNhat.Stop();
                 if (MessageBox.Show("Xác nhận đã nhận đủ tiền và trả lại tiền thừa/cọc dư (nếu có)?", "Xác nhận", MessageBoxButtons.YesNo) != DialogResult.Yes) return;
                 int ma = bll.ThanhToanTienMat(hoaDon, tien, checkTraCoc.Checked);
                 MessageBox.Show("Đã thanh toán hóa đơn HD" + ma.ToString("D3") + ". Bàn chuyển sang Chờ dọn."); TaiDanhSach();
             }
             catch (Exception ex) { BaoLoi(ex); }
+            finally { if (!IsDisposed) timerCapNhat.Start(); }
         }
         private async void buttonTaoQR_Click(object sender, EventArgs e)
         {

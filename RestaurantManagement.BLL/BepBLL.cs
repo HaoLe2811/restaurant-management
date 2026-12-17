@@ -22,12 +22,6 @@ namespace RestaurantManagement.BLL
             return bep.LayDanhSach();
         }
 
-        public List<MonBepDTO> LayMonSanSang()
-        {
-            phien.KiemTra("Quản lý", "Phục vụ");
-            return bep.LayMonSanSang();
-        }
-
         public bool HoanThanh(MonBepDTO mon)
         {
             phien.KiemTra("Quản lý", "Bếp");

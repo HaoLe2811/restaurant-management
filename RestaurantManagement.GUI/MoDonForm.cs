@@ -22,6 +22,9 @@ namespace RestaurantManagement.GUI
             this.goiMon = goiMon;
             danhSachBan = goiMon.LayBanDeMoDon();
             radioBanTrong.Checked = !danhSachBan.Exists(ban => ban.TrangThai == "Đang phục vụ");
+            var banChon = danhSachBan.Find(item => item.MaBan == maBan);
+            if (banChon != null)
+                radioBanTrong.Checked = banChon.TrangThai == "Sẵn sàng";
             radioDangPhucVu.Checked = !radioBanTrong.Checked;
             LocBan();
             if (comboBan.Items.Count > 0 && maBan > 0)
