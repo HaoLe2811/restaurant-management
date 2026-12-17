@@ -12,6 +12,7 @@ namespace RestaurantManagement.GUI
     {
         private GoiMonBLL goiMonBLL;
         private DatBanBLL datBanBLL;
+        private BanAnBLL banAnBLL;
         // Giờ khách hẹn của các bàn đã đặt trong ngày.
         private readonly Dictionary<int, DateTime> gioDat = new Dictionary<int, DateTime>();
         private Dictionary<int, BindingList<ChiTietDonDTO>> cacLuot;
@@ -33,6 +34,7 @@ namespace RestaurantManagement.GUI
         {
             goiMonBLL = new GoiMonBLL(phien);
             datBanBLL = new DatBanBLL(phien);
+            banAnBLL = new BanAnBLL(phien);
             this.cacLuot = cacLuot;
             ThucHien(() =>
             {
@@ -89,7 +91,8 @@ namespace RestaurantManagement.GUI
                     nut.BackColor = Color.FromArgb(255, 242, 190);
                 else if (ban.TrangThai == "Đang phục vụ")
                     nut.BackColor = Color.FromArgb(250, 214, 214);
-                nut.Enabled = ban.TrangThai != "Chờ dọn";
+                else
+                    nut.BackColor = Color.Gainsboro;
                 nut.Click += buttonBan_Click;
                 cacKhu[ban.TenKhuVuc].Controls.Add(nut);
             }
@@ -132,6 +135,11 @@ namespace RestaurantManagement.GUI
         private void buttonBan_Click(object sender, EventArgs e)
         {
             BanAnDTO ban = (BanAnDTO)((Button)sender).Tag;
+            if (ban.TrangThai == "Chờ dọn")
+            {
+                XacNhanDaDon(ban);
+                return;
+            }
             // Còn hơn 2 tiếng mới tới giờ hẹn thì bàn vẫn nhận khách vãng lai được.
             bool conSom = gioDat.ContainsKey(ban.MaBan) && gioDat[ban.MaBan] >= DateTime.Now.AddHours(2);
             if (ban.TrangThai == "Đã đặt" && !conSom)
@@ -140,6 +148,17 @@ namespace RestaurantManagement.GUI
                 return;
             }
             ThucHien(() => MoMenu(ban));
+        }
+
+        private void XacNhanDaDon(BanAnDTO ban)
+        {
+            if (MessageBox.Show(this, ban.TenBan + " đã dọn xong?", "Gọi món",
+                MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes) return;
+            ThucHien(() =>
+            {
+                banAnBLL.XacNhanDaDon(ban.MaBan);
+                TaiBan();
+            });
         }
 
         // ----- Menu và đơn của bàn đang chọn -----
