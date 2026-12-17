@@ -13,7 +13,7 @@ namespace RestaurantManagement.GUI
             this.textTieuDe = new System.Windows.Forms.Label();
             this.panelNoiDung = new System.Windows.Forms.Panel();
             this.textTenUngDung = new System.Windows.Forms.Label();
-            this.panelMenu = new System.Windows.Forms.Panel();
+            this.panelMenu = new System.Windows.Forms.FlowLayoutPanel();
             this.buttonTaiKhoan = new System.Windows.Forms.Button();
             this.buttonBaoCao = new System.Windows.Forms.Button();
             this.buttonThanhToan = new System.Windows.Forms.Button();
@@ -53,6 +53,7 @@ namespace RestaurantManagement.GUI
             // 
             this.textTenUngDung.Font = new System.Drawing.Font("Segoe UI", 14F, System.Drawing.FontStyle.Bold);
             this.textTenUngDung.ForeColor = System.Drawing.Color.White;
+            this.textTenUngDung.Margin = Padding.Empty;
             this.textTenUngDung.Location = new System.Drawing.Point(16, 15);
             this.textTenUngDung.Name = "textTenUngDung";
             this.textTenUngDung.Size = new System.Drawing.Size(190, 50);
@@ -62,6 +63,9 @@ namespace RestaurantManagement.GUI
             // panelMenu
             // 
             this.panelMenu.AutoScroll = true;
+            this.panelMenu.FlowDirection = FlowDirection.TopDown;
+            this.panelMenu.WrapContents = false;
+            this.panelMenu.Padding = new Padding(16, 15, 0, 0);
             this.panelMenu.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(22)))), ((int)(((byte)(44)))), ((int)(((byte)(49)))));
             this.panelMenu.Controls.Add(this.textTenUngDung);
             this.panelMenu.Controls.Add(this.buttonBanAn);
@@ -80,6 +84,7 @@ namespace RestaurantManagement.GUI
             // 
             // buttonTaiKhoan
             // 
+            this.buttonTaiKhoan.Margin = new Padding(0, 0, 0, 4);
             this.buttonTaiKhoan.Location = new System.Drawing.Point(16, 366);
             this.buttonTaiKhoan.Name = "buttonTaiKhoan";
             this.buttonTaiKhoan.Size = new System.Drawing.Size(181, 39);
@@ -90,6 +95,7 @@ namespace RestaurantManagement.GUI
             // 
             // buttonBaoCao
             // 
+            this.buttonBaoCao.Margin = new Padding(0, 0, 0, 4);
             this.buttonBaoCao.Location = new System.Drawing.Point(16, 323);
             this.buttonBaoCao.Name = "buttonBaoCao";
             this.buttonBaoCao.Size = new System.Drawing.Size(181, 39);
@@ -100,6 +106,7 @@ namespace RestaurantManagement.GUI
             // 
             // buttonThanhToan
             // 
+            this.buttonThanhToan.Margin = new Padding(0, 0, 0, 4);
             this.buttonThanhToan.Location = new System.Drawing.Point(16, 280);
             this.buttonThanhToan.Name = "buttonThanhToan";
             this.buttonThanhToan.Size = new System.Drawing.Size(181, 39);
@@ -110,6 +117,7 @@ namespace RestaurantManagement.GUI
             // 
             // buttonBep
             // 
+            this.buttonBep.Margin = new Padding(0, 0, 0, 4);
             this.buttonBep.Location = new System.Drawing.Point(16, 237);
             this.buttonBep.Name = "buttonBep";
             this.buttonBep.Size = new System.Drawing.Size(181, 39);
@@ -120,6 +128,7 @@ namespace RestaurantManagement.GUI
             // 
             // buttonGoiMon
             // 
+            this.buttonGoiMon.Margin = new Padding(0, 0, 0, 4);
             this.buttonGoiMon.Location = new System.Drawing.Point(16, 194);
             this.buttonGoiMon.Name = "buttonGoiMon";
             this.buttonGoiMon.Size = new System.Drawing.Size(181, 39);
@@ -130,6 +139,7 @@ namespace RestaurantManagement.GUI
             // 
             // buttonThucDon
             // 
+            this.buttonThucDon.Margin = new Padding(0, 0, 0, 4);
             this.buttonThucDon.Location = new System.Drawing.Point(16, 151);
             this.buttonThucDon.Name = "buttonThucDon";
             this.buttonThucDon.Size = new System.Drawing.Size(181, 39);
@@ -140,6 +150,7 @@ namespace RestaurantManagement.GUI
             // 
             // buttonDatBan
             // 
+            this.buttonDatBan.Margin = new Padding(0, 0, 0, 4);
             this.buttonDatBan.Location = new System.Drawing.Point(16, 108);
             this.buttonDatBan.Name = "buttonDatBan";
             this.buttonDatBan.Size = new System.Drawing.Size(181, 39);
@@ -150,6 +161,7 @@ namespace RestaurantManagement.GUI
             // 
             // buttonBanAn
             // 
+            this.buttonBanAn.Margin = new Padding(0, 0, 0, 4);
             this.buttonBanAn.Location = new System.Drawing.Point(16, 65);
             this.buttonBanAn.Name = "buttonBanAn";
             this.buttonBanAn.Size = new System.Drawing.Size(181, 39);
@@ -181,7 +193,7 @@ namespace RestaurantManagement.GUI
         }
 
         private Label textTenUngDung;
-        private Panel panelMenu;
+        private FlowLayoutPanel panelMenu;
         private Button buttonBanAn;
         private Button buttonDatBan;
         private Button buttonThucDon;
