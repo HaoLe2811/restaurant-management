@@ -35,5 +35,11 @@ namespace RestaurantManagement.BLL
                 throw new InvalidOperationException("Món này không còn chờ chế biến.");
             return bep.HoanThanh(mon);
         }
+
+        public bool TraDon(MonBepDTO mon)
+        {
+            phien.KiemTra("Quản lý", "Bếp");
+            return bep.TraDon(mon);
+        }
     }
 }

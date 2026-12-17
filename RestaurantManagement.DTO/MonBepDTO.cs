@@ -13,5 +13,6 @@ namespace RestaurantManagement.DTO
         public int SoLuong { get; set; }
         public string GhiChu { get; set; }
         public string TrangThaiMon { get; set; }
+        public bool ChoTraDon { get; set; }
     }
 }

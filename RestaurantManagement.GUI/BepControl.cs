@@ -100,7 +100,6 @@ namespace RestaurantManagement.GUI
             labelBan.Size = new Size(260, 32);
             phieu.Controls.Add(labelBan);
 
-            List<MonBepDTO> monChuaXong = new List<MonBepDTO>();
             foreach (MonBepDTO mon in monCuaDon)
             {
                 Button buttonMon = new Button();
@@ -112,7 +111,7 @@ namespace RestaurantManagement.GUI
                 buttonMon.MaximumSize = new Size(260, 0);
                 buttonMon.TextAlign = ContentAlignment.MiddleLeft;
 
-                if (mon.TrangThaiMon == "Sẵn sàng phục vụ")
+                if (mon.TrangThaiMon != "Đã gửi bếp" && mon.TrangThaiMon != "Đang chế biến")
                 {
                     // Món đã xong: tô tối.
                     buttonMon.FlatStyle = FlatStyle.Flat;
@@ -123,33 +122,32 @@ namespace RestaurantManagement.GUI
                 {
                     buttonMon.Tag = mon;
                     buttonMon.Click += buttonMon_Click;
-                    monChuaXong.Add(mon);
                 }
                 phieu.Controls.Add(buttonMon);
 
                 // Món đang được chọn thì hiện nút đỏ để xác nhận, tránh bấm nhầm.
-                if (mon.MaChiTiet == maMonDangChon && mon.TrangThaiMon != "Sẵn sàng phục vụ")
+                if (mon.MaChiTiet == maMonDangChon && buttonMon.Tag != null)
                 {
-                    Button buttonBung = new Button();
-                    buttonBung.Text = "Bung";
-                    buttonBung.Size = new Size(80, 32);
-                    buttonBung.FlatStyle = FlatStyle.Flat;
-                    buttonBung.BackColor = Color.Red;
-                    buttonBung.ForeColor = Color.White;
-                    buttonBung.Tag = mon;
-                    buttonBung.Click += buttonBung_Click;
-                    phieu.Controls.Add(buttonBung);
+                    Button buttonXacNhan = new Button();
+                    buttonXacNhan.Text = "Xác nhận";
+                    buttonXacNhan.Size = new Size(100, 32);
+                    buttonXacNhan.FlatStyle = FlatStyle.Flat;
+                    buttonXacNhan.BackColor = Color.Red;
+                    buttonXacNhan.ForeColor = Color.White;
+                    buttonXacNhan.Tag = mon;
+                    buttonXacNhan.Click += buttonXacNhan_Click;
+                    phieu.Controls.Add(buttonXacNhan);
                 }
             }
 
-            // Danh sách đã xếp theo giờ gửi nên món chưa xong đầu tiên là món gửi sớm nhất.
-            labelBan.Text = monCuaDon[0].TenBan + "   " + monChuaXong[0].ThoiDiemGuiBep.ToString("HH:mm");
+            // Danh sách đã xếp theo giờ gửi nên món đầu tiên là món gửi sớm nhất.
+            labelBan.Text = monCuaDon[0].TenBan + "   " + monCuaDon[0].ThoiDiemGuiBep.ToString("HH:mm");
 
             Button buttonXongDon = new Button();
             buttonXongDon.Text = "XONG ĐƠN";
             buttonXongDon.Font = new Font(Font, FontStyle.Bold);
             buttonXongDon.Size = new Size(260, 44);
-            buttonXongDon.Tag = monChuaXong;
+            buttonXongDon.Tag = monCuaDon;
             buttonXongDon.Click += buttonXongDon_Click;
             phieu.Controls.Add(buttonXongDon);
             return phieu;
@@ -160,37 +158,54 @@ namespace RestaurantManagement.GUI
         {
             MonBepDTO mon = (MonBepDTO)((Button)sender).Tag;
             maMonDangChon = maMonDangChon == mon.MaChiTiet ? 0 : mon.MaChiTiet;
-            duLieuDangHien = null; // vẽ lại để hiện hoặc ẩn nút Bung
+            duLieuDangHien = null; // vẽ lại để hiện hoặc ẩn nút Xác nhận
             TaiDanhSach();
         }
 
-        private void buttonBung_Click(object sender, EventArgs e)
+        // Xác nhận một món: chỉ báo cho phục vụ, phiếu vẫn ở lại.
+        private void buttonXacNhan_Click(object sender, EventArgs e)
         {
-            List<MonBepDTO> cacMon = new List<MonBepDTO>();
-            cacMon.Add((MonBepDTO)((Button)sender).Tag);
-            BaoXong(cacMon);
-        }
-
-        private void buttonXongDon_Click(object sender, EventArgs e)
-        {
-            BaoXong((List<MonBepDTO>)((Button)sender).Tag);
-        }
-
-        private void BaoXong(List<MonBepDTO> cacMon)
-        {
+            MonBepDTO mon = (MonBepDTO)((Button)sender).Tag;
             try
             {
-                bool thanhCong = true;
-                foreach (MonBepDTO mon in cacMon)
-                    if (!bep.HoanThanh(mon)) thanhCong = false;
-                if (!thanhCong)
-                    MessageBox.Show(this, "Có món đã bị sửa hoặc hủy. Vui lòng kiểm tra lại đơn.", "Bếp");
+                if (!bep.HoanThanh(mon))
+                    BaoMonDaThayDoi();
             }
             catch (Exception loi)
             {
                 ThongBao.HienThiLoi(this, loi);
             }
             TaiDanhSach();
+        }
+
+        // Xong đơn: các món còn lại cũng xong và phiếu rời màn hình.
+        private void buttonXongDon_Click(object sender, EventArgs e)
+        {
+            List<MonBepDTO> monCuaDon = (List<MonBepDTO>)((Button)sender).Tag;
+            try
+            {
+                bool thanhCong = true;
+                foreach (MonBepDTO mon in monCuaDon)
+                {
+                    if (mon.TrangThaiMon == "Đã gửi bếp" || mon.TrangThaiMon == "Đang chế biến")
+                    {
+                        if (!bep.HoanThanh(mon)) thanhCong = false;
+                    }
+                    if (!bep.TraDon(mon)) thanhCong = false;
+                }
+                if (!thanhCong)
+                    BaoMonDaThayDoi();
+            }
+            catch (Exception loi)
+            {
+                ThongBao.HienThiLoi(this, loi);
+            }
+            TaiDanhSach();
+        }
+
+        private void BaoMonDaThayDoi()
+        {
+            MessageBox.Show(this, "Có món đã bị sửa hoặc hủy. Vui lòng kiểm tra lại đơn.", "Bếp");
         }
     }
 }

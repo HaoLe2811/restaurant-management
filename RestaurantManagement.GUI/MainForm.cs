@@ -214,7 +214,8 @@ namespace RestaurantManagement.GUI
             maBanCoMonCho = danhSach[0].MaBan;
             string noiDung = "MÓN CHỜ BƯNG: " + danhSach.Count;
             foreach (MonBepDTO mon in danhSach.GetRange(0, Math.Min(8, danhSach.Count)))
-                noiDung += "\n" + mon.TenBan + ": " + mon.SoLuong + " × " + mon.TenMon;
+                noiDung += "\n" + mon.TenBan + ": " + mon.SoLuong + " × " + mon.TenMon
+                    + (mon.ChoTraDon ? "" : " (xong đơn)");
             if (danhSach.Count > 8)
                 noiDung += "\n...";
             buttonMonCho.Text = noiDung;
