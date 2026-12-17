@@ -109,6 +109,10 @@ CREATE TABLE dbo.ChiTietDon
     LyDoTuChoi nvarchar(250) NULL
 );
 
+-- Món bếp đã xác nhận xong nhưng phiếu chưa bấm Xong đơn.
+IF COL_LENGTH(N'dbo.ChiTietDon', N'ChoTraDon') IS NULL
+    ALTER TABLE dbo.ChiTietDon ADD ChoTraDon bit NOT NULL DEFAULT 0;
+
 IF OBJECT_ID(N'dbo.HoaDon', N'U') IS NULL
 CREATE TABLE dbo.HoaDon
 (
