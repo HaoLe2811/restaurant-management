@@ -13,6 +13,8 @@ namespace RestaurantManagement.GUI
         private Button buttonLuu;
         private Button buttonNhanBan;
         private Button buttonXacNhanPhieu;
+        private Button buttonHuyPhieu;
+        private Button buttonKhongDen;
         private DataGridView gridPhieu;
         private Label nhan0;
         private Label nhan1;
@@ -46,6 +48,8 @@ namespace RestaurantManagement.GUI
             this.buttonLuu = new System.Windows.Forms.Button();
             this.buttonNhanBan = new Button();
             this.buttonXacNhanPhieu = new Button();
+            this.buttonHuyPhieu = new Button();
+            this.buttonKhongDen = new Button();
             this.gridPhieu = new System.Windows.Forms.DataGridView();
             this.nhan0 = new System.Windows.Forms.Label();
             this.nhan1 = new System.Windows.Forms.Label();
@@ -230,6 +234,20 @@ namespace RestaurantManagement.GUI
             this.buttonXacNhanPhieu.Click += this.buttonXacNhanPhieu_Click;
             this.Controls.Add(this.buttonXacNhanPhieu);
             this.Controls.Add(this.buttonNhanBan);
+            this.buttonHuyPhieu.Name = "buttonHuyPhieu";
+            this.buttonHuyPhieu.Text = "Hủy phiếu";
+            this.buttonHuyPhieu.Location = new Point(414, 129);
+            this.buttonHuyPhieu.Size = new Size(160, 30);
+            this.buttonHuyPhieu.Enabled = false;
+            this.buttonHuyPhieu.Click += this.buttonHuyPhieu_Click;
+            this.Controls.Add(this.buttonHuyPhieu);
+            this.buttonKhongDen.Name = "buttonKhongDen";
+            this.buttonKhongDen.Text = "Khách không đến";
+            this.buttonKhongDen.Location = new Point(414, 164);
+            this.buttonKhongDen.Size = new Size(160, 30);
+            this.buttonKhongDen.Enabled = false;
+            this.buttonKhongDen.Click += this.buttonKhongDen_Click;
+            this.Controls.Add(this.buttonKhongDen);
             this.Controls.Add(this.gridPhieu);
             this.Controls.Add(this.labelTim);
             this.Controls.Add(this.textTim);

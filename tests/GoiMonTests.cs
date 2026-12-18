@@ -71,6 +71,17 @@ internal static class GoiMonTests
             biChanXacNhanLai = true;
         }
         Dung(biChanXacNhanLai, "Chặn xác nhận lại phiếu từ màn hình chưa tải lại");
+        Chan(() => datBan.DanhDauKhongDen(daXacNhan), "Chưa đến giờ hẹn thì không đánh dấu Không đến");
+        datBan.HuyPhieu(daXacNhan);
+        var daHuy = datBan.LayDanhSach().Single(p => p.MaPhieu == phieuOnline);
+        Dung(daHuy.TrangThai == "Đã hủy", "Hủy được phiếu đã đặt");
+        Chan(() => datBan.HuyPhieu(daHuy), "Phiếu đã hủy không hủy lại");
+        Sql("UPDATE dbo.PhieuDatBan SET TrangThai=N'Đã đặt', GioHen=DATEADD(hour,-1,SYSDATETIME()) WHERE MaPhieu=@ma", phieuOnline);
+        Sql("UPDATE dbo.BanAn SET TrangThai=N'Đã đặt' WHERE MaBan=@ma", ban);
+        datBan.DanhDauKhongDen(datBan.LayDanhSach().Single(p => p.MaPhieu == phieuOnline));
+        Dung(datBan.LayDanhSach().Single(p => p.MaPhieu == phieuOnline).TrangThai == "Không đến", "Đánh dấu khách không đến");
+        Dung((string)Sql("SELECT TrangThai FROM dbo.BanAn WHERE MaBan=@ma", ban) == "Sẵn sàng",
+            "Khách không đến thì trả lại bàn");
         Sql("DELETE dbo.PhieuDatBan WHERE MaPhieu=@ma", phieuOnline);
         var mon = bll.LayMon().First(m => m.TenMon == "Cơm gà");
         Dung(bll.TimDonMo(ban) == null, "Xem bàn trống không tạo đơn");

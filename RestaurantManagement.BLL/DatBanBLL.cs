@@ -55,6 +55,24 @@ namespace RestaurantManagement.BLL
             dal.XacNhanPhieu(phieu.MaPhieu, ban.MaBan);
         }
 
+        public void HuyPhieu(PhieuDatBanDTO phieu)
+        {
+            phien.KiemTra("Phục vụ", "Quản lý");
+            if (phieu == null || (phieu.TrangThai != "Chờ xác nhận" && phieu.TrangThai != "Đã đặt"))
+                throw new InvalidOperationException("Chỉ hủy được phiếu chờ xác nhận hoặc đã đặt.");
+            dal.DongPhieu(phieu.MaPhieu, "Đã hủy");
+        }
+
+        public void DanhDauKhongDen(PhieuDatBanDTO phieu)
+        {
+            phien.KiemTra("Phục vụ", "Quản lý");
+            if (phieu == null || phieu.TrangThai != "Đã đặt")
+                throw new InvalidOperationException("Hãy chọn một phiếu đang ở trạng thái Đã đặt.");
+            if (phieu.GioHen > DateTime.Now)
+                throw new InvalidOperationException("Chưa đến giờ hẹn nên chưa thể đánh dấu Không đến.");
+            dal.DongPhieu(phieu.MaPhieu, "Không đến");
+        }
+
         public void NhanBan(PhieuDatBanDTO phieuDat)
         {
             phien.KiemTra("Phục vụ", "Quản lý");

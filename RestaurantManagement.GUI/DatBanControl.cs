@@ -83,7 +83,8 @@ namespace RestaurantManagement.GUI
         public void ChiTraCuu()
         {
             Control[] phanNhap = { nhan0, nhan1, nhan2, nhan3, nhan4, textTenKhach, textSoDienThoai, dateGioHen,
-                numericSoKhach, comboBan, buttonLuu, buttonNhanBan, buttonXacNhanPhieu };
+                numericSoKhach, comboBan, buttonLuu, buttonNhanBan, buttonXacNhanPhieu,
+                buttonHuyPhieu, buttonKhongDen };
             foreach (Control o in phanNhap) o.Visible = false;
             int dich = textTim.Top - nhan0.Top;
             labelTim.Top -= dich; textTim.Top -= dich; comboLoc.Top -= dich;
@@ -126,6 +127,8 @@ namespace RestaurantManagement.GUI
             var phieu = gridPhieu.CurrentRow?.DataBoundItem as PhieuDatBanDTO;
             buttonXacNhanPhieu.Enabled = phieu?.TrangThai == "Chờ xác nhận";
             buttonNhanBan.Enabled = phieu?.TrangThai == "Đã đặt";
+            buttonKhongDen.Enabled = phieu?.TrangThai == "Đã đặt";
+            buttonHuyPhieu.Enabled = phieu?.TrangThai == "Chờ xác nhận" || phieu?.TrangThai == "Đã đặt";
             if (buttonXacNhanPhieu.Enabled)
                 comboBan.SelectedIndex = -1;
         }
@@ -157,6 +160,30 @@ namespace RestaurantManagement.GUI
             }
 
             DaNhanBan?.Invoke(phieu.MaBan.Value);
+        }
+
+        private void buttonHuyPhieu_Click(object sender, EventArgs e)
+        {
+            var phieu = gridPhieu.CurrentRow?.DataBoundItem as PhieuDatBanDTO;
+            if (phieu == null || !HoiLai("Hủy phiếu của " + phieu.TenKhach + "?")) return;
+            try { datBan.HuyPhieu(phieu); }
+            catch (Exception loi) { ThongBao.HienThiLoi(this, loi); }
+            TaiPhieu();
+        }
+
+        private void buttonKhongDen_Click(object sender, EventArgs e)
+        {
+            var phieu = gridPhieu.CurrentRow?.DataBoundItem as PhieuDatBanDTO;
+            if (phieu == null || !HoiLai(phieu.TenKhach + " không đến?")) return;
+            try { datBan.DanhDauKhongDen(phieu); }
+            catch (Exception loi) { ThongBao.HienThiLoi(this, loi); }
+            TaiPhieu();
+        }
+
+        private bool HoiLai(string cauHoi)
+        {
+            return MessageBox.Show(this, cauHoi, "Đặt bàn",
+                MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes;
         }
 
         private void ButtonLuu_Click(object sender, EventArgs e)
