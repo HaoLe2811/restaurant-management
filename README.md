@@ -5,6 +5,7 @@ C# WinForms, .NET Framework 4.8, SQL Server. Mở `RestaurantManagement.sln` b�
 ## Chuẩn bị
 
 1. Chạy `database/RestaurantManagement.sql`, rồi `database/002_TaiKhoan.sql` trên SQL Server bằng SSMS. Script bổ sung có thể chạy lại, không xóa dữ liệu cũ.
+   Để có menu, bàn và phiếu đặt mẫu giống nhau giữa các máy, chạy tiếp theo đúng thứ tự: `ThanhToan.sql`, `008_PhieuDatBanOnline.sql`, `009_TenKhachDonGoiMon.sql`, `010_MenuVaBan.sql`, `011_DuLieuDemo.sql` (đều trong `database/`). Tài khoản không nằm trong script: mỗi máy tự tạo Quản lý ở lần mở đầu tiên.
 2. Đặt biến môi trường `RESTAURANT_DB` theo máy, ví dụ `Data Source=localhost;Initial Catalog=RestaurantManagement;Integrated Security=True;TrustServerCertificate=True`. Mở lại Visual Studio sau khi đổi biến môi trường. Không đưa mật khẩu SQL vào source.
 3. Restore NuGet packages trong Visual Studio. BLL dùng BCrypt.Net-Next 4.0.3 (assembly net20, tương thích .NET Framework 4.8, không cần dependency phụ). Nếu dùng CLI: `nuget restore RestaurantManagement.sln`.
 4. Build Solution, đặt GUI làm startup project, chạy ứng dụng. Khi database chưa có tài khoản, chọn **Tạo quản lý đầu tiên** để nhập thông tin trong hộp thoại, sau đó đăng nhập bằng tên đăng nhập và mật khẩu. Không có mật khẩu mặc định trong source.
@@ -29,9 +30,9 @@ Phiếu đặt bàn được lưu vào SQL Server. Trong Đặt bàn, Lưu đặ
 
 Đăng nhập vai trò Phục vụ hoặc Quản lý, chọn **Gọi món**. Danh sách chỉ hiện các bàn **Đang phục vụ**. Khi chuyển từ **Nhận bàn**, bàn tương ứng được chọn sẵn. Bấm **Mở / Tiếp tục đơn**, tìm món theo tên hoặc nhóm, nhập số lượng/ghi chú và thêm vào lượt. Kiểm tra các dòng rồi **Gửi bếp**. Lượt đang chọn được giữ khi chuyển menu trong cùng phiên, mất khi đăng xuất/đóng ứng dụng; món đã gửi lưu SQL Server.
 
-Mỗi bàn có tối đa một đơn mở. Gọi thêm lưu dòng mới trong cùng đơn và lấy giá hiện hành từ database; các dòng cũ giữ giá lúc gọi. Nếu bất kỳ món nào tạm hết/ngừng bán, cả lượt không được lưu, nhân viên bỏ/đổi món rồi gửi lại. Sửa số lượng/hủy chỉ áp dụng khi dòng còn **Đã gửi bếp**. Hủy giữ lịch sử và thời điểm hủy. Chỉ xác nhận đã phục vụ khi bếp đã chuyển sang **Sẵn sàng phục vụ**. Bấm **Tải lại trạng thái** để nhận cập nhật từ bếp và đơn đã đóng; đây chưa phải thông báo tự động.
+Mỗi bàn có tối đa một đơn mở. Gọi thêm lưu dòng mới trong cùng đơn và lấy giá hiện hành từ database; các dòng cũ giữ giá lúc gọi. Nếu bất kỳ món nào tạm hết/ngừng bán, cả lượt không được lưu, nhân viên bỏ/đổi món rồi gửi lại. Sửa số lượng/hủy chỉ áp dụng khi dòng còn **Đã gửi bếp**. Hủy giữ lịch sử và thời điểm hủy. Chỉ xác nhận đã phục vụ khi bếp đã chuyển sang **Sẵn sàng phục vụ**. Màn hình tự cập nhật trạng thái món sau mỗi 5 giây, không cần bấm tải lại. Màn hình Gọi món hiện bàn theo khu vực; bấm bàn để mở menu thức ăn và nước uống. Màu bàn: xanh là trống, vàng là đã đặt, đỏ là đang phục vụ, xám là chờ dọn (bấm vào để xác nhận đã dọn). Màn hình Thanh toán chọn bàn bằng nút. Màn hình Đặt bàn tra cứu phiếu theo tên khách hoặc số điện thoại, lọc theo trạng thái; Thu ngân chỉ được xem và tra cứu. Bàn trống chuyển sang đang phục vụ khi gửi món đầu tiên. Chạy `database/010_MenuVaBan.sql` để sắp bàn và nạp thực đơn mẫu.
 
-Tạm tính không gồm món hủy/từ chối; màn hình thanh toán cần tính các món Đã phục vụ và xử lý hết món đang chờ trước khi đóng đơn. Các câu lệnh cập nhật kiểm tra lại trạng thái ngay tại SQL để tránh ghi đè thay đổi từ bếp. Không sửa/gửi thêm vào đơn đã đóng.
+Tạm tính không gồm món hủy/từ chối; màn hình thanh toán chỉ thu tiền khi bếp đã làm xong tất cả món (Sẵn sàng phục vụ hoặc Đã phục vụ). Các câu lệnh cập nhật kiểm tra lại trạng thái ngay tại SQL để tránh ghi đè thay đổi từ bếp. Không sửa/gửi thêm vào đơn đã đóng.
 
 Nhánh `tinhnanggoimon` dựa trên `tinhnangtaikhoan` để dùng phiên đăng nhập. Khi review, xem commit gọi món riêng; tích hợp PR tài khoản trước rồi PR gọi món. Không cần thay đổi schema gọi món so với script gốc.
 

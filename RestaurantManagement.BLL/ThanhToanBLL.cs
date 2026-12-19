@@ -40,22 +40,21 @@ namespace RestaurantManagement.BLL
                 throw new InvalidOperationException("Chưa có hóa đơn đủ điều kiện thanh toán.");
             if (h.DanhSachMon.Count == 0) throw new InvalidOperationException("Đơn chưa có món.");
             foreach (var mon in h.DanhSachMon)
-                if (mon.TrangThai != "Đã phục vụ" && mon.TrangThai != "Đã hủy" && mon.TrangThai != "Bị từ chối")
-                    throw new InvalidOperationException("Còn món chưa xử lý xong.");
+                if (mon.BepChuaXong)
+                    throw new InvalidOperationException("Còn món bếp chưa làm xong.");
         }
         public decimal TinhTienThua(HoaDonDTO h, decimal tien)
         {
             return h == null || h.CanThu == 0 ? 0 : Math.Max(0, tien - h.CanThu);
         }
-        public int ThanhToanTienMat(HoaDonDTO h, decimal tien, bool daTraCoc)
+        public int ThanhToanTienMat(HoaDonDTO h, decimal tien)
         {
             KiemTraQuyen();
             KiemTraHoaDon(h);
             if (tien < h.CanThu || tien < 0 || tien > 9999999999999999.99m || decimal.Round(tien, 2) != tien)
                 throw new InvalidOperationException("Số tiền không hợp lệ hoặc chưa thu đủ.");
             if (h.CanThu == 0 && tien != 0) throw new InvalidOperationException("Không cần thu thêm tiền.");
-            if (h.CocDu > 0 && !daTraCoc) throw new InvalidOperationException("Hãy xác nhận đã trả lại cọc dư.");
-            return dal.ThanhToanTienMat(h, maTaiKhoan, tien, daTraCoc);
+            return dal.ThanhToanTienMat(h, maTaiKhoan, tien);
         }
         public async Task<GiaoDichThanhToanDTO> TaoGiaoDichAsync(HoaDonDTO h)
         {

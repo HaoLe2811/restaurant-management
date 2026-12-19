@@ -18,8 +18,6 @@ namespace RestaurantManagement.GUI
             get; private set;
         }
         private List<BanAnDTO> danhSachBan = new List<BanAnDTO>();
-        private readonly List<int> monDaBao = new List<int>();
-        private int maBanCoMonCho;
 
         public MainForm()
         {
@@ -38,7 +36,7 @@ namespace RestaurantManagement.GUI
             YeuCauDangNhapLai = false;
             string vaiTro = phien.TaiKhoan.TenVaiTro;
             bool coQuyenPhucVu = vaiTro == "Phục vụ" || vaiTro == "Quản lý";
-            buttonDatBan.Visible = coQuyenPhucVu;
+            buttonDatBan.Visible = coQuyenPhucVu || vaiTro == "Thu ngân";
             buttonGoiMon.Visible = coQuyenPhucVu;
             buttonThanhToan.Visible = vaiTro == "Thu ngân" || vaiTro == "Quản lý";
             buttonBaoCao.Visible = buttonThucDon.Visible = vaiTro == "Quản lý";
@@ -49,9 +47,11 @@ namespace RestaurantManagement.GUI
 
         private void buttonDatBan_Click(object sender, System.EventArgs e)
         {
-            if (!CoQuyen("Phục vụ", "Quản lý"))
+            if (!CoQuyen("Phục vụ", "Quản lý", "Thu ngân"))
                 return;
             var trangDatBan = new DatBanControl(datBan, danhSachBan);
+            if (phien.TaiKhoan.TenVaiTro == "Thu ngân")
+                trangDatBan.ChiTraCuu();
             trangDatBan.DaNhanBan += HienThiGoiMon;
             trangDatBan.Dock = DockStyle.Fill;
             DoiTrang("Đặt bàn", trangDatBan);
@@ -175,69 +175,6 @@ namespace RestaurantManagement.GUI
                 buttonBep_Click(sender, e);
             else
                 HienThiBanAn();
-
-            string vaiTro = phien.TaiKhoan.TenVaiTro;
-            if (vaiTro == "Phục vụ" || vaiTro == "Quản lý")
-            {
-                CapNhatMonCho();
-                timerMonCho.Start();
-            }
-        }
-
-        private void MainForm_FormClosed(object sender, FormClosedEventArgs e)
-        {
-            timerMonCho.Stop();
-        }
-
-        private void timerMonCho_Tick(object sender, EventArgs e)
-        {
-            CapNhatMonCho();
-        }
-
-        // Báo cho phục vụ các món bếp đã làm xong.
-        private void CapNhatMonCho()
-        {
-            List<MonBepDTO> danhSach;
-            try
-            {
-                danhSach = new BepBLL(phien).LayMonSanSang();
-            }
-            catch (Exception)
-            {
-                // Lần sau Timer thử lại, không hiện hộp thoại liên tục.
-                return;
-            }
-
-            buttonMonCho.Visible = danhSach.Count > 0;
-            if (danhSach.Count == 0) return;
-
-            maBanCoMonCho = danhSach[0].MaBan;
-            string noiDung = "MÓN CHỜ BƯNG: " + danhSach.Count;
-            foreach (MonBepDTO mon in danhSach.GetRange(0, Math.Min(8, danhSach.Count)))
-                noiDung += "\n" + mon.TenBan + ": " + mon.SoLuong + " × " + mon.TenMon
-                    + (mon.ChoTraDon ? "" : " (xong đơn)");
-            if (danhSach.Count > 8)
-                noiDung += "\n...";
-            buttonMonCho.Text = noiDung;
-
-            bool coMonMoi = false;
-            foreach (MonBepDTO mon in danhSach)
-            {
-                if (!monDaBao.Contains(mon.MaChiTiet))
-                {
-                    monDaBao.Add(mon.MaChiTiet);
-                    coMonMoi = true;
-                }
-            }
-            if (coMonMoi)
-                System.Media.SystemSounds.Exclamation.Play();
-        }
-
-        private void buttonMonCho_Click(object sender, EventArgs e)
-        {
-            if (!CoQuyen("Phục vụ", "Quản lý"))
-                return;
-            HienThiGoiMon(maBanCoMonCho);
         }
 
         private void DoiTrang(string ten, Control trang)

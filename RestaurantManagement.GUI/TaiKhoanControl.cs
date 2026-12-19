@@ -8,6 +8,8 @@ namespace RestaurantManagement.GUI
     public partial class TaiKhoanControl : UserControl
     {
         private TaiKhoanBLL taiKhoanBLL;
+        // Dữ liệu đang hiển thị, chỉ vẽ lại khi có thay đổi.
+        private string duLieuCu = "";
         public TaiKhoanControl()
         {
             InitializeComponent();
@@ -16,16 +18,49 @@ namespace RestaurantManagement.GUI
         {
             taiKhoanBLL = new TaiKhoanBLL(phien);
             TaiLai();
+            timerCapNhat.Start();
         }
         private void TaiLai()
         {
+            try { VeDanhSach(); }
+            catch (Exception loi) { ThongBao.HienThiLoi(this, loi); }
+        }
+        private void VeDanhSach()
+        {
+            var danhSach = taiKhoanBLL.LayDanhSach();
+            string duLieu = "";
+            foreach (TaiKhoanDTO tk in danhSach)
+                duLieu += tk.MaTaiKhoan + "|" + tk.HoTen + "|" + tk.LienHe + "|" + tk.TenVaiTro + "|" + tk.DangHoatDong + ";";
+            if (duLieu == duLieuCu) return;
+            duLieuCu = duLieu;
+
+            // Giữ tài khoản đang chọn và nội dung đang sửa sau khi cập nhật.
+            TaiKhoanDTO cu = DangChon;
+            string hoTen = textHoTen.Text;
+            string lienHe = textLienHe.Text;
+            object vaiTro = comboVaiTro.SelectedItem;
+            gridTaiKhoan.DataSource = danhSach;
+            if (cu == null) return;
+            foreach (DataGridViewRow hang in gridTaiKhoan.Rows)
+            {
+                if (((TaiKhoanDTO)hang.DataBoundItem).MaTaiKhoan == cu.MaTaiKhoan)
+                {
+                    gridTaiKhoan.CurrentCell = hang.Cells[gridTaiKhoan.Columns.GetFirstColumn(DataGridViewElementStates.Visible).Index];
+                    textHoTen.Text = hoTen;
+                    textLienHe.Text = lienHe;
+                    comboVaiTro.SelectedItem = vaiTro;
+                }
+            }
+        }
+        private void timerCapNhat_Tick(object sender, EventArgs e)
+        {
             try
             {
-                gridTaiKhoan.DataSource = taiKhoanBLL.LayDanhSach();
+                if (!comboVaiTro.DroppedDown) VeDanhSach();
             }
-            catch (Exception loi)
+            catch (Exception)
             {
-                ThongBao.HienThiLoi(this, loi);
+                // Lần sau Timer thử lại, không hiện hộp thoại liên tục.
             }
         }
         private TaiKhoanDTO DangChon
@@ -117,10 +152,6 @@ namespace RestaurantManagement.GUI
             {
                 ThongBao.HienThiLoi(this, loi);
             }
-        }
-        private void buttonTaiLai_Click(object sender, EventArgs e)
-        {
-            TaiLai();
         }
     }
 }

@@ -16,10 +16,22 @@ namespace RestaurantManagement.GUI
         private Button buttonLuu;
         private Button buttonKhoa;
         private Button buttonDatLai;
-        private Button buttonTaiLai;
         private DataGridView gridTaiKhoan;
+        private System.ComponentModel.IContainer components = null;
+        private System.Windows.Forms.Timer timerCapNhat;
+
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing && components != null) components.Dispose();
+            base.Dispose(disposing);
+        }
+
         private void InitializeComponent()
         {
+            this.components = new System.ComponentModel.Container();
+            this.timerCapNhat = new System.Windows.Forms.Timer(this.components);
+            this.timerCapNhat.Interval = 5000;
+            this.timerCapNhat.Tick += new System.EventHandler(this.timerCapNhat_Tick);
             this.SuspendLayout();
             this.labelTen = new Label();
             this.labelTen.Name = "labelTen";
@@ -101,14 +113,6 @@ namespace RestaurantManagement.GUI
             this.buttonDatLai.UseVisualStyleBackColor = true;
             this.buttonDatLai.Click += new System.EventHandler(this.buttonDatLai_Click);
             this.Controls.Add(this.buttonDatLai);
-            this.buttonTaiLai = new Button();
-            this.buttonTaiLai.Name = "buttonTaiLai";
-            this.buttonTaiLai.Location = new Point(680, 92);
-            this.buttonTaiLai.Size = new Size(100, 32);
-            this.buttonTaiLai.Text = "Tải lại";
-            this.buttonTaiLai.UseVisualStyleBackColor = true;
-            this.buttonTaiLai.Click += new System.EventHandler(this.buttonTaiLai_Click);
-            this.Controls.Add(this.buttonTaiLai);
             this.gridTaiKhoan = new DataGridView();
             this.gridTaiKhoan.Name = "gridTaiKhoan";
             this.gridTaiKhoan.Location = new Point(12, 170);

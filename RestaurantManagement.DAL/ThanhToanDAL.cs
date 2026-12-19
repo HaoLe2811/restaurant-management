@@ -93,10 +93,10 @@ FROM dbo.HoaDon h JOIN dbo.TaiKhoan a ON a.MaTaiKhoan=h.MaThuNgan JOIN dbo.DonGo
         private HoaDonDTO DocDon(SqlConnection c, SqlTransaction t,int maDon)
         {
             HoaDonDTO h=null;
-            using(var cmd=Lenh(c,t,@"SELECT b.TenBan,CASE WHEN p.TrangThai=N'Đã nhận bàn' THEN p.TienCocDaThu ELSE 0 END
-FROM dbo.DonGoiMon d WITH (UPDLOCK,HOLDLOCK) JOIN dbo.BanAn b ON b.MaBan=d.MaBan LEFT JOIN dbo.PhieuDatBan p ON p.MaPhieu=d.MaPhieu
+            using(var cmd=Lenh(c,t,@"SELECT b.TenBan
+FROM dbo.DonGoiMon d WITH (UPDLOCK,HOLDLOCK) JOIN dbo.BanAn b ON b.MaBan=d.MaBan
 WHERE d.MaDon=@don AND d.ThoiDiemDong IS NULL AND b.TrangThai=N'Đang phục vụ'",P("@don",maDon)))
-            using(var r=cmd.ExecuteReader()) if(r.Read()) h=new HoaDonDTO{MaDon=maDon,TenBan=r.GetString(0),TienCoc=r.GetDecimal(1),TrangThai="Chưa thanh toán"};
+            using(var r=cmd.ExecuteReader()) if(r.Read()) h=new HoaDonDTO{MaDon=maDon,TenBan=r.GetString(0),TrangThai="Chưa thanh toán"};
             if(h==null) throw new InvalidOperationException("Đơn không còn mở hoặc bàn không đang phục vụ.");
             h.DanhSachMon=LayMon(c,t,maDon);
             foreach(var m in h.DanhSachMon) h.TongTien+=m.ThanhTien;
@@ -106,8 +106,8 @@ WHERE d.MaDon=@don AND d.ThoiDiemDong IS NULL AND b.TrangThai=N'Đang phục v�
         {
             if(h.DanhSachMon.Count==0) throw new InvalidOperationException("Đơn chưa có món.");
             foreach(var m in h.DanhSachMon)
-                if(m.TrangThai!="Đã phục vụ" && m.TrangThai!="Đã hủy" && m.TrangThai!="Bị từ chối")
-                    throw new InvalidOperationException("Còn món chưa xử lý xong. Vui lòng liên hệ phục vụ/bếp.");
+                if(m.BepChuaXong)
+                    throw new InvalidOperationException("Còn món bếp chưa làm xong.");
         }
         private GiaoDichThanhToanDTO LayGiaoDichMo(SqlConnection c,SqlTransaction t,int maHoaDon)
         {
@@ -144,7 +144,7 @@ WHERE d.MaDon=@don AND d.ThoiDiemDong IS NULL AND b.TrangThai=N'Đang phục v�
             var cu=LayHoaDon(c,t,hienThi.MaDon);
             if(cu==null || cu.MaHoaDon!=hienThi.MaHoaDon || cu.TrangThai!="Chưa thanh toán") throw new InvalidOperationException("Hóa đơn không còn hợp lệ. Hãy tải lại.");
             if(h.TongTien!=hienThi.TongTien || h.TienCoc!=hienThi.TienCoc || cu.TongTien!=h.TongTien || cu.TienCoc!=h.TienCoc)
-                throw new InvalidOperationException("Tiền món hoặc tiền cọc đã thay đổi. Hãy tải lại hóa đơn.");
+                throw new InvalidOperationException("Tiền món đã thay đổi. Hãy tải lại hóa đơn.");
             return cu;
         }
         private void DongDon(SqlConnection c,SqlTransaction t,HoaDonDTO h,int nv,decimal tien,string phuongThuc)
@@ -157,13 +157,12 @@ WHERE d.MaDon=@don AND d.ThoiDiemDong IS NULL AND b.TrangThai=N'Đang phục v�
             n=Ghi(c,t,"UPDATE dbo.BanAn SET TrangThai=N'Chờ dọn' WHERE MaBan=(SELECT MaBan FROM dbo.DonGoiMon WHERE MaDon=@don) AND TrangThai=N'Đang phục vụ'",P("@don",h.MaDon));
             if(n!=1) throw new InvalidOperationException("Trạng thái bàn đã thay đổi.");
         }
-        public int ThanhToanTienMat(HoaDonDTO h,int nv,decimal tien,bool daTraCoc)
+        public int ThanhToanTienMat(HoaDonDTO h,int nv,decimal tien)
         {
             return GiaoDich((c,t)=>{
                 var cu=KiemTraLai(c,t,h);
                 if(LayGiaoDichMo(c,t,cu.MaHoaDon)!=null) throw new InvalidOperationException("Còn giao dịch ví. Kiểm tra kết quả trước khi đổi phương thức.");
-                if(cu.CocDu>0 && !daTraCoc) throw new InvalidOperationException("Cần xác nhận đã trả lại tiền cọc dư.");
-                DongDon(c,t,cu,nv,tien,cu.CanThu==0 && cu.TienCoc>0?"Tiền cọc":"Tiền mặt");return cu.MaHoaDon;
+                DongDon(c,t,cu,nv,tien,"Tiền mặt");return cu.MaHoaDon;
             });
         }
         public GiaoDichThanhToanDTO TaoGiaoDich(HoaDonDTO h)

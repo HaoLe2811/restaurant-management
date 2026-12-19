@@ -26,19 +26,6 @@ namespace RestaurantManagement.DAL
                     d.MaDon, c.ThoiDiemGuiBep, c.MaChiTiet");
         }
 
-        // Món bếp đã làm xong mà phục vụ chưa mang ra.
-        public List<MonBepDTO> LayMonSanSang()
-        {
-            return Doc(@"SELECT c.MaChiTiet, c.ThoiDiemGuiBep, b.TenBan,
-                    m.TenMon, c.SoLuong, c.GhiChu, c.TrangThaiMon, d.MaDon, b.MaBan, c.ChoTraDon
-                FROM dbo.ChiTietDon c
-                JOIN dbo.DonGoiMon d ON d.MaDon = c.MaDon
-                JOIN dbo.BanAn b ON b.MaBan = d.MaBan
-                JOIN dbo.MonAn m ON m.MaMon = c.MaMon
-                WHERE d.ThoiDiemDong IS NULL AND c.TrangThaiMon = N'Sẵn sàng phục vụ'
-                ORDER BY c.ThoiDiemGuiBep, c.MaChiTiet");
-        }
-
         private List<MonBepDTO> Doc(string sql)
         {
             List<MonBepDTO> danhSach = new List<MonBepDTO>();

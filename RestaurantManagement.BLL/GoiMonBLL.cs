@@ -25,21 +25,40 @@ namespace RestaurantManagement.BLL
                 throw new UnauthorizedAccessException("Vui lòng đăng nhập.");
             phien.KiemTra("Phục vụ", "Thu ngân", "Quản lý");
         }
-        // Đọc tất cả bàn rồi chọn các bàn đang phục vụ bằng vòng lặp.
-        public List<BanAnDTO> LayBan()
+        // Màn hình gọi món hiện tất cả bàn theo khu vực.
+        public List<BanAnDTO> LayTatCaBan()
         {
             QuyenDoc();
-            BanAnDAL banAnDAL = new BanAnDAL();
-            List<BanAnDTO> tatCaBan = banAnDAL.LayDanhSachBan();
-            List<BanAnDTO> banDangPhucVu = new List<BanAnDTO>();
-            foreach (BanAnDTO ban in tatCaBan)
+            return new BanAnDAL().LayDanhSachBan();
+        }
+        // Database không đổi trạng thái bàn lúc khách đặt, nên phải xét các phiếu đặt:
+        // bàn đang trống mà có phiếu còn hiệu lực thì hiện là Đã đặt.
+        // Trả về giờ hẹn sớm nhất của từng bàn.
+        public Dictionary<int, DateTime> DanhDauBanDaDat(List<BanAnDTO> danhSach)
+        {
+            QuyenDoc();
+            var gioDat = new Dictionary<int, DateTime>();
+            foreach (PhieuDatBanDTO phieu in new DatBanDAL().LayDanhSach())
             {
-                if (ban.TrangThai == "Đang phục vụ")
-                {
-                    banDangPhucVu.Add(ban);
-                }
+                if (!PhieuConHieuLuc(phieu)) continue;
+                int maBan = phieu.MaBan.Value;
+                if (!gioDat.ContainsKey(maBan) || phieu.GioHen < gioDat[maBan])
+                    gioDat[maBan] = phieu.GioHen;
             }
-            return banDangPhucVu;
+            foreach (BanAnDTO ban in danhSach)
+            {
+                if (ban.TrangThai == "Sẵn sàng" && gioDat.ContainsKey(ban.MaBan))
+                    ban.TrangThai = "Đã đặt";
+            }
+            return gioDat;
+        }
+        private bool PhieuConHieuLuc(PhieuDatBanDTO phieu)
+        {
+            DateTime bayGio = DateTime.Now;
+            bool daGiuBan = phieu.TrangThai == "Đã đặt" && phieu.MaBan.HasValue;
+            bool chuaTreQua15Phut = phieu.GioHen >= bayGio.AddMinutes(-15);
+            bool homNayHoacSapToi = phieu.GioHen.Date == bayGio.Date || phieu.GioHen < bayGio.AddHours(2);
+            return daGiuBan && chuaTreQua15Phut && homNayHoacSapToi;
         }
         public List<BanAnDTO> LayBanDeMoDon()
         {

@@ -71,6 +71,17 @@ internal static class GoiMonTests
             biChanXacNhanLai = true;
         }
         Dung(biChanXacNhanLai, "Chặn xác nhận lại phiếu từ màn hình chưa tải lại");
+        Chan(() => datBan.DanhDauKhongDen(daXacNhan), "Chưa đến giờ hẹn thì không đánh dấu Không đến");
+        datBan.HuyPhieu(daXacNhan);
+        var daHuy = datBan.LayDanhSach().Single(p => p.MaPhieu == phieuOnline);
+        Dung(daHuy.TrangThai == "Đã hủy", "Hủy được phiếu đã đặt");
+        Chan(() => datBan.HuyPhieu(daHuy), "Phiếu đã hủy không hủy lại");
+        Sql("UPDATE dbo.PhieuDatBan SET TrangThai=N'Đã đặt', GioHen=DATEADD(hour,-1,SYSDATETIME()) WHERE MaPhieu=@ma", phieuOnline);
+        Sql("UPDATE dbo.BanAn SET TrangThai=N'Đã đặt' WHERE MaBan=@ma", ban);
+        datBan.DanhDauKhongDen(datBan.LayDanhSach().Single(p => p.MaPhieu == phieuOnline));
+        Dung(datBan.LayDanhSach().Single(p => p.MaPhieu == phieuOnline).TrangThai == "Không đến", "Đánh dấu khách không đến");
+        Dung((string)Sql("SELECT TrangThai FROM dbo.BanAn WHERE MaBan=@ma", ban) == "Sẵn sàng",
+            "Khách không đến thì trả lại bàn");
         Sql("DELETE dbo.PhieuDatBan WHERE MaPhieu=@ma", phieuOnline);
         var mon = bll.LayMon().First(m => m.TenMon == "Cơm gà");
         Dung(bll.TimDonMo(ban) == null, "Xem bàn trống không tạo đơn");
@@ -160,23 +171,12 @@ internal static class GoiMonTests
             host.Show(); Application.DoEvents();
             Dung(((DataGridView)trang.Controls.Find("gridChiTiet", true)[0]).Rows.Count > 0,
                 "Chọn bàn hiện ngay các món đã gửi");
-            var them = (Button)trang.Controls.Find("buttonThem", true)[0];
-            Dung(them.Enabled, "Có đơn mở thì bật nút Thêm món");
-            using (var timer = new Timer { Interval = 100 })
-            {
-                timer.Tick += (sender, args) =>
-                {
-                    var popup = Application.OpenForms.OfType<NhapMonForm>().FirstOrDefault();
-                    if (popup == null) return;
-                    timer.Stop();
-                    ((ComboBox)popup.Controls.Find("comboMon", true)[0]).SelectedIndex = 0;
-                    ((Button)popup.Controls.Find("buttonLuu", true)[0]).PerformClick();
-                };
-                timer.Start();
-                them.PerformClick();
-            }
+            var nutMon = (Button)trang.Controls.Find("buttonMon" + mon.MaMon, true)[0];
+            nutMon.PerformClick();
+            nutMon.PerformClick();
+            Dung(nhap[don][0].SoLuong == 2, "Bấm món hai lần thì tăng số lượng");
             Dung(nhap[don].Count == 1 && nhap[don][0].TrangThaiMon == "Chưa gửi",
-                "Lưu hộp thoại thêm đúng một dòng món chưa gửi");
+                "Bấm món trên menu thêm đúng một dòng chưa gửi");
             using (var anh = new System.Drawing.Bitmap(host.Width, host.Height))
             { host.DrawToBitmap(anh, new System.Drawing.Rectangle(0, 0, host.Width, host.Height)); anh.Save("tests/order-preview.png"); }
             Dung(((Label)trang.Controls.Find("labelDon", true)[0]).Text.Contains("Đơn"), "Mở trang Gọi món, chọn bàn và tải chi tiết thực tế");

@@ -13,16 +13,33 @@ namespace RestaurantManagement.GUI
         private Button buttonLuu;
         private Button buttonNhanBan;
         private Button buttonXacNhanPhieu;
-        private Button buttonTaiPhieu;
+        private Button buttonHuyPhieu;
+        private Button buttonKhongDen;
         private DataGridView gridPhieu;
         private Label nhan0;
         private Label nhan1;
         private Label nhan2;
         private Label nhan3;
         private Label nhan4;
+        private Label labelTim;
+        private TextBox textTim;
+        private System.Windows.Forms.ComboBox comboLoc;
+
+        private System.ComponentModel.IContainer components = null;
+        private System.Windows.Forms.Timer timerCapNhat;
+
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing && components != null) components.Dispose();
+            base.Dispose(disposing);
+        }
 
         private void InitializeComponent()
         {
+            this.components = new System.ComponentModel.Container();
+            this.timerCapNhat = new System.Windows.Forms.Timer(this.components);
+            this.timerCapNhat.Interval = 5000;
+            this.timerCapNhat.Tick += new System.EventHandler(this.timerCapNhat_Tick);
             this.textTenKhach = new System.Windows.Forms.TextBox();
             this.textSoDienThoai = new System.Windows.Forms.TextBox();
             this.dateGioHen = new System.Windows.Forms.DateTimePicker();
@@ -31,7 +48,8 @@ namespace RestaurantManagement.GUI
             this.buttonLuu = new System.Windows.Forms.Button();
             this.buttonNhanBan = new Button();
             this.buttonXacNhanPhieu = new Button();
-            this.buttonTaiPhieu = new Button();
+            this.buttonHuyPhieu = new Button();
+            this.buttonKhongDen = new Button();
             this.gridPhieu = new System.Windows.Forms.DataGridView();
             this.nhan0 = new System.Windows.Forms.Label();
             this.nhan1 = new System.Windows.Forms.Label();
@@ -40,7 +58,20 @@ namespace RestaurantManagement.GUI
             this.nhan4 = new System.Windows.Forms.Label();
             ((System.ComponentModel.ISupportInitialize)(this.numericSoKhach)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.gridPhieu)).BeginInit();
+            this.labelTim = new Label();
+            this.textTim = new TextBox();
+            this.comboLoc = new System.Windows.Forms.ComboBox();
             this.SuspendLayout();
+            this.labelTim.Name = "labelTim";
+            this.labelTim.Location = new System.Drawing.Point(16, 242);
+            this.labelTim.Size = new System.Drawing.Size(132, 24);
+            this.labelTim.Text = "Tìm tên / SĐT";
+            this.textTim.Name = "textTim";
+            this.textTim.Enter += new System.EventHandler(this.OSo_Enter);
+            this.textTim.Location = new System.Drawing.Point(150, 239);
+            this.textTim.Size = new System.Drawing.Size(220, 26);
+            this.textTim.TabIndex = 6;
+            this.textTim.TextChanged += this.textTim_TextChanged;
             // 
             // textTenKhach
             // 
@@ -55,6 +86,7 @@ namespace RestaurantManagement.GUI
             this.textSoDienThoai.Location = new System.Drawing.Point(150, 59);
             this.textSoDienThoai.MaxLength = 25;
             this.textSoDienThoai.Name = "textSoDienThoai";
+            this.textSoDienThoai.Enter += new System.EventHandler(this.OSo_Enter);
             this.textSoDienThoai.Size = new System.Drawing.Size(220, 26);
             this.textSoDienThoai.TabIndex = 1;
             // 
@@ -81,6 +113,7 @@ namespace RestaurantManagement.GUI
             0,
             0});
             this.numericSoKhach.Name = "numericSoKhach";
+            this.numericSoKhach.Enter += new System.EventHandler(this.OSo_Enter);
             this.numericSoKhach.Size = new System.Drawing.Size(220, 26);
             this.numericSoKhach.TabIndex = 3;
             this.numericSoKhach.Value = new decimal(new int[] {
@@ -126,14 +159,14 @@ namespace RestaurantManagement.GUI
                 new DataGridViewTextBoxColumn { DataPropertyName = "TenBan", HeaderText = "Bàn", FillWeight = 75 },
                 new DataGridViewTextBoxColumn { DataPropertyName = "TrangThai", HeaderText = "Trạng thái" }
             });
-            this.gridPhieu.Location = new System.Drawing.Point(16, 239);
+            this.gridPhieu.Location = new System.Drawing.Point(16, 275);
             this.gridPhieu.Name = "gridPhieu";
             this.gridPhieu.ReadOnly = true;
             this.gridPhieu.MultiSelect = false;
             this.gridPhieu.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             this.gridPhieu.RowHeadersVisible = false;
             this.gridPhieu.RowHeadersWidth = 62;
-            this.gridPhieu.Size = new System.Drawing.Size(648, 205);
+            this.gridPhieu.Size = new System.Drawing.Size(648, 169);
             this.gridPhieu.TabIndex = 6;
             this.gridPhieu.CurrentCellChanged += this.gridPhieu_CurrentCellChanged;
             // 
@@ -192,22 +225,39 @@ namespace RestaurantManagement.GUI
             this.buttonNhanBan.Size = new System.Drawing.Size(120, 30);
             this.buttonNhanBan.Enabled = false;
             this.buttonNhanBan.Click += this.buttonNhanBan_Click;
-            this.buttonTaiPhieu.Name = "buttonTaiPhieu";
-            this.buttonTaiPhieu.Text = "Tải lại phiếu";
-            this.buttonTaiPhieu.Location = new System.Drawing.Point(544, 199);
-            this.buttonTaiPhieu.Size = new System.Drawing.Size(120, 30);
-            this.buttonTaiPhieu.Click += this.buttonTaiPhieu_Click;
             this.Controls.Add(this.buttonLuu);
             this.buttonXacNhanPhieu.Name = "buttonXacNhanPhieu";
             this.buttonXacNhanPhieu.Text = "Xác nhận phiếu";
             this.buttonXacNhanPhieu.Location = new Point(414, 199);
-            this.buttonXacNhanPhieu.Size = new Size(125, 30);
+            this.buttonXacNhanPhieu.Size = new Size(160, 30);
             this.buttonXacNhanPhieu.Enabled = false;
             this.buttonXacNhanPhieu.Click += this.buttonXacNhanPhieu_Click;
             this.Controls.Add(this.buttonXacNhanPhieu);
             this.Controls.Add(this.buttonNhanBan);
-            this.Controls.Add(this.buttonTaiPhieu);
+            this.buttonHuyPhieu.Name = "buttonHuyPhieu";
+            this.buttonHuyPhieu.Text = "Hủy phiếu";
+            this.buttonHuyPhieu.Location = new Point(414, 129);
+            this.buttonHuyPhieu.Size = new Size(160, 30);
+            this.buttonHuyPhieu.Enabled = false;
+            this.buttonHuyPhieu.Click += this.buttonHuyPhieu_Click;
+            this.Controls.Add(this.buttonHuyPhieu);
+            this.buttonKhongDen.Name = "buttonKhongDen";
+            this.buttonKhongDen.Text = "Khách không đến";
+            this.buttonKhongDen.Location = new Point(414, 164);
+            this.buttonKhongDen.Size = new Size(160, 30);
+            this.buttonKhongDen.Enabled = false;
+            this.buttonKhongDen.Click += this.buttonKhongDen_Click;
+            this.Controls.Add(this.buttonKhongDen);
             this.Controls.Add(this.gridPhieu);
+            this.Controls.Add(this.labelTim);
+            this.Controls.Add(this.textTim);
+            this.comboLoc.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.comboLoc.Items.AddRange(new object[] { "Tất cả trạng thái", "Chờ xác nhận", "Đã đặt", "Đã nhận bàn", "Đã hủy", "Không đến" });
+            this.comboLoc.Location = new System.Drawing.Point(390, 239);
+            this.comboLoc.Name = "comboLoc";
+            this.comboLoc.Size = new System.Drawing.Size(184, 28);
+            this.comboLoc.SelectedIndexChanged += new System.EventHandler(this.comboLoc_SelectedIndexChanged);
+            this.Controls.Add(this.comboLoc);
             this.Controls.Add(this.nhan0);
             this.Controls.Add(this.nhan1);
             this.Controls.Add(this.nhan2);

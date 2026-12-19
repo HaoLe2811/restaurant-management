@@ -36,7 +36,7 @@
             //
             // timerCapNhat
             //
-            this.timerCapNhat.Interval = 3000;
+            this.timerCapNhat.Interval = 5000;
             this.timerCapNhat.Tick += new System.EventHandler(this.timerCapNhat_Tick);
             //
             // BepControl

@@ -97,6 +97,33 @@ namespace RestaurantManagement.DAL
             }
         }
 
+        // Đóng phiếu chưa nhận bàn: trangThaiMoi là "Đã hủy" hoặc "Không đến".
+        public void DongPhieu(int maPhieu, string trangThaiMoi)
+        {
+            using (var ketNoi = KetNoi.Tao())
+            {
+                ketNoi.Open();
+                using (var giaoDich = ketNoi.BeginTransaction())
+                using (var lenh = new SqlCommand(@"
+                    UPDATE dbo.PhieuDatBan SET TrangThai=@trangThai
+                    WHERE MaPhieu=@phieu AND TrangThai IN (N'Chờ xác nhận',N'Đã đặt');
+                    IF @@ROWCOUNT<>1
+                        THROW 51016, N'Phiếu đã được xử lý. Hãy tải lại danh sách.', 1;
+                    -- Trả bàn đã giữ nếu không còn phiếu nào khác đặt bàn đó.
+                    UPDATE b SET TrangThai=N'Sẵn sàng'
+                    FROM dbo.BanAn b JOIN dbo.PhieuDatBan p ON p.MaBan=b.MaBan
+                    WHERE p.MaPhieu=@phieu AND b.TrangThai=N'Đã đặt'
+                      AND NOT EXISTS (SELECT 1 FROM dbo.PhieuDatBan k
+                                      WHERE k.MaBan=b.MaBan AND k.TrangThai=N'Đã đặt');", ketNoi, giaoDich))
+                {
+                    lenh.Parameters.Add("@phieu", SqlDbType.Int).Value = maPhieu;
+                    lenh.Parameters.Add("@trangThai", SqlDbType.NVarChar, 20).Value = trangThaiMoi;
+                    lenh.ExecuteNonQuery();
+                    giaoDich.Commit();
+                }
+            }
+        }
+
         public void NhanBan(int maPhieu, int maBan)
         {
             using (var ketNoi = KetNoi.Tao())
