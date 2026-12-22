@@ -157,7 +157,6 @@
     <Compile Include="ThanhToanControl.Designer.cs">
       <DependentUpon>ThanhToanControl.cs</DependentUpon>
     </Compile>
-    <PackageReference Include="QRCoder" Version="1.4.3" />
   </ItemGroup>
   <ItemGroup>
     <Compile Include="BepControl.cs">

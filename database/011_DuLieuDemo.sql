@@ -25,7 +25,6 @@ GO
 INSERT dbo.MonAn (MaNhomMon, TenMon, GiaBan, TinhTrangBan)
 SELECT n.MaNhomMon, m.TenMon, m.GiaBan, m.TinhTrang
 FROM (VALUES
-    (N'Cơm gà', 55000, N'Đang bán'), (N'Trà đào', 30000, N'Đang bán'),
     (N'Canh chua', 45000, N'Đang bán'), (N'Bánh flan', 20000, N'Tạm hết')) m(TenMon, GiaBan, TinhTrang)
 JOIN dbo.NhomMon n ON n.TenNhom = N'Món nhà hàng'
 WHERE NOT EXISTS (SELECT 1 FROM dbo.MonAn x WHERE x.MaNhomMon = n.MaNhomMon AND x.TenMon = m.TenMon);

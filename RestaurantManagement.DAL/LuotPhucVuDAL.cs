@@ -20,7 +20,7 @@ namespace RestaurantManagement.DAL
                     AND h.ThoiDiemThanhToan >= @TuNgay AND h.ThoiDiemThanhToan < @DenNgay
                 WHERE (@MaKhuVuc IS NULL OR b.MaKhuVuc = @MaKhuVuc)
                 GROUP BY b.MaBan, b.TenBan, k.TenKhuVuc, b.SucChua
-                ORDER BY k.TenKhuVuc, b.TenBan";
+                ORDER BY SoLuot DESC, k.TenKhuVuc, b.TenBan";
             var ketQua = new List<LuotPhucVuDTO>();
             using (var conn = KetNoi.Tao())
             using (var cmd = new SqlCommand(sql, conn))

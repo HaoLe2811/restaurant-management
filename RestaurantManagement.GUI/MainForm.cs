@@ -111,7 +111,7 @@ namespace RestaurantManagement.GUI
 
             var trang = new MonBanChayControl(phien) { Dock = DockStyle.Fill };
             trang.QuayLai += buttonBaoCao_Click;
-            DoiTrang("Món bán chạy", trang);
+            DoiTrang("Món ăn bán chạy", trang);
         }
 
         private void MoBaoCaoDoanhThu(object sender, EventArgs e)
@@ -131,7 +131,7 @@ namespace RestaurantManagement.GUI
 
             var trang = new LuotPhucVuControl(phien) { Dock = DockStyle.Fill };
             trang.QuayLai += buttonBaoCao_Click;
-            DoiTrang("Lượt phục vụ theo bàn", trang);
+            DoiTrang("Tần suất sử dụng bàn", trang);
         }
 
         private void MoBaoCaoThuTienTheoThuNgan(object sender, EventArgs e)
@@ -141,7 +141,7 @@ namespace RestaurantManagement.GUI
 
             var trang = new ThuTienTheoThuNganControl(phien) { Dock = DockStyle.Fill };
             trang.QuayLai += buttonBaoCao_Click;
-            DoiTrang("Thu tiền theo thu ngân", trang);
+            DoiTrang("Doanh thu theo nhân viên", trang);
         }
 
         private void MoBaoCaoDatBan(object sender, EventArgs e)
@@ -149,7 +149,7 @@ namespace RestaurantManagement.GUI
             if (!CoQuyen("Quản lý")) return;
             var trang = new DatBanBaoCaoControl(phien) { Dock = DockStyle.Fill };
             trang.QuayLai += buttonBaoCao_Click;
-            DoiTrang("Tình hình đặt bàn", trang);
+            DoiTrang("Danh sách đặt bàn", trang);
         }
 
         private void buttonTaiKhoan_Click(object sender, EventArgs e)
