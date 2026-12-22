@@ -106,6 +106,7 @@ CREATE TABLE [dbo].[PhieuDatBan](
 	[SoKhach] [int] NOT NULL,
 	[TrangThai] [nvarchar](20) NOT NULL,
 	[TienCocDaThu] [decimal](18, 2) NOT NULL,
+	[GhiChu] [nvarchar](250) NOT NULL DEFAULT (N''),
 PRIMARY KEY CLUSTERED
 (
 	[MaPhieu] ASC

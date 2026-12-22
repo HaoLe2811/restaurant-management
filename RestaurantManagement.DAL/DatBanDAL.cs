@@ -14,9 +14,12 @@ namespace RestaurantManagement.DAL
             using (var ketNoi = KetNoi.Tao())
             using (var lenh = new SqlCommand(@"
                 SELECT p.MaPhieu, p.MaBan, p.TenKhach, p.SoDienThoai, p.GioHen,
-                       p.SoKhach, b.TenBan, p.TrangThai
+                       p.SoKhach, b.TenBan, p.TrangThai, p.GhiChu
                 FROM dbo.PhieuDatBan p LEFT JOIN dbo.BanAn b ON b.MaBan = p.MaBan
-                ORDER BY CASE WHEN p.TrangThai=N'Chờ xác nhận' THEN 0 ELSE 1 END, p.GioHen DESC, p.MaPhieu DESC", ketNoi))
+                -- Phiếu chờ xác nhận, rồi phiếu đã đặt (ai đến sớm đứng trước), cuối cùng là phiếu đã xong.
+                ORDER BY CASE p.TrangThai WHEN N'Chờ xác nhận' THEN 0 WHEN N'Đã đặt' THEN 1 ELSE 2 END,
+                         CASE WHEN p.TrangThai IN (N'Chờ xác nhận',N'Đã đặt') THEN p.GioHen END,
+                         p.GioHen DESC, p.MaPhieu DESC", ketNoi))
             {
                 ketNoi.Open();
                 using (var doc = lenh.ExecuteReader())
@@ -31,7 +34,8 @@ namespace RestaurantManagement.DAL
                             GioHen = doc.GetDateTime(4),
                             SoKhach = doc.GetInt32(5),
                             TenBan = doc.IsDBNull(6) ? "Chưa gán bàn" : doc.GetString(6),
-                            TrangThai = doc.GetString(7)
+                            TrangThai = doc.GetString(7),
+                            GhiChu = doc.GetString(8)
                         });
                 }
             }
@@ -52,14 +56,15 @@ namespace RestaurantManagement.DAL
                                WHERE MaBan=@ban AND TrangThai=N'Đã đặt'
                                  AND GioHen>DATEADD(hour,-2,@gio) AND GioHen<DATEADD(hour,2,@gio))
                         THROW 51011, N'Bàn đã có phiếu đặt trùng giờ.', 1;
-                    INSERT dbo.PhieuDatBan (MaBan,TenKhach,SoDienThoai,GioHen,SoKhach,TrangThai)
-                    VALUES (@ban,@ten,@dienThoai,@gio,@soKhach,N'Đã đặt');", ketNoi, giaoDich))
+                    INSERT dbo.PhieuDatBan (MaBan,TenKhach,SoDienThoai,GioHen,SoKhach,TrangThai,GhiChu)
+                    VALUES (@ban,@ten,@dienThoai,@gio,@soKhach,N'Đã đặt',@ghiChu);", ketNoi, giaoDich))
                 {
                     lenh.Parameters.Add("@ban", SqlDbType.Int).Value = phieu.MaBan.Value;
                     lenh.Parameters.Add("@ten", SqlDbType.NVarChar, 80).Value = phieu.TenKhach;
                     lenh.Parameters.Add("@dienThoai", SqlDbType.NVarChar, 25).Value = phieu.SoDienThoai;
                     lenh.Parameters.Add("@gio", SqlDbType.DateTime2).Value = phieu.GioHen;
                     lenh.Parameters.Add("@soKhach", SqlDbType.Int).Value = phieu.SoKhach;
+                    lenh.Parameters.Add("@ghiChu", SqlDbType.NVarChar, 250).Value = phieu.GhiChu;
                     lenh.ExecuteNonQuery();
                     giaoDich.Commit();
                 }
@@ -109,12 +114,10 @@ namespace RestaurantManagement.DAL
                     WHERE MaPhieu=@phieu AND TrangThai IN (N'Chờ xác nhận',N'Đã đặt');
                     IF @@ROWCOUNT<>1
                         THROW 51016, N'Phiếu đã được xử lý. Hãy tải lại danh sách.', 1;
-                    -- Trả bàn đã giữ nếu không còn phiếu nào khác đặt bàn đó.
-                    UPDATE b SET TrangThai=N'Sẵn sàng'
-                    FROM dbo.BanAn b JOIN dbo.PhieuDatBan p ON p.MaBan=b.MaBan
-                    WHERE p.MaPhieu=@phieu AND b.TrangThai=N'Đã đặt'
-                      AND NOT EXISTS (SELECT 1 FROM dbo.PhieuDatBan k
-                                      WHERE k.MaBan=b.MaBan AND k.TrangThai=N'Đã đặt');", ketNoi, giaoDich))
+                    -- Trả bàn đã giữ. Bàn chỉ giữ tiếp khi còn phiếu khác gần giờ hẹn.
+                    UPDATE b SET TrangThai=" + BanAnDAL.TrangThaiKhiTrong + @"
+                    FROM dbo.BanAn b JOIN dbo.PhieuDatBan daDong ON daDong.MaBan=b.MaBan
+                    WHERE daDong.MaPhieu=@phieu AND b.TrangThai=N'Đã đặt';", ketNoi, giaoDich))
                 {
                     lenh.Parameters.Add("@phieu", SqlDbType.Int).Value = maPhieu;
                     lenh.Parameters.Add("@trangThai", SqlDbType.NVarChar, 20).Value = trangThaiMoi;

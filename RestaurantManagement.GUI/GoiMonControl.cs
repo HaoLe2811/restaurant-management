@@ -149,6 +149,7 @@ namespace RestaurantManagement.GUI
             luotChuaGui = null;
             monDaGui = new List<ChiTietDonDTO>();
             duLieuDon = "";
+            textTimMon.Clear();
             TaiMenu();
             TaiDonCuaBan();
             panelChonBan.Visible = false;
@@ -157,8 +158,10 @@ namespace RestaurantManagement.GUI
 
         private void TaiMenu()
         {
-            List<MonAnDTO> danhSach = goiMonBLL.LayMon();
-            string duLieu = "";
+            // Món Tạm hết vẫn hiện để phục vụ báo khách, món Ngừng bán thì ẩn.
+            List<MonAnDTO> danhSach = goiMonBLL.LayMon().FindAll(mon =>
+                mon.TinhTrangBan != "Ngừng bán" && TimKiem.CoChua(mon.TenMon, textTimMon.Text.Trim()));
+            string duLieu = "tim " + textTimMon.Text.Trim() + ";";
             foreach (MonAnDTO mon in danhSach)
                 duLieu += mon.MaMon + "|" + mon.TenNhom + "|" + mon.TenMon + "|" + mon.GiaBan + "|" + mon.TinhTrangBan + "|" + mon.LaNuocUong + ";";
             if (duLieu == duLieuMenu) return;
@@ -169,13 +172,18 @@ namespace RestaurantManagement.GUI
             ThemKhungMenu(danhSach, true, "NƯỚC UỐNG");
         }
 
+        private void textTimMon_TextChanged(object sender, EventArgs e)
+        {
+            if (banDangChon != null) ThucHien(TaiMenu);
+        }
+
         private void ThemKhungMenu(List<MonAnDTO> danhSach, bool laNuocUong, string tieuDe)
         {
             FlowLayoutPanel khung = TaoKhung(flowMenu, tieuDe, 310, FlowDirection.TopDown);
             string tenNhom = "";
             foreach (MonAnDTO mon in danhSach)
             {
-                if (mon.LaNuocUong != laNuocUong || mon.TinhTrangBan != "Đang bán") continue;
+                if (mon.LaNuocUong != laNuocUong) continue;
                 if (mon.TenNhom != tenNhom)
                 {
                     tenNhom = mon.TenNhom;
@@ -191,6 +199,11 @@ namespace RestaurantManagement.GUI
                 nut.Name = "buttonMon" + mon.MaMon;
                 nut.Size = new Size(300, 38);
                 nut.Text = mon.TenMon + "  -  " + mon.GiaBan.ToString("N0") + " đ";
+                if (mon.TinhTrangBan == "Tạm hết")
+                {
+                    nut.Text += "  (tạm hết)";
+                    nut.Enabled = false;
+                }
                 nut.TextAlign = ContentAlignment.MiddleLeft;
                 nut.UseMnemonic = false;
                 nut.UseVisualStyleBackColor = true;

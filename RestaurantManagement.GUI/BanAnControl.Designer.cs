@@ -32,6 +32,7 @@
         private System.Windows.Forms.Button buttonSuaBan;
         private System.Windows.Forms.Button buttonXoaBan;
         private System.Windows.Forms.Button buttonDaDon;
+        private System.Windows.Forms.Button buttonTraBan;
         private System.Windows.Forms.DataGridView gridBanAn;
         private System.Windows.Forms.DataGridViewTextBoxColumn colKhuVuc;
         private System.Windows.Forms.DataGridViewTextBoxColumn colMaBan;
@@ -78,6 +79,7 @@
             this.buttonSuaBan = new System.Windows.Forms.Button();
             this.buttonXoaBan = new System.Windows.Forms.Button();
             this.buttonDaDon = new System.Windows.Forms.Button();
+            this.buttonTraBan = new System.Windows.Forms.Button();
             this.gridBanAn = new System.Windows.Forms.DataGridView();
             this.colKhuVuc = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colMaBan = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -228,6 +230,7 @@
             this.groupBanAn.Controls.Add(this.gridBanAn);
             this.groupBanAn.Controls.Add(this.buttonXoaBan);
             this.groupBanAn.Controls.Add(this.buttonDaDon);
+            this.groupBanAn.Controls.Add(this.buttonTraBan);
             this.groupBanAn.Controls.Add(this.buttonSuaBan);
             this.groupBanAn.Controls.Add(this.buttonThemBan);
             this.groupBanAn.Controls.Add(this.numericSucChua);
@@ -317,6 +320,14 @@
             this.buttonDaDon.Visible = false;
             this.buttonDaDon.UseVisualStyleBackColor = true;
             this.buttonDaDon.Click += this.buttonDaDon_Click;
+            this.buttonTraBan.Location = new System.Drawing.Point(422, 82);
+            this.buttonTraBan.Name = "buttonTraBan";
+            this.buttonTraBan.Size = new System.Drawing.Size(76, 26);
+            this.buttonTraBan.TabIndex = 12;
+            this.buttonTraBan.Text = "Trả bàn";
+            this.buttonTraBan.Visible = false;
+            this.buttonTraBan.UseVisualStyleBackColor = true;
+            this.buttonTraBan.Click += this.buttonTraBan_Click;
 
 
             this.gridBanAn.AllowUserToAddRows = false;

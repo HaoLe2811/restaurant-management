@@ -143,6 +143,7 @@ namespace RestaurantManagement.GUI
         {
             BanAnDTO ban = BanDangChon();
             buttonDaDon.Visible = coQuyenDonBan && ban?.TrangThai == "Chờ dọn";
+            buttonTraBan.Visible = coQuyenDonBan && ban?.TrangThai == "Đang phục vụ";
             if (ban == null) return;
             textTenBan.Text = ban.TenBan;
             numericSucChua.Value = ban.SucChua;
@@ -162,6 +163,20 @@ namespace RestaurantManagement.GUI
                     ? ban.TenBan + " đã dọn xong và được giữ cho phiếu đặt gần giờ."
                     : ban.TenBan + " đã dọn xong và sẵn sàng đón khách.";
                 MessageBox.Show(this, thongBao, "Quản lý bàn");
+            });
+        }
+
+        // Khách nhận bàn rồi về mà không gọi món.
+        private void buttonTraBan_Click(object sender, EventArgs e)
+        {
+            XuLy(() =>
+            {
+                var ban = BanDangChon();
+                if (ban == null) return;
+                if (MessageBox.Show(this, "Khách ở " + ban.TenBan + " đã về và không gọi món?", "Quản lý bàn",
+                    MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes) return;
+                banAnBLL.TraBan(ban.MaBan);
+                TaiLaiBang();
             });
         }
 

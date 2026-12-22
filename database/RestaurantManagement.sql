@@ -57,6 +57,9 @@ CREATE TABLE dbo.PhieuDatBan
         OR (TrangThai IN (N'Đã đặt', N'Đã nhận bàn') AND MaBan IS NOT NULL)
         OR TrangThai IN (N'Đã hủy', N'Không đến'))
 );
+-- Ghi chú của khách khi đặt bàn.
+IF COL_LENGTH(N'dbo.PhieuDatBan', N'GhiChu') IS NULL
+    ALTER TABLE dbo.PhieuDatBan ADD GhiChu nvarchar(250) NOT NULL DEFAULT N'';
 IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE object_id = OBJECT_ID(N'dbo.PhieuDatBan') AND name = N'IX_PhieuDatBan_Ban_GioHen')
 CREATE INDEX IX_PhieuDatBan_Ban_GioHen
     ON dbo.PhieuDatBan(MaBan, GioHen);

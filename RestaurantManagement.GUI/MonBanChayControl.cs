@@ -23,15 +23,15 @@ namespace RestaurantManagement.GUI
         public MonBanChayControl(PhienDangNhap phien) : this()
         {
             baoCaoBLL = new BaoCaoBLL(phien);
-            TaiNhomMon();
+            TaiNhomMon(phien);
         }
 
         // Đưa danh sách nhóm món lên ComboBox, thêm dòng "Tất cả" ở đầu.
-        private void TaiNhomMon()
+        private void TaiNhomMon(PhienDangNhap phien)
         {
             try
             {
-                List<NhomMonDTO> danhSach = new ThucDonBLL().LayDanhSachNhomMon();
+                List<NhomMonDTO> danhSach = new ThucDonBLL(phien).LayDanhSachNhomMon();
                 danhSach.Insert(0, new NhomMonDTO { MaNhomMon = 0, TenNhom = "Tất cả nhóm món" });
                 comboNhomMon.DataSource = danhSach;
             }

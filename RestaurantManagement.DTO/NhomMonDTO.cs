@@ -4,5 +4,6 @@
     {
         public int MaNhomMon { get; set; }
         public string TenNhom { get; set; }
+        public bool LaNuocUong { get; set; }
     }
 }

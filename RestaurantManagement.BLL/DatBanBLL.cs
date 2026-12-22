@@ -22,13 +22,15 @@ namespace RestaurantManagement.BLL
             return dal.LayDanhSach();
         }
 
-        public string DatBan(string tenKhach, string soDienThoai, DateTime gioHen, int soKhach, BanAnDTO ban)
+        public string DatBan(string tenKhach, string soDienThoai, DateTime gioHen, int soKhach, BanAnDTO ban, string ghiChu = "")
         {
             phien.KiemTra("Phục vụ", "Quản lý");
             if (string.IsNullOrWhiteSpace(tenKhach) || string.IsNullOrWhiteSpace(soDienThoai))
                 return "Vui lòng nhập tên khách và số điện thoại.";
             if (tenKhach.Trim().Length > 80 || soDienThoai.Trim().Length > 25)
                 return "Tên khách tối đa 80 ký tự và số điện thoại tối đa 25 ký tự.";
+            if (ghiChu.Trim().Length > 250)
+                return "Ghi chú tối đa 250 ký tự.";
             if (gioHen <= DateTime.Now)
                 return "Giờ hẹn phải sau thời điểm hiện tại.";
             if (ban == null || soKhach < 1 || soKhach > ban.SucChua)
@@ -40,7 +42,8 @@ namespace RestaurantManagement.BLL
                 TenKhach = tenKhach.Trim(),
                 SoDienThoai = soDienThoai.Trim(),
                 GioHen = gioHen,
-                SoKhach = soKhach
+                SoKhach = soKhach,
+                GhiChu = ghiChu.Trim()
             });
             return null;
         }
@@ -78,6 +81,8 @@ namespace RestaurantManagement.BLL
             phien.KiemTra("Phục vụ", "Quản lý");
             if (phieuDat == null || !phieuDat.MaBan.HasValue || phieuDat.TrangThai != "Đã đặt")
                 throw new InvalidOperationException("Hãy chọn một phiếu đang ở trạng thái Đã đặt.");
+            if (phieuDat.GioHen.Date != DateTime.Today)
+                throw new InvalidOperationException("Phiếu hẹn ngày " + phieuDat.GioHen.ToString("dd/MM/yyyy") + ". Chỉ nhận bàn trong ngày hẹn.");
             dal.NhanBan(phieuDat.MaPhieu, phieuDat.MaBan.Value);
         }
     }

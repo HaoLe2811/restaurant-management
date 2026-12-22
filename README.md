@@ -5,7 +5,7 @@ C# WinForms, .NET Framework 4.8, SQL Server. Mở `RestaurantManagement.sln` b�
 ## Chuẩn bị
 
 1. Chạy `database/RestaurantManagement.sql`, rồi `database/002_TaiKhoan.sql` trên SQL Server bằng SSMS. Script bổ sung có thể chạy lại, không xóa dữ liệu cũ.
-   Để có menu, bàn và phiếu đặt mẫu giống nhau giữa các máy, chạy tiếp theo đúng thứ tự: `ThanhToan.sql`, `008_PhieuDatBanOnline.sql`, `009_TenKhachDonGoiMon.sql`, `010_MenuVaBan.sql`, `011_DuLieuDemo.sql` (đều trong `database/`). Tài khoản không nằm trong script: mỗi máy tự tạo Quản lý ở lần mở đầu tiên.
+   Để có menu, bàn và phiếu đặt mẫu giống nhau giữa các máy, chạy tiếp theo đúng thứ tự: `ThanhToan.sql`, `008_PhieuDatBanOnline.sql`, `009_TenKhachDonGoiMon.sql`, `010_MenuVaBan.sql`, `011_DuLieuDemo.sql`, `012_GhiChuPhieuDat.sql` (đều trong `database/`). Máy đã có database từ trước chỉ cần chạy thêm `012_GhiChuPhieuDat.sql`. Tài khoản không nằm trong script: mỗi máy tự tạo Quản lý ở lần mở đầu tiên.
 2. Đặt biến môi trường `RESTAURANT_DB` theo máy, ví dụ `Data Source=localhost;Initial Catalog=RestaurantManagement;Integrated Security=True;TrustServerCertificate=True`. Mở lại Visual Studio sau khi đổi biến môi trường. Không đưa mật khẩu SQL vào source.
 3. Restore NuGet packages trong Visual Studio. BLL dùng BCrypt.Net-Next 4.0.3 (assembly net20, tương thích .NET Framework 4.8, không cần dependency phụ). Nếu dùng CLI: `nuget restore RestaurantManagement.sln`.
 4. Build Solution, đặt GUI làm startup project, chạy ứng dụng. Khi database chưa có tài khoản, chọn **Tạo quản lý đầu tiên** để nhập thông tin trong hộp thoại, sau đó đăng nhập bằng tên đăng nhập và mật khẩu. Không có mật khẩu mặc định trong source.

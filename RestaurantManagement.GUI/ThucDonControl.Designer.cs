@@ -14,6 +14,7 @@
         private System.Windows.Forms.GroupBox groupNhomMon;
         private System.Windows.Forms.Label labelTenNhom;
         private System.Windows.Forms.TextBox textTenNhom;
+        private System.Windows.Forms.CheckBox checkNuocUong;
         private System.Windows.Forms.Button buttonThemNhom;
         private System.Windows.Forms.Button buttonSuaNhom;
         private System.Windows.Forms.Button buttonXoaNhom;
@@ -61,6 +62,7 @@
             this.groupNhomMon = new System.Windows.Forms.GroupBox();
             this.labelTenNhom = new System.Windows.Forms.Label();
             this.textTenNhom = new System.Windows.Forms.TextBox();
+            this.checkNuocUong = new System.Windows.Forms.CheckBox();
             this.buttonThemNhom = new System.Windows.Forms.Button();
             this.buttonSuaNhom = new System.Windows.Forms.Button();
             this.buttonXoaNhom = new System.Windows.Forms.Button();
@@ -151,6 +153,7 @@
             this.groupNhomMon.Controls.Add(this.buttonXoaNhom);
             this.groupNhomMon.Controls.Add(this.buttonSuaNhom);
             this.groupNhomMon.Controls.Add(this.buttonThemNhom);
+            this.groupNhomMon.Controls.Add(this.checkNuocUong);
             this.groupNhomMon.Controls.Add(this.textTenNhom);
             this.groupNhomMon.Controls.Add(this.labelTenNhom);
             this.groupNhomMon.Location = new System.Drawing.Point(12, 74);
@@ -172,7 +175,15 @@
             this.textTenNhom.Size = new System.Drawing.Size(214, 20);
             this.textTenNhom.TabIndex = 1;
 
-            this.buttonThemNhom.Location = new System.Drawing.Point(12, 70);
+            this.checkNuocUong.AutoSize = true;
+            this.checkNuocUong.Location = new System.Drawing.Point(12, 68);
+            this.checkNuocUong.Name = "checkNuocUong";
+            this.checkNuocUong.Size = new System.Drawing.Size(130, 17);
+            this.checkNuocUong.TabIndex = 2;
+            this.checkNuocUong.Text = "Là nhóm nước uống";
+            this.checkNuocUong.UseVisualStyleBackColor = true;
+
+            this.buttonThemNhom.Location = new System.Drawing.Point(12, 90);
             this.buttonThemNhom.Name = "buttonThemNhom";
             this.buttonThemNhom.Size = new System.Drawing.Size(66, 26);
             this.buttonThemNhom.TabIndex = 2;
@@ -180,7 +191,7 @@
             this.buttonThemNhom.UseVisualStyleBackColor = true;
             this.buttonThemNhom.Click += new System.EventHandler(this.buttonThemNhom_Click);
 
-            this.buttonSuaNhom.Location = new System.Drawing.Point(86, 70);
+            this.buttonSuaNhom.Location = new System.Drawing.Point(86, 90);
             this.buttonSuaNhom.Name = "buttonSuaNhom";
             this.buttonSuaNhom.Size = new System.Drawing.Size(66, 26);
             this.buttonSuaNhom.TabIndex = 3;
@@ -188,7 +199,7 @@
             this.buttonSuaNhom.UseVisualStyleBackColor = true;
             this.buttonSuaNhom.Click += new System.EventHandler(this.buttonSuaNhom_Click);
 
-            this.buttonXoaNhom.Location = new System.Drawing.Point(160, 70);
+            this.buttonXoaNhom.Location = new System.Drawing.Point(160, 90);
             this.buttonXoaNhom.Name = "buttonXoaNhom";
             this.buttonXoaNhom.Size = new System.Drawing.Size(66, 26);
             this.buttonXoaNhom.TabIndex = 4;
@@ -203,13 +214,13 @@
             this.gridNhomMon.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.gridNhomMon.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.gridNhomMon.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] { this.colMaNhomMon, this.colTenNhom });
-            this.gridNhomMon.Location = new System.Drawing.Point(12, 118);
+            this.gridNhomMon.Location = new System.Drawing.Point(12, 124);
             this.gridNhomMon.RowHeadersVisible = false;
             this.gridNhomMon.MultiSelect = false;
             this.gridNhomMon.Name = "gridNhomMon";
             this.gridNhomMon.ReadOnly = true;
             this.gridNhomMon.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.gridNhomMon.Size = new System.Drawing.Size(214, 284);
+            this.gridNhomMon.Size = new System.Drawing.Size(214, 278);
             this.gridNhomMon.TabIndex = 5;
             this.gridNhomMon.SelectionChanged += new System.EventHandler(this.gridNhomMon_SelectionChanged);
 

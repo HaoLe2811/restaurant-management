@@ -18,7 +18,10 @@ namespace RestaurantManagement.BLL
         public List<BanAnDTO> LayDanhSachBan()
         {
             phien.KiemTra("Quản lý", "Phục vụ", "Thu ngân");
-            return dal.LayDanhSachBan();
+            var danhSach = dal.LayDanhSachBan();
+            // Bàn trống có khách hẹn thì hiện Đã đặt, giống màn hình Gọi món.
+            new GoiMonBLL(phien).DanhDauBanDaDat(danhSach);
+            return danhSach;
         }
 
         public List<KeyValuePair<int, string>> LayKhuVuc() { return dal.LayKhuVuc(); }
@@ -55,6 +58,12 @@ namespace RestaurantManagement.BLL
                 ?? throw new System.InvalidOperationException("Bàn không còn ở trạng thái Chờ dọn hoặc vẫn có đơn đang mở.");
         }
 
+        public string TraBan(int maBan)
+        {
+            phien.KiemTra("Phục vụ", "Quản lý");
+            return dal.TraBan(maBan)
+                ?? throw new System.InvalidOperationException("Bàn đang có đơn gọi món. Hãy thanh toán thay vì trả bàn.");
+        }
         public bool XoaBan(int maBan) {
             phien.KiemTra("Quản lý");
             return dal.XoaBan(maBan);
