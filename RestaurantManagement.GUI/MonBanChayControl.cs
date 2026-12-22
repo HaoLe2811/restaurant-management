@@ -62,7 +62,7 @@ namespace RestaurantManagement.GUI
                 List<MonBanChayDTO> duLieu = baoCaoBLL.LayMonBanChay(tuNgay, denNgay, maNhomMon);
 
                 // Chỉ file report, gán nguồn dữ liệu và tham số, sau đó hiển thị.
-                reportViewer1.LocalReport.ReportEmbeddedResource = "RestaurantManagement.GUI.MonBanChay.rdlc";
+                reportViewer1.LocalReport.ReportEmbeddedResource = "RestaurantManagement.GUI.ReportMonBanChay.rdlc";
                 reportViewer1.LocalReport.DataSources.Clear();
                 reportViewer1.LocalReport.DataSources.Add(new ReportDataSource("MonBanChay", duLieu));
                 reportViewer1.LocalReport.SetParameters(new ReportParameter("TuNgay", tuNgay.ToString("dd/MM/yyyy")));

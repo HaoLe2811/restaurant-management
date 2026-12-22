@@ -71,7 +71,7 @@ namespace RestaurantManagement.GUI
                 }
 
                 reportViewer1.ProcessingMode = ProcessingMode.Local;
-                reportViewer1.LocalReport.ReportEmbeddedResource = "RestaurantManagement.GUI.ThuTienTheoThuNgan.rdlc";
+                reportViewer1.LocalReport.ReportEmbeddedResource = "RestaurantManagement.GUI.ReportThuTienTheoThuNgan.rdlc";
                 reportViewer1.LocalReport.DataSources.Clear();
                 reportViewer1.LocalReport.DataSources.Add(new ReportDataSource("ThuTienTheoThuNgan", duLieu));
                 reportViewer1.LocalReport.SetParameters(new[]

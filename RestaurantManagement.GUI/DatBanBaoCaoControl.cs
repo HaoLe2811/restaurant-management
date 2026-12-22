@@ -57,7 +57,7 @@ namespace RestaurantManagement.GUI
             string k = Convert.ToString(khu.SelectedItem), t = Convert.ToString(trangThai.SelectedItem), q = tim.Text.Trim();
             var loc = duLieu.Where(x => (k == "Tất cả khu vực" || x.TenKhuVuc == k) && (t == "Tất cả trạng thái" || x.TrangThai == t) && (q.Length == 0 || x.TenKhach.IndexOf(q, StringComparison.OrdinalIgnoreCase) >= 0 || x.SoDienThoai.Contains(q))).ToList();
             tong.Text = string.Format("Tổng: {0} phiếu | {1} khách | Hủy/không đến: {2}", loc.Count, loc.Sum(x => x.SoKhachDat), loc.Count(x => x.TrangThai == "Đã hủy" || x.TrangThai == "Không đến"));
-            viewer.ProcessingMode = ProcessingMode.Local; viewer.LocalReport.ReportEmbeddedResource = "RestaurantManagement.GUI.BaoCaoDatBan.rdlc"; viewer.LocalReport.DataSources.Clear();
+            viewer.ProcessingMode = ProcessingMode.Local; viewer.LocalReport.ReportEmbeddedResource = "RestaurantManagement.GUI.ReportDatBan.rdlc"; viewer.LocalReport.DataSources.Clear();
             viewer.LocalReport.SetParameters(new ReportParameter("KhoangNgay", tu.Value.ToString("dd/MM/yyyy") + " - " + den.Value.ToString("dd/MM/yyyy")));
             viewer.LocalReport.DataSources.Add(new ReportDataSource("BaoCaoDatBan", loc)); viewer.RefreshReport();
         }

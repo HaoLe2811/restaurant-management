@@ -43,7 +43,7 @@ namespace RestaurantManagement.GUI
             {
                 var duLieu = baoCaoBLL.LayDoanhThuTheoNgay(tuNgay, denNgay);
                 reportViewer1.ProcessingMode = ProcessingMode.Local;
-                reportViewer1.LocalReport.ReportEmbeddedResource = "RestaurantManagement.GUI.DoanhThuTheoNgay.rdlc";
+                reportViewer1.LocalReport.ReportEmbeddedResource = "RestaurantManagement.GUI.ReportDoanhThuTheoNgay.rdlc";
                 reportViewer1.LocalReport.DataSources.Clear();
                 reportViewer1.LocalReport.DataSources.Add(new ReportDataSource("DoanhThuTheoNgay", duLieu));
                 reportViewer1.RefreshReport();

@@ -222,7 +222,7 @@
   <ItemGroup>
     <PackageReference Include="Microsoft.ReportingServices.ReportViewerControl.Winforms" Version="150.1358.0" GeneratePathProperty="true" />
     <PackageReference Include="Microsoft.SqlServer.Types" Version="14.0.314.76" />
-    <EmbeddedResource Include="DoanhThuTheoNgay.rdlc" />
+    <EmbeddedResource Include="ReportDoanhThuTheoNgay.rdlc" />
     <EmbeddedResource Include="ReportLuotPhucVuTheoBan.rdlc" />
     <None Include="DataSetLuotPhucVu.xsd" />
     <Compile Include="LuotPhucVuControl.cs">
@@ -231,9 +231,9 @@
     <Compile Include="LuotPhucVuControl.Designer.cs">
       <DependentUpon>LuotPhucVuControl.cs</DependentUpon>
     </Compile>
-    <EmbeddedResource Include="ThuTienTheoThuNgan.rdlc" />
-    <EmbeddedResource Include="MonBanChay.rdlc" />
-    <EmbeddedResource Include="BaoCaoDatBan.rdlc" />
+    <EmbeddedResource Include="ReportThuTienTheoThuNgan.rdlc" />
+    <EmbeddedResource Include="ReportMonBanChay.rdlc" />
+    <EmbeddedResource Include="ReportDatBan.rdlc" />
     <None Include="DataSetMonBanChay.xsd" />
     <Compile Include="MonBanChayControl.cs">
       <SubType>UserControl</SubType>
