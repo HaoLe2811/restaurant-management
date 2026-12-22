@@ -147,9 +147,9 @@ internal static class GoiMonTests
         Sql("UPDATE dbo.MonAn SET TinhTrangBan=N'Đang bán' WHERE MaMon=@ma", mon.MaMon);
         bll.GuiBep(don, new[] { Dong(mon.MaMon, 2) });
         var ct = bll.LayChiTiet(don).Single();
-        Dung(ct.DonGiaLucGoi == mon.GiaBan && ct.SoLuong == 2 && ct.TrangThaiMon == "Đã gửi bếp", "Lưu đúng số lượng, trạng thái và giá SQL thay vì giá từ GUI");
+        Dung(ct.DonGiaLucGoi == mon.GiaBan && ct.SoLuong == 2 && ct.TrangThaiMon == "Đang chế biến", "Lưu đúng số lượng, trạng thái và giá SQL thay vì giá từ GUI");
         bll.SuaSoLuong(don, ct.MaChiTiet, 3);
-        Dung(bll.LayChiTiet(don).Single().SoLuong == 3, "Sửa số lượng khi chưa chế biến");
+        Dung(bll.LayChiTiet(don).Single().SoLuong == 3, "Sửa số lượng khi bếp chưa làm xong");
         Sql("UPDATE dbo.MonAn SET GiaBan=70000 WHERE MaMon=@ma", mon.MaMon);
         bll.GuiBep(don, new[] { Dong(mon.MaMon) });
         var ds = bll.LayChiTiet(don);
@@ -159,11 +159,12 @@ internal static class GoiMonTests
         Dung(bll.LayChiTiet(don)[1].TrangThaiMon == "Đã hủy", "Hủy giữ lại dòng lịch sử");
         Dung((int)Sql("SELECT COUNT(*) FROM dbo.ChiTietDon WHERE MaChiTiet=@ma AND ThoiDiemHuyHoacTuChoi IS NOT NULL", ctHuy) == 1, "Ghi thời điểm hủy phục vụ báo cáo");
         Dung(bll.TongTamTinh(bll.LayChiTiet(don)) == 3 * mon.GiaBan, "Tổng tạm tính loại món hủy");
-        Sql("UPDATE dbo.ChiTietDon SET TrangThaiMon=N'Đang chế biến' WHERE MaChiTiet=@ma", ct.MaChiTiet);
-        Chan(() => bll.SuaSoLuong(don, ct.MaChiTiet, 4), "Không sửa khi bếp đã bắt đầu");
-        Chan(() => bll.HuyMon(don, ct.MaChiTiet), "Không hủy khi bếp đã bắt đầu");
         Chan(() => bll.XacNhanPhucVu(don, ct.MaChiTiet), "Không xác nhận phục vụ khi chưa sẵn sàng");
-        Sql("UPDATE dbo.ChiTietDon SET TrangThaiMon=N'Sẵn sàng phục vụ' WHERE MaChiTiet=@ma", ct.MaChiTiet);
+        var bepBLL = new BepBLL(admin);
+        Dung(bepBLL.HoanThanh(bepBLL.LayDanhSach().Single(m => m.MaChiTiet == ct.MaChiTiet)), "Bếp thấy món vừa gửi và xác nhận xong");
+        Dung(bll.LayChiTiet(don)[0].TrangThaiMon == "Sẵn sàng phục vụ", "Bếp làm xong thì món sang Sẵn sàng phục vụ");
+        Chan(() => bll.SuaSoLuong(don, ct.MaChiTiet, 4), "Không sửa khi bếp đã làm xong");
+        Chan(() => bll.HuyMon(don, ct.MaChiTiet), "Không hủy khi bếp đã làm xong");
         bll.XacNhanPhucVu(don, ct.MaChiTiet);
         Dung(bll.LayChiTiet(don)[0].TrangThaiMon == "Đã phục vụ", "Xác nhận món đã mang ra bàn");
         Chan(() => bll.XacNhanPhucVu(don, ct.MaChiTiet), "Không xác nhận phục vụ hai lần");
@@ -190,11 +191,11 @@ internal static class GoiMonTests
         // Giả lập hai thao tác cạnh tranh trên cùng dòng, cả hai đều phải có điều kiện trạng thái.
         bll.GuiBep(don, new[] { Dong(mon.MaMon) });
         int tranhChap = bll.LayChiTiet(don).Last().MaChiTiet;
-        var bep = Task.Run(() => Sql("UPDATE dbo.ChiTietDon SET TrangThaiMon=N'Đang chế biến' WHERE MaChiTiet=@ma AND TrangThaiMon=N'Đã gửi bếp'", tranhChap));
+        var bep = Task.Run(() => Sql("UPDATE dbo.ChiTietDon SET TrangThaiMon=N'Sẵn sàng phục vụ' WHERE MaChiTiet=@ma AND TrangThaiMon=N'Đang chế biến'", tranhChap));
         var huy = Task.Run(() => { try { bll.HuyMon(don, tranhChap); } catch (InvalidOperationException) { } });
         Task.WaitAll(bep, huy);
         string trangThai = bll.LayChiTiet(don).Last().TrangThaiMon;
-        Dung(trangThai == "Đang chế biến" || trangThai == "Đã hủy", "Bếp và hủy đồng thời không ghi đè trạng thái đã đổi");
+        Dung(trangThai == "Sẵn sàng phục vụ" || trangThai == "Đã hủy", "Bếp và hủy đồng thời không ghi đè trạng thái đã đổi");
         var nhap = new Dictionary<int, BindingList<ChiTietDonDTO>>();
         using (var trang = new GoiMonControl(phucVu, nhap, ban))
         using (var host = new Form())

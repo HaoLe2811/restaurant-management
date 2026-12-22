@@ -113,8 +113,8 @@ CREATE TABLE dbo.ChiTietDon
     SoLuong int NOT NULL CHECK (SoLuong > 0),
     DonGiaLucGoi decimal(18,2) NOT NULL CHECK (DonGiaLucGoi >= 0),
     GhiChu nvarchar(250) NULL,
-    TrangThaiMon nvarchar(30) NOT NULL DEFAULT N'Đã gửi bếp'
-        CHECK (TrangThaiMon IN (N'Đã gửi bếp', N'Đang chế biến',
+    TrangThaiMon nvarchar(30) NOT NULL DEFAULT N'Đang chế biến'
+        CHECK (TrangThaiMon IN (N'Đang chế biến',
             N'Sẵn sàng phục vụ', N'Đã phục vụ', N'Đã hủy', N'Bị từ chối')),
     ThoiDiemGuiBep datetime2(0) NOT NULL DEFAULT SYSDATETIME(),
     ThoiDiemHuyHoacTuChoi datetime2(0) NULL,

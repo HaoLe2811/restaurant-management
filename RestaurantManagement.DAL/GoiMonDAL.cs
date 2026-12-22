@@ -194,8 +194,8 @@ namespace RestaurantManagement.DAL
                                 throw new InvalidOperationException("Một món vừa tạm hết hoặc ngừng bán. Hãy tải lại thực đơn và sửa lượt gọi.");
                             gia = (decimal)value;
                         }
-                        using (SqlCommand lenh = new SqlCommand(@"INSERT dbo.ChiTietDon(MaDon,MaMon,SoLuong,DonGiaLucGoi,GhiChu)
-                            VALUES(@don,@mon,@sl,@gia,@ghi)", ketNoi, giaoDich))
+                        using (SqlCommand lenh = new SqlCommand(@"INSERT dbo.ChiTietDon(MaDon,MaMon,SoLuong,DonGiaLucGoi,GhiChu,TrangThaiMon)
+                            VALUES(@don,@mon,@sl,@gia,@ghi,N'Đang chế biến')", ketNoi, giaoDich))
                         {
                             lenh.Parameters.Add("@don", SqlDbType.Int).Value = maDon;
                             lenh.Parameters.Add("@mon", SqlDbType.Int).Value = dong.MaMon;
@@ -219,7 +219,7 @@ namespace RestaurantManagement.DAL
             string cauLenh = @"UPDATE c SET SoLuong=@soLuong
                 FROM dbo.ChiTietDon c JOIN dbo.DonGoiMon d ON d.MaDon=c.MaDon
                 WHERE c.MaDon=@maDon AND c.MaChiTiet=@maChiTiet
-                AND d.ThoiDiemDong IS NULL AND c.TrangThaiMon=N'Đã gửi bếp'";
+                AND d.ThoiDiemDong IS NULL AND c.TrangThaiMon=N'Đang chế biến'";
             using (SqlConnection ketNoi = KetNoi.Tao())
             using (SqlCommand lenh = new SqlCommand(cauLenh, ketNoi))
             {
@@ -230,7 +230,7 @@ namespace RestaurantManagement.DAL
                 int soDong = lenh.ExecuteNonQuery();
                 if (soDong == 0)
                 {
-                    throw new InvalidOperationException("Không sửa được. Đơn đã đóng hoặc món không còn Đã gửi bếp.");
+                    throw new InvalidOperationException("Không sửa được. Đơn đã đóng hoặc món không còn Đang chế biến.");
                 }
             }
         }
@@ -240,7 +240,7 @@ namespace RestaurantManagement.DAL
             string cauLenh = @"UPDATE c SET TrangThaiMon=N'Đã hủy',ThoiDiemHuyHoacTuChoi=SYSDATETIME()
                 FROM dbo.ChiTietDon c JOIN dbo.DonGoiMon d ON d.MaDon=c.MaDon
                 WHERE c.MaDon=@maDon AND c.MaChiTiet=@maChiTiet
-                AND d.ThoiDiemDong IS NULL AND c.TrangThaiMon=N'Đã gửi bếp'";
+                AND d.ThoiDiemDong IS NULL AND c.TrangThaiMon=N'Đang chế biến'";
             using (SqlConnection ketNoi = KetNoi.Tao())
             using (SqlCommand lenh = new SqlCommand(cauLenh, ketNoi))
             {
@@ -250,7 +250,7 @@ namespace RestaurantManagement.DAL
                 int soDong = lenh.ExecuteNonQuery();
                 if (soDong == 0)
                 {
-                    throw new InvalidOperationException("Không hủy được. Đơn đã đóng hoặc món không còn Đã gửi bếp.");
+                    throw new InvalidOperationException("Không hủy được. Đơn đã đóng hoặc món không còn Đang chế biến.");
                 }
             }
         }

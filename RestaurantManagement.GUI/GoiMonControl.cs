@@ -317,9 +317,9 @@ namespace RestaurantManagement.GUI
             bool dangMo = donHienTai == null || !donHienTai.ThoiDiemDong.HasValue;
             ChiTietDonDTO mon = MonDangChon;
             bool suaDuoc = dangMo && mon != null &&
-                (mon.TrangThaiMon == "Chưa gửi" || mon.TrangThaiMon == "Đã gửi bếp");
+                (mon.TrangThaiMon == "Chưa gửi" || mon.TrangThaiMon == "Đang chế biến");
             buttonSua.Enabled = buttonXoa.Enabled = suaDuoc;
-            buttonXoa.Text = mon != null && mon.TrangThaiMon == "Đã gửi bếp" ? "Hủy món" : "Xóa món";
+            buttonXoa.Text = mon != null && mon.TrangThaiMon == "Đang chế biến" ? "Hủy món" : "Xóa món";
             buttonGui.Enabled = dangMo && luotChuaGui != null && luotChuaGui.Count > 0;
             buttonPhucVu.Enabled = dangMo && mon != null && mon.TrangThaiMon == "Sẵn sàng phục vụ";
         }

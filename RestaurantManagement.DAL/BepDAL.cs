@@ -19,10 +19,10 @@ namespace RestaurantManagement.DAL
                 JOIN dbo.BanAn b ON b.MaBan = d.MaBan
                 JOIN dbo.MonAn m ON m.MaMon = c.MaMon
                 WHERE d.ThoiDiemDong IS NULL
-                    AND (c.TrangThaiMon IN (N'Đã gửi bếp', N'Đang chế biến') OR c.ChoTraDon = 1)
+                    AND (c.TrangThaiMon = N'Đang chế biến' OR c.ChoTraDon = 1)
                 ORDER BY (SELECT MIN(y.ThoiDiemGuiBep) FROM dbo.ChiTietDon y
                         WHERE y.MaDon = d.MaDon
-                            AND (y.TrangThaiMon IN (N'Đã gửi bếp', N'Đang chế biến') OR y.ChoTraDon = 1)),
+                            AND (y.TrangThaiMon = N'Đang chế biến' OR y.ChoTraDon = 1)),
                     d.MaDon, c.ThoiDiemGuiBep, c.MaChiTiet");
         }
 
@@ -62,7 +62,7 @@ namespace RestaurantManagement.DAL
                 FROM dbo.ChiTietDon c
                 JOIN dbo.DonGoiMon d WITH (UPDLOCK) ON d.MaDon = c.MaDon
                 WHERE c.MaChiTiet = @ma AND c.SoLuong = @soLuong
-                    AND d.ThoiDiemDong IS NULL AND c.TrangThaiMon IN (N'Đã gửi bếp', N'Đang chế biến')");
+                    AND d.ThoiDiemDong IS NULL AND c.TrangThaiMon = N'Đang chế biến'");
         }
 
         // Bếp bấm Xong đơn thì món rời khỏi phiếu.

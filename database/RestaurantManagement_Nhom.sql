@@ -305,7 +305,7 @@ GO
 ALTER TABLE [dbo].[DonGoiMon] ADD  DEFAULT (sysdatetime()) FOR [ThoiDiemMo]
 GO
 
-ALTER TABLE [dbo].[ChiTietDon] ADD  DEFAULT (N'Đã gửi bếp') FOR [TrangThaiMon]
+ALTER TABLE [dbo].[ChiTietDon] ADD  DEFAULT (N'Đang chế biến') FOR [TrangThaiMon]
 GO
 
 ALTER TABLE [dbo].[ChiTietDon] ADD  DEFAULT (sysdatetime()) FOR [ThoiDiemGuiBep]
@@ -416,7 +416,7 @@ GO
 ALTER TABLE [dbo].[ChiTietDon]  WITH CHECK ADD CHECK  (([SoLuong]>(0)))
 GO
 
-ALTER TABLE [dbo].[ChiTietDon]  WITH CHECK ADD CHECK  (([TrangThaiMon]=N'Bị từ chối' OR [TrangThaiMon]=N'Đã hủy' OR [TrangThaiMon]=N'Đã phục vụ' OR [TrangThaiMon]=N'Sẵn sàng phục vụ' OR [TrangThaiMon]=N'Đang chế biến' OR [TrangThaiMon]=N'Đã gửi bếp'))
+ALTER TABLE [dbo].[ChiTietDon]  WITH CHECK ADD CHECK  (([TrangThaiMon]=N'Bị từ chối' OR [TrangThaiMon]=N'Đã hủy' OR [TrangThaiMon]=N'Đã phục vụ' OR [TrangThaiMon]=N'Sẵn sàng phục vụ' OR [TrangThaiMon]=N'Đang chế biến'))
 GO
 
 ALTER TABLE [dbo].[HoaDon]  WITH CHECK ADD CHECK  (([TongTien]>=(0)))
