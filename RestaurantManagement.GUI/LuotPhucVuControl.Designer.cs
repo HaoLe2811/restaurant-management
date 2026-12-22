@@ -42,12 +42,12 @@
             this.dateDenNgay.Size = new System.Drawing.Size(137, 26);
             this.labelKhuVuc.Text = "Khu vực";
             this.labelKhuVuc.Name = "labelKhuVuc";
-            this.labelKhuVuc.Location = new System.Drawing.Point(288, 16);
+            this.labelKhuVuc.Location = new System.Drawing.Point(16, 58);
             this.labelKhuVuc.AutoSize = true;
             this.comboKhuVuc.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.comboKhuVuc.Name = "comboKhuVuc";
-            this.comboKhuVuc.Location = new System.Drawing.Point(288, 38);
-            this.comboKhuVuc.Size = new System.Drawing.Size(166, 26);
+            this.comboKhuVuc.Location = new System.Drawing.Point(100, 54);
+            this.comboKhuVuc.Size = new System.Drawing.Size(371, 28);
             this.buttonXemBaoCao.Text = "Xem báo cáo";
             this.buttonXemBaoCao.Name = "buttonXemBaoCao";
             this.buttonXemBaoCao.Location = new System.Drawing.Point(489, 15);
