@@ -147,7 +147,7 @@
               <TablixCell><CellContents>
                 <Textbox Name="NhanTong">
                   <CanGrow>true</CanGrow>
-                  <Paragraphs><Paragraph><TextRuns><TextRun><Value>Tổng cộng</Value><Style>
+                  <Paragraphs><Paragraph><TextRuns><TextRun><Value>Cộng ngày</Value><Style>
                     <FontFamily>Times New Roman</FontFamily><FontSize>11pt</FontSize><FontWeight>Bold</FontWeight>
                   </Style></TextRun></TextRuns><Style><TextAlign>Left</TextAlign></Style></Paragraph></Paragraphs>
                   <Style><Border><Color>Black</Color><Style>Solid</Style><Width>0.5pt</Width></Border>
@@ -180,6 +180,44 @@
               </CellContents></TablixCell>
             </TablixCells>
           </TablixRow>
+          <TablixRow>
+            <Height>0.78cm</Height><TablixCells>
+              <TablixCell><CellContents>
+                <Textbox Name="NhanTongKy">
+                  <CanGrow>true</CanGrow>
+                  <Paragraphs><Paragraph><TextRuns><TextRun><Value>Tổng cộng</Value><Style>
+                    <FontFamily>Times New Roman</FontFamily><FontSize>11pt</FontSize><FontWeight>Bold</FontWeight>
+                  </Style></TextRun></TextRuns><Style><TextAlign>Left</TextAlign></Style></Paragraph></Paragraphs>
+                  <Style><Border><Color>Black</Color><Style>Solid</Style><Width>0.5pt</Width></Border>
+                    <VerticalAlign>Middle</VerticalAlign><PaddingLeft>3pt</PaddingLeft><PaddingRight>3pt</PaddingRight>
+                  <PaddingTop>2pt</PaddingTop><PaddingBottom>2pt</PaddingBottom></Style>
+                </Textbox>
+              </CellContents></TablixCell>
+              <TablixCell><CellContents>
+                <Textbox Name="SoHoaDonKy">
+                  <CanGrow>true</CanGrow>
+                  <Paragraphs><Paragraph><TextRuns><TextRun><Value>=CountRows() &amp; " hóa đơn"</Value><Style>
+                    <FontFamily>Times New Roman</FontFamily><FontSize>11pt</FontSize><FontWeight>Bold</FontWeight>
+                  </Style></TextRun></TextRuns><Style><TextAlign>Left</TextAlign></Style></Paragraph></Paragraphs>
+                  <Style><Border><Color>Black</Color><Style>Solid</Style><Width>0.5pt</Width></Border>
+                    <VerticalAlign>Middle</VerticalAlign><PaddingLeft>3pt</PaddingLeft><PaddingRight>3pt</PaddingRight>
+                  <PaddingTop>2pt</PaddingTop><PaddingBottom>2pt</PaddingBottom></Style>
+                </Textbox><ColSpan>2</ColSpan>
+              </CellContents></TablixCell>
+              <TablixCell />
+              <TablixCell><CellContents>
+                <Textbox Name="TongTienKy">
+                  <CanGrow>true</CanGrow>
+                  <Paragraphs><Paragraph><TextRuns><TextRun><Value>=Format(Sum(Fields!TongTien.Value), "N0")</Value><Style>
+                    <FontFamily>Times New Roman</FontFamily><FontSize>11pt</FontSize><FontWeight>Bold</FontWeight>
+                  </Style></TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs>
+                  <Style><Border><Color>Black</Color><Style>Solid</Style><Width>0.5pt</Width></Border>
+                    <VerticalAlign>Middle</VerticalAlign><PaddingLeft>3pt</PaddingLeft><PaddingRight>3pt</PaddingRight>
+                  <PaddingTop>2pt</PaddingTop><PaddingBottom>2pt</PaddingBottom></Style>
+                </Textbox>
+              </CellContents></TablixCell>
+            </TablixCells>
+          </TablixRow>
           </TablixRows>
         </TablixBody>
         <TablixColumnHierarchy><TablixMembers><TablixMember /><TablixMember /><TablixMember /><TablixMember /></TablixMembers></TablixColumnHierarchy>
@@ -188,7 +226,7 @@
             <TablixMember>
               <Group Name="NhomNgay">
                 <GroupExpressions><GroupExpression>=Fields!Ngay.Value</GroupExpression></GroupExpressions>
-                <PageBreak><BreakLocation>Between</BreakLocation></PageBreak>
+                
               </Group>
               <SortExpressions><SortExpression><Value>=Fields!Ngay.Value</Value></SortExpression></SortExpressions>
               <TablixMembers>
@@ -198,6 +236,7 @@
                 <TablixMember><KeepWithGroup>Before</KeepWithGroup></TablixMember>
               </TablixMembers>
             </TablixMember>
+            <TablixMember><KeepWithGroup>Before</KeepWithGroup></TablixMember>
           </TablixMembers>
         </TablixRowHierarchy>
         <DataSetName>DoanhThuTheoNgay</DataSetName>

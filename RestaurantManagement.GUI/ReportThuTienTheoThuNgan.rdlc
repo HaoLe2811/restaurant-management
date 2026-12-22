@@ -23,22 +23,13 @@
   </ReportParameters>
   <Body>
     <ReportItems>
-      <Textbox Name="GhiChu">
-        <CanGrow>true</CanGrow>
-        <Paragraphs><Paragraph><TextRuns><TextRun>
-          <Value>Thực thu ròng là số tiền thu khi chốt hóa đơn.</Value>
-          <Style><FontFamily>Times New Roman</FontFamily><FontSize>11pt</FontSize><FontStyle>Italic</FontStyle></Style>
-        </TextRun></TextRuns></Paragraph></Paragraphs>
-        <Top>0in</Top><Left>0in</Left><Height>0.65cm</Height><Width>18cm</Width>
-      </Textbox>
       <Tablix Name="BangThuTien">
         <TablixBody>
           <TablixColumns>
-            <TablixColumn><Width>2.4cm</Width></TablixColumn>
-            <TablixColumn><Width>4.8cm</Width></TablixColumn>
-            <TablixColumn><Width>2.8cm</Width></TablixColumn>
-            <TablixColumn><Width>4cm</Width></TablixColumn>
-            <TablixColumn><Width>4cm</Width></TablixColumn>
+            <TablixColumn><Width>3cm</Width></TablixColumn>
+            <TablixColumn><Width>7cm</Width></TablixColumn>
+            <TablixColumn><Width>3cm</Width></TablixColumn>
+            <TablixColumn><Width>5cm</Width></TablixColumn>
           </TablixColumns>
           <TablixRows>
             <TablixRow>
@@ -69,7 +60,7 @@
               <TablixCell><CellContents>
                 <Textbox Name="CotSoHoaDon">
                   <CanGrow>true</CanGrow>
-                  <Paragraphs><Paragraph><TextRuns><TextRun><Value>Số hóa đơn đã thanh toán</Value><Style>
+                  <Paragraphs><Paragraph><TextRuns><TextRun><Value>Số hóa đơn</Value><Style>
                     <FontFamily>Times New Roman</FontFamily><FontSize>11pt</FontSize><FontWeight>Bold</FontWeight>
                   </Style></TextRun></TextRuns><Style><TextAlign>Center</TextAlign></Style></Paragraph></Paragraphs>
                   <Style><Border><Color>Black</Color><Style>Solid</Style><Width>0.5pt</Width></Border>
@@ -80,18 +71,7 @@
               <TablixCell><CellContents>
                 <Textbox Name="CotTongTienHoaDon">
                   <CanGrow>true</CanGrow>
-                  <Paragraphs><Paragraph><TextRuns><TextRun><Value>Tổng tiền hóa đơn (VNĐ)</Value><Style>
-                    <FontFamily>Times New Roman</FontFamily><FontSize>11pt</FontSize><FontWeight>Bold</FontWeight>
-                  </Style></TextRun></TextRuns><Style><TextAlign>Center</TextAlign></Style></Paragraph></Paragraphs>
-                  <Style><Border><Color>Black</Color><Style>Solid</Style><Width>0.5pt</Width></Border>
-                    <VerticalAlign>Middle</VerticalAlign><PaddingLeft>3pt</PaddingLeft><PaddingRight>3pt</PaddingRight>
-                  <PaddingTop>2pt</PaddingTop><PaddingBottom>2pt</PaddingBottom></Style>
-                </Textbox>
-              </CellContents></TablixCell>
-              <TablixCell><CellContents>
-                <Textbox Name="CotThucThu">
-                  <CanGrow>true</CanGrow>
-                  <Paragraphs><Paragraph><TextRuns><TextRun><Value>Thực thu ròng (VNĐ)</Value><Style>
+                  <Paragraphs><Paragraph><TextRuns><TextRun><Value>Số tiền đã thu (VNĐ)</Value><Style>
                     <FontFamily>Times New Roman</FontFamily><FontSize>11pt</FontSize><FontWeight>Bold</FontWeight>
                   </Style></TextRun></TextRuns><Style><TextAlign>Center</TextAlign></Style></Paragraph></Paragraphs>
                   <Style><Border><Color>Black</Color><Style>Solid</Style><Width>0.5pt</Width></Border>
@@ -148,17 +128,6 @@
                   <PaddingTop>2pt</PaddingTop><PaddingBottom>2pt</PaddingBottom></Style>
                 </Textbox>
               </CellContents></TablixCell>
-              <TablixCell><CellContents>
-                <Textbox Name="ThucThu">
-                  <CanGrow>true</CanGrow>
-                  <Paragraphs><Paragraph><TextRuns><TextRun><Value>=Fields!ThucThu.Value</Value><Style>
-                    <FontFamily>Times New Roman</FontFamily><FontSize>11pt</FontSize><Format>N0</Format>
-                  </Style></TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs>
-                  <Style><Border><Color>Black</Color><Style>Solid</Style><Width>0.5pt</Width></Border>
-                    <VerticalAlign>Middle</VerticalAlign><PaddingLeft>3pt</PaddingLeft><PaddingRight>3pt</PaddingRight>
-                  <PaddingTop>2pt</PaddingTop><PaddingBottom>2pt</PaddingBottom></Style>
-                </Textbox>
-              </CellContents></TablixCell>
               </TablixCells>
             </TablixRow>
             <TablixRow>
@@ -198,22 +167,11 @@
                   <PaddingTop>2pt</PaddingTop><PaddingBottom>2pt</PaddingBottom></Style>
                 </Textbox>
               </CellContents></TablixCell>
-              <TablixCell><CellContents>
-                <Textbox Name="TongThucThu">
-                  <CanGrow>true</CanGrow>
-                  <Paragraphs><Paragraph><TextRuns><TextRun><Value>=Sum(Fields!ThucThu.Value)</Value><Style>
-                    <FontFamily>Times New Roman</FontFamily><FontSize>11pt</FontSize><FontWeight>Bold</FontWeight><Format>N0</Format>
-                  </Style></TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs>
-                  <Style><Border><Color>Black</Color><Style>Solid</Style><Width>0.5pt</Width></Border>
-                    <VerticalAlign>Middle</VerticalAlign><PaddingLeft>3pt</PaddingLeft><PaddingRight>3pt</PaddingRight>
-                  <PaddingTop>2pt</PaddingTop><PaddingBottom>2pt</PaddingBottom></Style>
-                </Textbox>
-              </CellContents></TablixCell>
               </TablixCells>
             </TablixRow>
           </TablixRows>
         </TablixBody>
-        <TablixColumnHierarchy><TablixMembers><TablixMember /><TablixMember /><TablixMember /><TablixMember /><TablixMember /></TablixMembers></TablixColumnHierarchy>
+        <TablixColumnHierarchy><TablixMembers><TablixMember /><TablixMember /><TablixMember /><TablixMember /></TablixMembers></TablixColumnHierarchy>
         <TablixRowHierarchy>
           <TablixMembers>
             <TablixMember><KeepWithGroup>After</KeepWithGroup><RepeatOnNewPage>true</RepeatOnNewPage></TablixMember>
@@ -223,10 +181,10 @@
         </TablixRowHierarchy>
         <DataSetName>ThuTienTheoThuNgan</DataSetName>
         <NoRowsMessage>Không có dữ liệu phù hợp trong khoảng ngày đã chọn.</NoRowsMessage>
-        <Top>0.95cm</Top><Left>0cm</Left><Height>2.18cm</Height><Width>18cm</Width>
+        <Top>0cm</Top><Left>0cm</Left><Height>2.18cm</Height><Width>18cm</Width>
       </Tablix>
     </ReportItems>
-    <Height>3.13cm</Height>
+    <Height>2.18cm</Height>
   </Body>
   <Width>18cm</Width>
   <Page>

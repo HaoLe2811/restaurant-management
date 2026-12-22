@@ -24,9 +24,7 @@
                               <Value>STT</Value>
                               <Style><FontFamily>Times New Roman</FontFamily><FontSize>11pt</FontSize><FontWeight>Bold</FontWeight></Style>
                             </TextRun>
-                          </TextRuns>
-                          <Style />
-                        </Paragraph>
+                          </TextRuns><Style><TextAlign>Center</TextAlign></Style></Paragraph>
                       </Paragraphs>
                       <rd:DefaultName>Textbox2</rd:DefaultName>
                       <Style>
@@ -114,9 +112,7 @@
                               <Value>Sức chứa</Value>
                               <Style><FontFamily>Times New Roman</FontFamily><FontSize>11pt</FontSize><FontWeight>Bold</FontWeight></Style>
                             </TextRun>
-                          </TextRuns>
-                          <Style />
-                        </Paragraph>
+                          </TextRuns><Style><TextAlign>Center</TextAlign></Style></Paragraph>
                       </Paragraphs>
                       <rd:DefaultName>Textbox8</rd:DefaultName>
                       <Style>
@@ -179,9 +175,7 @@
                               <Value>=RowNumber(Nothing)</Value>
                               <Style><FontFamily>Times New Roman</FontFamily><FontSize>11pt</FontSize></Style>
                             </TextRun>
-                          </TextRuns>
-                          <Style />
-                        </Paragraph>
+                          </TextRuns><Style><TextAlign>Center</TextAlign></Style></Paragraph>
                       </Paragraphs>
                       <rd:DefaultName>MaSP</rd:DefaultName>
                       <Style>
@@ -269,9 +263,7 @@
                               <Value>=Fields!SucChua.Value</Value>
                               <Style><FontFamily>Times New Roman</FontFamily><FontSize>11pt</FontSize></Style>
                             </TextRun>
-                          </TextRuns>
-                          <Style />
-                        </Paragraph>
+                          </TextRuns><Style><TextAlign>Center</TextAlign></Style></Paragraph>
                       </Paragraphs>
                       <rd:DefaultName>MaLoai</rd:DefaultName>
                       <Style>

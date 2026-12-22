@@ -63,9 +63,6 @@ namespace RestaurantManagement.GUI
             //
             this.buttonXemBaoCao.Location = new System.Drawing.Point(489, 15);
             this.buttonXemBaoCao.Name = "buttonXemBaoCao";
-            this.buttonXemBaoCao.BackColor = System.Drawing.Color.FromArgb(188, 215, 250);
-            this.buttonXemBaoCao.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.buttonXemBaoCao.FlatAppearance.BorderColor = System.Drawing.Color.Silver;
             this.buttonXemBaoCao.Size = new System.Drawing.Size(134, 32);
             this.buttonXemBaoCao.TabIndex = 4;
             this.buttonXemBaoCao.Text = "Xem báo cáo";
@@ -75,9 +72,6 @@ namespace RestaurantManagement.GUI
             //
             this.buttonQuayLai.Location = new System.Drawing.Point(641, 15);
             this.buttonQuayLai.Name = "buttonQuayLai";
-            this.buttonQuayLai.BackColor = System.Drawing.Color.White;
-            this.buttonQuayLai.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.buttonQuayLai.FlatAppearance.BorderColor = System.Drawing.Color.Silver;
             this.buttonQuayLai.Size = new System.Drawing.Size(188, 32);
             this.buttonQuayLai.TabIndex = 5;
             this.buttonQuayLai.Text = "Danh sách báo cáo";
