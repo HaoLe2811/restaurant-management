@@ -5,75 +5,122 @@ namespace RestaurantManagement.GUI
 {
     partial class DanhSachBaoCaoControl
     {
+        private Label labelHuongDan;
         private Button buttonDoanhThu;
         private Button buttonMonBanChay;
         private Button buttonLuotPhucVu;
         private Button buttonDatBan;
         private Button buttonThuNgan;
-        private Label labelTienDo;
 
         private void InitializeComponent()
         {
-            this.SuspendLayout();
+            this.labelHuongDan = new Label();
             this.buttonDoanhThu = new Button();
-            this.buttonDoanhThu.Name = "buttonDoanhThu";
-            this.buttonDoanhThu.Location = new Point(16, 16);
-            this.buttonDoanhThu.Size = new Size(245, 43);
-            this.buttonDoanhThu.TabIndex = 0;
-            this.buttonDoanhThu.Text = "Doanh thu theo ngày";
-            this.buttonDoanhThu.UseVisualStyleBackColor = true;
-            this.buttonDoanhThu.Click += this.buttonDoanhThu_Click;
-            this.Controls.Add(this.buttonDoanhThu);
-
             this.buttonMonBanChay = new Button();
-            this.buttonMonBanChay.Name = "buttonMonBanChay";
-            this.buttonMonBanChay.Location = new Point(277, 16);
-            this.buttonMonBanChay.Size = new Size(245, 43);
-            this.buttonMonBanChay.TabIndex = 1;
-            this.buttonMonBanChay.Text = "Món bán chạy";
-            this.buttonMonBanChay.UseVisualStyleBackColor = true;
-            this.buttonMonBanChay.Click += this.buttonMonBanChay_Click;
-            this.Controls.Add(this.buttonMonBanChay);
-
             this.buttonLuotPhucVu = new Button();
-            this.buttonLuotPhucVu.Name = "buttonLuotPhucVu";
-            this.buttonLuotPhucVu.Location = new Point(16, 71);
-            this.buttonLuotPhucVu.Size = new Size(245, 43);
-            this.buttonLuotPhucVu.TabIndex = 2;
-            this.buttonLuotPhucVu.Text = "Lượt phục vụ theo bàn";
-            this.buttonLuotPhucVu.UseVisualStyleBackColor = true;
-            this.buttonLuotPhucVu.Click += this.buttonLuotPhucVu_Click;
-            this.Controls.Add(this.buttonLuotPhucVu);
-
             this.buttonDatBan = new Button();
-            this.buttonDatBan.Name = "buttonDatBan";
-            this.buttonDatBan.Location = new Point(277, 71);
-            this.buttonDatBan.Size = new Size(245, 43);
-            this.buttonDatBan.TabIndex = 3;
-            this.buttonDatBan.Text = "Tình hình đặt bàn";
-            this.buttonDatBan.UseVisualStyleBackColor = true;
-            this.buttonDatBan.Enabled = true;
-            this.buttonDatBan.Click += this.buttonDatBan_Click;
-            this.Controls.Add(this.buttonDatBan);
-
             this.buttonThuNgan = new Button();
+            this.SuspendLayout();
+            //
+            // labelHuongDan
+            //
+            this.labelHuongDan.ForeColor = Color.DimGray;
+            this.labelHuongDan.Location = new Point(34, 24);
+            this.labelHuongDan.Name = "labelHuongDan";
+            this.labelHuongDan.Size = new Size(864, 28);
+            this.labelHuongDan.Text = "Chọn báo cáo cần xem";
+            //
+            // buttonDoanhThu
+            //
+            this.buttonDoanhThu.BackColor = Color.FromArgb(225, 237, 253);
+            this.buttonDoanhThu.FlatAppearance.BorderColor = Color.Silver;
+            this.buttonDoanhThu.FlatStyle = FlatStyle.Flat;
+            this.buttonDoanhThu.Font = new Font("Segoe UI", 12F);
+            this.buttonDoanhThu.Location = new Point(34, 60);
+            this.buttonDoanhThu.Name = "buttonDoanhThu";
+            this.buttonDoanhThu.Padding = new Padding(16, 0, 0, 0);
+            this.buttonDoanhThu.Size = new Size(420, 100);
+            this.buttonDoanhThu.TabIndex = 0;
+            this.buttonDoanhThu.Text = "Doanh thu theo ngày\r\nTiền thu được từng ngày";
+            this.buttonDoanhThu.TextAlign = ContentAlignment.MiddleLeft;
+            this.buttonDoanhThu.UseVisualStyleBackColor = false;
+            this.buttonDoanhThu.Click += this.buttonDoanhThu_Click;
+            //
+            // buttonMonBanChay
+            //
+            this.buttonMonBanChay.BackColor = Color.FromArgb(222, 242, 222);
+            this.buttonMonBanChay.FlatAppearance.BorderColor = Color.Silver;
+            this.buttonMonBanChay.FlatStyle = FlatStyle.Flat;
+            this.buttonMonBanChay.Font = new Font("Segoe UI", 12F);
+            this.buttonMonBanChay.Location = new Point(478, 60);
+            this.buttonMonBanChay.Name = "buttonMonBanChay";
+            this.buttonMonBanChay.Padding = new Padding(16, 0, 0, 0);
+            this.buttonMonBanChay.Size = new Size(420, 100);
+            this.buttonMonBanChay.TabIndex = 1;
+            this.buttonMonBanChay.Text = "Món bán chạy\r\nMón được gọi nhiều nhất";
+            this.buttonMonBanChay.TextAlign = ContentAlignment.MiddleLeft;
+            this.buttonMonBanChay.UseVisualStyleBackColor = false;
+            this.buttonMonBanChay.Click += this.buttonMonBanChay_Click;
+            //
+            // buttonLuotPhucVu
+            //
+            this.buttonLuotPhucVu.BackColor = Color.FromArgb(255, 244, 204);
+            this.buttonLuotPhucVu.FlatAppearance.BorderColor = Color.Silver;
+            this.buttonLuotPhucVu.FlatStyle = FlatStyle.Flat;
+            this.buttonLuotPhucVu.Font = new Font("Segoe UI", 12F);
+            this.buttonLuotPhucVu.Location = new Point(34, 180);
+            this.buttonLuotPhucVu.Name = "buttonLuotPhucVu";
+            this.buttonLuotPhucVu.Padding = new Padding(16, 0, 0, 0);
+            this.buttonLuotPhucVu.Size = new Size(420, 100);
+            this.buttonLuotPhucVu.TabIndex = 2;
+            this.buttonLuotPhucVu.Text = "Lượt phục vụ theo bàn\r\nSố lượt khách của từng bàn";
+            this.buttonLuotPhucVu.TextAlign = ContentAlignment.MiddleLeft;
+            this.buttonLuotPhucVu.UseVisualStyleBackColor = false;
+            this.buttonLuotPhucVu.Click += this.buttonLuotPhucVu_Click;
+            //
+            // buttonDatBan
+            //
+            this.buttonDatBan.BackColor = Color.FromArgb(252, 226, 226);
+            this.buttonDatBan.FlatAppearance.BorderColor = Color.Silver;
+            this.buttonDatBan.FlatStyle = FlatStyle.Flat;
+            this.buttonDatBan.Font = new Font("Segoe UI", 12F);
+            this.buttonDatBan.Location = new Point(478, 180);
+            this.buttonDatBan.Name = "buttonDatBan";
+            this.buttonDatBan.Padding = new Padding(16, 0, 0, 0);
+            this.buttonDatBan.Size = new Size(420, 100);
+            this.buttonDatBan.TabIndex = 3;
+            this.buttonDatBan.Text = "Tình hình đặt bàn\r\nCác phiếu đặt bàn theo ngày hẹn";
+            this.buttonDatBan.TextAlign = ContentAlignment.MiddleLeft;
+            this.buttonDatBan.UseVisualStyleBackColor = false;
+            this.buttonDatBan.Click += this.buttonDatBan_Click;
+            //
+            // buttonThuNgan
+            //
+            this.buttonThuNgan.BackColor = Color.FromArgb(236, 230, 250);
+            this.buttonThuNgan.FlatAppearance.BorderColor = Color.Silver;
+            this.buttonThuNgan.FlatStyle = FlatStyle.Flat;
+            this.buttonThuNgan.Font = new Font("Segoe UI", 12F);
+            this.buttonThuNgan.Location = new Point(34, 300);
             this.buttonThuNgan.Name = "buttonThuNgan";
-            this.buttonThuNgan.Location = new Point(16, 126);
-            this.buttonThuNgan.Size = new Size(245, 43);
+            this.buttonThuNgan.Padding = new Padding(16, 0, 0, 0);
+            this.buttonThuNgan.Size = new Size(420, 100);
             this.buttonThuNgan.TabIndex = 4;
-            this.buttonThuNgan.Text = "Thu tiền theo thu ngân";
-            this.buttonThuNgan.UseVisualStyleBackColor = true;
+            this.buttonThuNgan.Text = "Thu tiền theo thu ngân\r\nSố tiền mỗi thu ngân đã thu";
+            this.buttonThuNgan.TextAlign = ContentAlignment.MiddleLeft;
+            this.buttonThuNgan.UseVisualStyleBackColor = false;
             this.buttonThuNgan.Click += this.buttonThuNgan_Click;
+            //
+            // DanhSachBaoCaoControl
+            //
+            this.Controls.Add(this.labelHuongDan);
+            this.Controls.Add(this.buttonDoanhThu);
+            this.Controls.Add(this.buttonMonBanChay);
+            this.Controls.Add(this.buttonLuotPhucVu);
+            this.Controls.Add(this.buttonDatBan);
             this.Controls.Add(this.buttonThuNgan);
-            this.labelTienDo = new Label();
-            this.labelTienDo.Location = new Point(16, 183);
-            this.labelTienDo.AutoSize = true;
-            this.labelTienDo.Text = "Các báo cáo đang làm sẽ được mở khi ghép vào chương trình.";
-            this.Controls.Add(this.labelTienDo);
             this.Name = "DanhSachBaoCaoControl";
-            this.Size = new Size(850, 540);
+            this.Size = new Size(932, 742);
             this.ResumeLayout(false);
-            this.PerformLayout();
         }
     }
 }
