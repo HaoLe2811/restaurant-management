@@ -32,7 +32,7 @@ namespace RestaurantManagement.GUI
             this.textTieuDe.Font = new System.Drawing.Font("Segoe UI", 22F, System.Drawing.FontStyle.Bold);
             this.textTieuDe.Location = new System.Drawing.Point(244, 20);
             this.textTieuDe.Name = "textTieuDe";
-            this.textTieuDe.Size = new System.Drawing.Size(732, 58);
+            this.textTieuDe.Size = new System.Drawing.Size(932, 58);
             this.textTieuDe.TabIndex = 1;
             this.textTieuDe.Text = "Quản lý bàn";
             this.textTieuDe.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
