@@ -30,7 +30,7 @@ namespace RestaurantManagement.GUI
             this.buttonDoanhThu.Name = "buttonDoanhThu";
             this.buttonDoanhThu.Size = new Size(352, 45);
             this.buttonDoanhThu.TabIndex = 0;
-            this.buttonDoanhThu.Text = "Doanh thu theo ngày";
+            this.buttonDoanhThu.Text = "Doanh thu bán hàng";
             this.buttonDoanhThu.UseVisualStyleBackColor = true;
             this.buttonDoanhThu.Click += this.buttonDoanhThu_Click;
             //
@@ -40,7 +40,7 @@ namespace RestaurantManagement.GUI
             this.buttonThuNgan.Name = "buttonThuNgan";
             this.buttonThuNgan.Size = new Size(352, 45);
             this.buttonThuNgan.TabIndex = 1;
-            this.buttonThuNgan.Text = "Thu tiền theo thu ngân";
+            this.buttonThuNgan.Text = "Doanh thu theo nhân viên";
             this.buttonThuNgan.UseVisualStyleBackColor = true;
             this.buttonThuNgan.Click += this.buttonThuNgan_Click;
             //
@@ -50,7 +50,7 @@ namespace RestaurantManagement.GUI
             this.buttonMonBanChay.Name = "buttonMonBanChay";
             this.buttonMonBanChay.Size = new Size(352, 45);
             this.buttonMonBanChay.TabIndex = 2;
-            this.buttonMonBanChay.Text = "Món bán chạy";
+            this.buttonMonBanChay.Text = "Món ăn bán chạy";
             this.buttonMonBanChay.UseVisualStyleBackColor = true;
             this.buttonMonBanChay.Click += this.buttonMonBanChay_Click;
             //
@@ -60,7 +60,7 @@ namespace RestaurantManagement.GUI
             this.buttonLuotPhucVu.Name = "buttonLuotPhucVu";
             this.buttonLuotPhucVu.Size = new Size(352, 45);
             this.buttonLuotPhucVu.TabIndex = 3;
-            this.buttonLuotPhucVu.Text = "Lượt phục vụ theo bàn";
+            this.buttonLuotPhucVu.Text = "Tần suất sử dụng bàn";
             this.buttonLuotPhucVu.UseVisualStyleBackColor = true;
             this.buttonLuotPhucVu.Click += this.buttonLuotPhucVu_Click;
             //
@@ -70,7 +70,7 @@ namespace RestaurantManagement.GUI
             this.buttonDatBan.Name = "buttonDatBan";
             this.buttonDatBan.Size = new Size(352, 45);
             this.buttonDatBan.TabIndex = 4;
-            this.buttonDatBan.Text = "Tình hình đặt bàn";
+            this.buttonDatBan.Text = "Danh sách đặt bàn";
             this.buttonDatBan.UseVisualStyleBackColor = true;
             this.buttonDatBan.Click += this.buttonDatBan_Click;
             //
