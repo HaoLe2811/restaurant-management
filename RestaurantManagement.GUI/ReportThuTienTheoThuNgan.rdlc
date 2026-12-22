@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2008/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
   <DataSources>
     <DataSource Name="DuLieuNoiBo">
@@ -29,150 +29,150 @@
           <Value>Thực thu ròng là số tiền thu khi chốt hóa đơn.</Value>
           <Style><FontFamily>Times New Roman</FontFamily><FontSize>11pt</FontSize><FontStyle>Italic</FontStyle></Style>
         </TextRun></TextRuns></Paragraph></Paragraphs>
-        <Top>0in</Top><Left>0in</Left><Height>0.38in</Height><Width>6.7in</Width>
+        <Top>0in</Top><Left>0in</Left><Height>0.65cm</Height><Width>18cm</Width>
       </Textbox>
       <Tablix Name="BangThuTien">
         <TablixBody>
           <TablixColumns>
-            <TablixColumn><Width>0.85in</Width></TablixColumn>
-            <TablixColumn><Width>1.70in</Width></TablixColumn>
-            <TablixColumn><Width>1.00in</Width></TablixColumn>
-            <TablixColumn><Width>1.50in</Width></TablixColumn>
-            <TablixColumn><Width>1.65in</Width></TablixColumn>
+            <TablixColumn><Width>2.4cm</Width></TablixColumn>
+            <TablixColumn><Width>4.8cm</Width></TablixColumn>
+            <TablixColumn><Width>2.8cm</Width></TablixColumn>
+            <TablixColumn><Width>4cm</Width></TablixColumn>
+            <TablixColumn><Width>4cm</Width></TablixColumn>
           </TablixColumns>
           <TablixRows>
             <TablixRow>
-              <Height>0.58in</Height>
+              <Height>0.78cm</Height>
               <TablixCells>
               <TablixCell><CellContents>
                 <Textbox Name="CotMaThuNgan">
                   <CanGrow>true</CanGrow>
                   <Paragraphs><Paragraph><TextRuns><TextRun><Value>Mã thu ngân</Value><Style>
-                    <FontFamily>Times New Roman</FontFamily><FontSize>12pt</FontSize><FontWeight>Bold</FontWeight>
+                    <FontFamily>Times New Roman</FontFamily><FontSize>11pt</FontSize><FontWeight>Bold</FontWeight>
                   </Style></TextRun></TextRuns><Style><TextAlign>Center</TextAlign></Style></Paragraph></Paragraphs>
                   <Style><Border><Color>Black</Color><Style>Solid</Style><Width>0.5pt</Width></Border>
-                    <VerticalAlign>Middle</VerticalAlign><PaddingLeft>7pt</PaddingLeft><PaddingRight>7pt</PaddingRight>
-                  </Style>
+                    <VerticalAlign>Middle</VerticalAlign><PaddingLeft>3pt</PaddingLeft><PaddingRight>3pt</PaddingRight>
+                  <PaddingTop>2pt</PaddingTop><PaddingBottom>2pt</PaddingBottom></Style>
                 </Textbox>
               </CellContents></TablixCell>
               <TablixCell><CellContents>
                 <Textbox Name="CotHoTen">
                   <CanGrow>true</CanGrow>
                   <Paragraphs><Paragraph><TextRuns><TextRun><Value>Họ tên nhân viên</Value><Style>
-                    <FontFamily>Times New Roman</FontFamily><FontSize>12pt</FontSize><FontWeight>Bold</FontWeight>
+                    <FontFamily>Times New Roman</FontFamily><FontSize>11pt</FontSize><FontWeight>Bold</FontWeight>
                   </Style></TextRun></TextRuns><Style><TextAlign>Center</TextAlign></Style></Paragraph></Paragraphs>
                   <Style><Border><Color>Black</Color><Style>Solid</Style><Width>0.5pt</Width></Border>
-                    <VerticalAlign>Middle</VerticalAlign><PaddingLeft>7pt</PaddingLeft><PaddingRight>7pt</PaddingRight>
-                  </Style>
+                    <VerticalAlign>Middle</VerticalAlign><PaddingLeft>3pt</PaddingLeft><PaddingRight>3pt</PaddingRight>
+                  <PaddingTop>2pt</PaddingTop><PaddingBottom>2pt</PaddingBottom></Style>
                 </Textbox>
               </CellContents></TablixCell>
               <TablixCell><CellContents>
                 <Textbox Name="CotSoHoaDon">
                   <CanGrow>true</CanGrow>
                   <Paragraphs><Paragraph><TextRuns><TextRun><Value>Số hóa đơn đã thanh toán</Value><Style>
-                    <FontFamily>Times New Roman</FontFamily><FontSize>12pt</FontSize><FontWeight>Bold</FontWeight>
+                    <FontFamily>Times New Roman</FontFamily><FontSize>11pt</FontSize><FontWeight>Bold</FontWeight>
                   </Style></TextRun></TextRuns><Style><TextAlign>Center</TextAlign></Style></Paragraph></Paragraphs>
                   <Style><Border><Color>Black</Color><Style>Solid</Style><Width>0.5pt</Width></Border>
-                    <VerticalAlign>Middle</VerticalAlign><PaddingLeft>7pt</PaddingLeft><PaddingRight>7pt</PaddingRight>
-                  </Style>
+                    <VerticalAlign>Middle</VerticalAlign><PaddingLeft>3pt</PaddingLeft><PaddingRight>3pt</PaddingRight>
+                  <PaddingTop>2pt</PaddingTop><PaddingBottom>2pt</PaddingBottom></Style>
                 </Textbox>
               </CellContents></TablixCell>
               <TablixCell><CellContents>
                 <Textbox Name="CotTongTienHoaDon">
                   <CanGrow>true</CanGrow>
                   <Paragraphs><Paragraph><TextRuns><TextRun><Value>Tổng tiền hóa đơn (VNĐ)</Value><Style>
-                    <FontFamily>Times New Roman</FontFamily><FontSize>12pt</FontSize><FontWeight>Bold</FontWeight>
+                    <FontFamily>Times New Roman</FontFamily><FontSize>11pt</FontSize><FontWeight>Bold</FontWeight>
                   </Style></TextRun></TextRuns><Style><TextAlign>Center</TextAlign></Style></Paragraph></Paragraphs>
                   <Style><Border><Color>Black</Color><Style>Solid</Style><Width>0.5pt</Width></Border>
-                    <VerticalAlign>Middle</VerticalAlign><PaddingLeft>7pt</PaddingLeft><PaddingRight>7pt</PaddingRight>
-                  </Style>
+                    <VerticalAlign>Middle</VerticalAlign><PaddingLeft>3pt</PaddingLeft><PaddingRight>3pt</PaddingRight>
+                  <PaddingTop>2pt</PaddingTop><PaddingBottom>2pt</PaddingBottom></Style>
                 </Textbox>
               </CellContents></TablixCell>
               <TablixCell><CellContents>
                 <Textbox Name="CotThucThu">
                   <CanGrow>true</CanGrow>
                   <Paragraphs><Paragraph><TextRuns><TextRun><Value>Thực thu ròng (VNĐ)</Value><Style>
-                    <FontFamily>Times New Roman</FontFamily><FontSize>12pt</FontSize><FontWeight>Bold</FontWeight>
+                    <FontFamily>Times New Roman</FontFamily><FontSize>11pt</FontSize><FontWeight>Bold</FontWeight>
                   </Style></TextRun></TextRuns><Style><TextAlign>Center</TextAlign></Style></Paragraph></Paragraphs>
                   <Style><Border><Color>Black</Color><Style>Solid</Style><Width>0.5pt</Width></Border>
-                    <VerticalAlign>Middle</VerticalAlign><PaddingLeft>7pt</PaddingLeft><PaddingRight>7pt</PaddingRight>
-                  </Style>
+                    <VerticalAlign>Middle</VerticalAlign><PaddingLeft>3pt</PaddingLeft><PaddingRight>3pt</PaddingRight>
+                  <PaddingTop>2pt</PaddingTop><PaddingBottom>2pt</PaddingBottom></Style>
                 </Textbox>
               </CellContents></TablixCell>
               </TablixCells>
             </TablixRow>
             <TablixRow>
-              <Height>0.29in</Height>
+              <Height>0.62cm</Height>
               <TablixCells>
               <TablixCell><CellContents>
                 <Textbox Name="MaThuNgan">
                   <CanGrow>true</CanGrow>
                   <Paragraphs><Paragraph><TextRuns><TextRun><Value>=Fields!MaThuNgan.Value</Value><Style>
-                    <FontFamily>Times New Roman</FontFamily><FontSize>12pt</FontSize>
+                    <FontFamily>Times New Roman</FontFamily><FontSize>11pt</FontSize>
                   </Style></TextRun></TextRuns><Style><TextAlign>Center</TextAlign></Style></Paragraph></Paragraphs>
                   <Style><Border><Color>Black</Color><Style>Solid</Style><Width>0.5pt</Width></Border>
-                    <VerticalAlign>Middle</VerticalAlign><PaddingLeft>7pt</PaddingLeft><PaddingRight>7pt</PaddingRight>
-                  </Style>
+                    <VerticalAlign>Middle</VerticalAlign><PaddingLeft>3pt</PaddingLeft><PaddingRight>3pt</PaddingRight>
+                  <PaddingTop>2pt</PaddingTop><PaddingBottom>2pt</PaddingBottom></Style>
                 </Textbox>
               </CellContents></TablixCell>
               <TablixCell><CellContents>
                 <Textbox Name="HoTen">
                   <CanGrow>true</CanGrow>
                   <Paragraphs><Paragraph><TextRuns><TextRun><Value>=Fields!HoTen.Value</Value><Style>
-                    <FontFamily>Times New Roman</FontFamily><FontSize>12pt</FontSize>
+                    <FontFamily>Times New Roman</FontFamily><FontSize>11pt</FontSize>
                   </Style></TextRun></TextRuns><Style><TextAlign>Left</TextAlign></Style></Paragraph></Paragraphs>
                   <Style><Border><Color>Black</Color><Style>Solid</Style><Width>0.5pt</Width></Border>
-                    <VerticalAlign>Middle</VerticalAlign><PaddingLeft>7pt</PaddingLeft><PaddingRight>7pt</PaddingRight>
-                  </Style>
+                    <VerticalAlign>Middle</VerticalAlign><PaddingLeft>3pt</PaddingLeft><PaddingRight>3pt</PaddingRight>
+                  <PaddingTop>2pt</PaddingTop><PaddingBottom>2pt</PaddingBottom></Style>
                 </Textbox>
               </CellContents></TablixCell>
               <TablixCell><CellContents>
                 <Textbox Name="SoHoaDon">
                   <CanGrow>true</CanGrow>
                   <Paragraphs><Paragraph><TextRuns><TextRun><Value>=Fields!SoHoaDon.Value</Value><Style>
-                    <FontFamily>Times New Roman</FontFamily><FontSize>12pt</FontSize>
+                    <FontFamily>Times New Roman</FontFamily><FontSize>11pt</FontSize>
                   </Style></TextRun></TextRuns><Style><TextAlign>Center</TextAlign></Style></Paragraph></Paragraphs>
                   <Style><Border><Color>Black</Color><Style>Solid</Style><Width>0.5pt</Width></Border>
-                    <VerticalAlign>Middle</VerticalAlign><PaddingLeft>7pt</PaddingLeft><PaddingRight>7pt</PaddingRight>
-                  </Style>
+                    <VerticalAlign>Middle</VerticalAlign><PaddingLeft>3pt</PaddingLeft><PaddingRight>3pt</PaddingRight>
+                  <PaddingTop>2pt</PaddingTop><PaddingBottom>2pt</PaddingBottom></Style>
                 </Textbox>
               </CellContents></TablixCell>
               <TablixCell><CellContents>
                 <Textbox Name="TongTienHoaDon">
                   <CanGrow>true</CanGrow>
                   <Paragraphs><Paragraph><TextRuns><TextRun><Value>=Fields!TongTienHoaDon.Value</Value><Style>
-                    <FontFamily>Times New Roman</FontFamily><FontSize>12pt</FontSize><Format>N0</Format>
+                    <FontFamily>Times New Roman</FontFamily><FontSize>11pt</FontSize><Format>N0</Format>
                   </Style></TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs>
                   <Style><Border><Color>Black</Color><Style>Solid</Style><Width>0.5pt</Width></Border>
-                    <VerticalAlign>Middle</VerticalAlign><PaddingLeft>7pt</PaddingLeft><PaddingRight>7pt</PaddingRight>
-                  </Style>
+                    <VerticalAlign>Middle</VerticalAlign><PaddingLeft>3pt</PaddingLeft><PaddingRight>3pt</PaddingRight>
+                  <PaddingTop>2pt</PaddingTop><PaddingBottom>2pt</PaddingBottom></Style>
                 </Textbox>
               </CellContents></TablixCell>
               <TablixCell><CellContents>
                 <Textbox Name="ThucThu">
                   <CanGrow>true</CanGrow>
                   <Paragraphs><Paragraph><TextRuns><TextRun><Value>=Fields!ThucThu.Value</Value><Style>
-                    <FontFamily>Times New Roman</FontFamily><FontSize>12pt</FontSize><Format>N0</Format>
+                    <FontFamily>Times New Roman</FontFamily><FontSize>11pt</FontSize><Format>N0</Format>
                   </Style></TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs>
                   <Style><Border><Color>Black</Color><Style>Solid</Style><Width>0.5pt</Width></Border>
-                    <VerticalAlign>Middle</VerticalAlign><PaddingLeft>7pt</PaddingLeft><PaddingRight>7pt</PaddingRight>
-                  </Style>
+                    <VerticalAlign>Middle</VerticalAlign><PaddingLeft>3pt</PaddingLeft><PaddingRight>3pt</PaddingRight>
+                  <PaddingTop>2pt</PaddingTop><PaddingBottom>2pt</PaddingBottom></Style>
                 </Textbox>
               </CellContents></TablixCell>
               </TablixCells>
             </TablixRow>
             <TablixRow>
-              <Height>0.34in</Height>
+              <Height>0.78cm</Height>
               <TablixCells>
               <TablixCell><CellContents>
                 <Textbox Name="NhanTong">
                   <CanGrow>true</CanGrow>
                   <Paragraphs><Paragraph><TextRuns><TextRun><Value>Tổng cộng</Value><Style>
-                    <FontFamily>Times New Roman</FontFamily><FontSize>12pt</FontSize><FontWeight>Bold</FontWeight>
+                    <FontFamily>Times New Roman</FontFamily><FontSize>11pt</FontSize><FontWeight>Bold</FontWeight>
                   </Style></TextRun></TextRuns><Style><TextAlign>Left</TextAlign></Style></Paragraph></Paragraphs>
                   <Style><Border><Color>Black</Color><Style>Solid</Style><Width>0.5pt</Width></Border>
-                    <VerticalAlign>Middle</VerticalAlign><PaddingLeft>7pt</PaddingLeft><PaddingRight>7pt</PaddingRight>
-                  </Style>
+                    <VerticalAlign>Middle</VerticalAlign><PaddingLeft>3pt</PaddingLeft><PaddingRight>3pt</PaddingRight>
+                  <PaddingTop>2pt</PaddingTop><PaddingBottom>2pt</PaddingBottom></Style>
                 </Textbox><ColSpan>2</ColSpan>
               </CellContents></TablixCell>
               <TablixCell />
@@ -180,33 +180,33 @@
                 <Textbox Name="TongSoHoaDon">
                   <CanGrow>true</CanGrow>
                   <Paragraphs><Paragraph><TextRuns><TextRun><Value>=Sum(Fields!SoHoaDon.Value)</Value><Style>
-                    <FontFamily>Times New Roman</FontFamily><FontSize>12pt</FontSize><FontWeight>Bold</FontWeight>
+                    <FontFamily>Times New Roman</FontFamily><FontSize>11pt</FontSize><FontWeight>Bold</FontWeight>
                   </Style></TextRun></TextRuns><Style><TextAlign>Center</TextAlign></Style></Paragraph></Paragraphs>
                   <Style><Border><Color>Black</Color><Style>Solid</Style><Width>0.5pt</Width></Border>
-                    <VerticalAlign>Middle</VerticalAlign><PaddingLeft>7pt</PaddingLeft><PaddingRight>7pt</PaddingRight>
-                  </Style>
+                    <VerticalAlign>Middle</VerticalAlign><PaddingLeft>3pt</PaddingLeft><PaddingRight>3pt</PaddingRight>
+                  <PaddingTop>2pt</PaddingTop><PaddingBottom>2pt</PaddingBottom></Style>
                 </Textbox>
               </CellContents></TablixCell>
               <TablixCell><CellContents>
                 <Textbox Name="TongTongTienHoaDon">
                   <CanGrow>true</CanGrow>
                   <Paragraphs><Paragraph><TextRuns><TextRun><Value>=Sum(Fields!TongTienHoaDon.Value)</Value><Style>
-                    <FontFamily>Times New Roman</FontFamily><FontSize>12pt</FontSize><FontWeight>Bold</FontWeight><Format>N0</Format>
+                    <FontFamily>Times New Roman</FontFamily><FontSize>11pt</FontSize><FontWeight>Bold</FontWeight><Format>N0</Format>
                   </Style></TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs>
                   <Style><Border><Color>Black</Color><Style>Solid</Style><Width>0.5pt</Width></Border>
-                    <VerticalAlign>Middle</VerticalAlign><PaddingLeft>7pt</PaddingLeft><PaddingRight>7pt</PaddingRight>
-                  </Style>
+                    <VerticalAlign>Middle</VerticalAlign><PaddingLeft>3pt</PaddingLeft><PaddingRight>3pt</PaddingRight>
+                  <PaddingTop>2pt</PaddingTop><PaddingBottom>2pt</PaddingBottom></Style>
                 </Textbox>
               </CellContents></TablixCell>
               <TablixCell><CellContents>
                 <Textbox Name="TongThucThu">
                   <CanGrow>true</CanGrow>
                   <Paragraphs><Paragraph><TextRuns><TextRun><Value>=Sum(Fields!ThucThu.Value)</Value><Style>
-                    <FontFamily>Times New Roman</FontFamily><FontSize>12pt</FontSize><FontWeight>Bold</FontWeight><Format>N0</Format>
+                    <FontFamily>Times New Roman</FontFamily><FontSize>11pt</FontSize><FontWeight>Bold</FontWeight><Format>N0</Format>
                   </Style></TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs>
                   <Style><Border><Color>Black</Color><Style>Solid</Style><Width>0.5pt</Width></Border>
-                    <VerticalAlign>Middle</VerticalAlign><PaddingLeft>7pt</PaddingLeft><PaddingRight>7pt</PaddingRight>
-                  </Style>
+                    <VerticalAlign>Middle</VerticalAlign><PaddingLeft>3pt</PaddingLeft><PaddingRight>3pt</PaddingRight>
+                  <PaddingTop>2pt</PaddingTop><PaddingBottom>2pt</PaddingBottom></Style>
                 </Textbox>
               </CellContents></TablixCell>
               </TablixCells>
@@ -222,36 +222,17 @@
           </TablixMembers>
         </TablixRowHierarchy>
         <DataSetName>ThuTienTheoThuNgan</DataSetName>
-        <NoRowsMessage>Không có hóa đơn đã thanh toán trong khoảng ngày đã chọn.</NoRowsMessage>
-        <Top>0.48in</Top><Left>0in</Left><Height>1.21in</Height><Width>6.7in</Width>
+        <NoRowsMessage>Không có dữ liệu phù hợp trong khoảng ngày đã chọn.</NoRowsMessage>
+        <Top>0.95cm</Top><Left>0cm</Left><Height>2.18cm</Height><Width>18cm</Width>
       </Tablix>
     </ReportItems>
-    <Height>1.69in</Height>
+    <Height>3.13cm</Height>
   </Body>
-  <Width>6.7in</Width>
+  <Width>18cm</Width>
   <Page>
-    <PageHeader>
-      <Height>0.68in</Height>
-      <PrintOnFirstPage>true</PrintOnFirstPage><PrintOnLastPage>true</PrintOnLastPage>
-      <ReportItems>
-        <Textbox Name="TieuDe">
-                  <CanGrow>true</CanGrow>
-                  <Paragraphs><Paragraph><TextRuns><TextRun><Value>BÁO CÁO THU TIỀN THEO THU NGÂN</Value><Style>
-                    <FontFamily>Times New Roman</FontFamily><FontSize>16pt</FontSize><FontWeight>Bold</FontWeight>
-                  </Style></TextRun></TextRuns><Style><TextAlign>Center</TextAlign></Style></Paragraph></Paragraphs>
-                  <Top>0in</Top><Left>0in</Left><Height>0.34in</Height><Width>6.7in</Width>
-                </Textbox>
-        <Textbox Name="KhoangNgay">
-                  <CanGrow>true</CanGrow>
-                  <Paragraphs><Paragraph><TextRuns><TextRun><Value>="Từ ngày " &amp; Parameters!TuNgay.Value &amp; " đến ngày " &amp; Parameters!DenNgay.Value</Value><Style>
-                    <FontFamily>Times New Roman</FontFamily><FontSize>12pt</FontSize>
-                  </Style></TextRun></TextRuns><Style><TextAlign>Center</TextAlign></Style></Paragraph></Paragraphs>
-                  <Top>0.35in</Top><Left>0in</Left><Height>0.25in</Height><Width>6.7in</Width>
-                </Textbox>
-      </ReportItems>
-    </PageHeader>
-    <PageHeight>11.69in</PageHeight><PageWidth>8.27in</PageWidth>
-    <LeftMargin>0.75in</LeftMargin><RightMargin>0.75in</RightMargin><TopMargin>0.65in</TopMargin><BottomMargin>0.65in</BottomMargin>
+    <PageHeader><Height>1.9cm</Height><PrintOnFirstPage>true</PrintOnFirstPage><PrintOnLastPage>true</PrintOnLastPage><ReportItems><Textbox Name="TieuDe"><CanGrow>true</CanGrow><Paragraphs><Paragraph><TextRuns><TextRun><Value>BÁO CÁO THU TIỀN THEO THU NGÂN</Value><Style><FontFamily>Times New Roman</FontFamily><FontSize>16pt</FontSize><FontWeight>Bold</FontWeight></Style></TextRun></TextRuns><Style><TextAlign>Center</TextAlign></Style></Paragraph></Paragraphs><Top>0cm</Top><Left>0cm</Left><Height>0.8cm</Height><Width>18cm</Width></Textbox><Textbox Name="KyBaoCao"><CanGrow>true</CanGrow><Paragraphs><Paragraph><TextRuns><TextRun><Value>="Từ ngày " &amp; Parameters!TuNgay.Value &amp; " đến ngày " &amp; Parameters!DenNgay.Value</Value><Style><FontFamily>Times New Roman</FontFamily><FontSize>11pt</FontSize></Style></TextRun></TextRuns><Style><TextAlign>Center</TextAlign></Style></Paragraph></Paragraphs><Top>0.92cm</Top><Left>0cm</Left><Height>0.56cm</Height><Width>18cm</Width></Textbox></ReportItems></PageHeader>
+    <PageHeight>29.7cm</PageHeight><PageWidth>21cm</PageWidth>
+    <LeftMargin>1.4cm</LeftMargin><RightMargin>1.4cm</RightMargin><TopMargin>1.4cm</TopMargin><BottomMargin>1.4cm</BottomMargin>
   </Page>
   <Language>vi-VN</Language>
 </Report>

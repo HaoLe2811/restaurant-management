@@ -60,7 +60,7 @@ namespace RestaurantManagement.GUI
                 reportViewer1.LocalReport.DataSources.Clear();
                 reportViewer1.LocalReport.DataSources.Add(new ReportDataSource("DataSetLuotPhucVu", duLieu));
                 reportViewer1.LocalReport.SetParameters(new ReportParameter("KhoangNgay",
-                    dateTuNgay.Value.ToString("dd/MM/yyyy") + " - " + dateDenNgay.Value.ToString("dd/MM/yyyy")));
+                    $"Từ ngày {dateTuNgay.Value:dd/MM/yyyy} đến ngày {dateDenNgay.Value:dd/MM/yyyy}"));
                 reportViewer1.RefreshReport();
             }
             catch (Exception loi)

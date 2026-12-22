@@ -1,72 +1,16 @@
-<?xml version='1.0' encoding='utf-8'?>
+<?xml version="1.0" encoding="utf-8"?>
 <Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2008/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
   <Body>
     <ReportItems>
-      <Textbox Name="Textbox1">
-        <CanGrow>true</CanGrow>
-        <KeepTogether>true</KeepTogether>
-        <Paragraphs>
-          <Paragraph>
-            <TextRuns>
-              <TextRun>
-                <Value>BÁO CÁO LƯỢT PHỤC VỤ THEO BÀN</Value>
-                <Style><FontSize>16pt</FontSize><FontWeight>Bold</FontWeight></Style>
-              </TextRun>
-            </TextRuns>
-            <Style><TextAlign>Center</TextAlign></Style>
-          </Paragraph>
-        </Paragraphs>
-        <rd:DefaultName>Textbox1</rd:DefaultName>
-        <Top>0.3cm</Top>
-        <Left>0cm</Left>
-        <Height>0.9cm</Height>
-        <Width>16cm</Width>
-        <Style>
-          <Border>
-            <Style>None</Style>
-          </Border>
-          <PaddingLeft>2pt</PaddingLeft>
-          <PaddingRight>2pt</PaddingRight>
-          <PaddingTop>2pt</PaddingTop>
-          <PaddingBottom>2pt</PaddingBottom>
-        </Style>
-      </Textbox>
-      <Textbox Name="KhoangNgayText">
-        <CanGrow>true</CanGrow>
-        <KeepTogether>true</KeepTogether>
-        <Paragraphs>
-          <Paragraph>
-            <TextRuns>
-              <TextRun>
-                <Value>="Từ ngày - đến ngày: " &amp; Parameters!KhoangNgay.Value</Value>
-                <Style><FontSize>10pt</FontSize><FontWeight>Bold</FontWeight></Style>
-              </TextRun>
-            </TextRuns>
-            <Style><TextAlign>Center</TextAlign></Style>
-          </Paragraph>
-        </Paragraphs>
-        <rd:DefaultName>KhoangNgayText</rd:DefaultName>
-        <Top>1.25cm</Top>
-        <Left>0cm</Left>
-        <Height>0.7cm</Height>
-        <Width>16cm</Width>
-        <Style>
-          <Border>
-            <Style>None</Style>
-          </Border>
-          <PaddingLeft>2pt</PaddingLeft>
-          <PaddingRight>2pt</PaddingRight>
-          <PaddingTop>2pt</PaddingTop>
-          <PaddingBottom>2pt</PaddingBottom>
-        </Style>
-      </Textbox>
+
+
       <Tablix Name="Tablix1">
         <TablixBody>
           <TablixColumns>
-            <TablixColumn><Width>1.2cm</Width></TablixColumn><TablixColumn><Width>4.5cm</Width></TablixColumn><TablixColumn><Width>4.3cm</Width></TablixColumn><TablixColumn><Width>2.7cm</Width></TablixColumn><TablixColumn><Width>3.3cm</Width></TablixColumn></TablixColumns>
+            <TablixColumn><Width>1.2cm</Width></TablixColumn><TablixColumn><Width>5.5cm</Width></TablixColumn><TablixColumn><Width>5.1cm</Width></TablixColumn><TablixColumn><Width>2.6cm</Width></TablixColumn><TablixColumn><Width>3.6cm</Width></TablixColumn></TablixColumns>
           <TablixRows>
             <TablixRow>
-              <Height>0.6cm</Height>
+              <Height>0.78cm</Height>
               <TablixCells>
                 <TablixCell>
                   <CellContents>
@@ -78,7 +22,7 @@
                           <TextRuns>
                             <TextRun>
                               <Value>STT</Value>
-                              <Style />
+                              <Style><FontFamily>Times New Roman</FontFamily><FontSize>11pt</FontSize><FontWeight>Bold</FontWeight></Style>
                             </TextRun>
                           </TextRuns>
                           <Style />
@@ -87,14 +31,14 @@
                       <rd:DefaultName>Textbox2</rd:DefaultName>
                       <Style>
                         <Border>
-                          <Color>LightGrey</Color>
+                          <Color>Black</Color>
                           <Style>Solid</Style>
-                        </Border>
-                        <PaddingLeft>2pt</PaddingLeft>
-                        <PaddingRight>2pt</PaddingRight>
+                        <Width>0.5pt</Width></Border>
+                        <PaddingLeft>3pt</PaddingLeft>
+                        <PaddingRight>3pt</PaddingRight>
                         <PaddingTop>2pt</PaddingTop>
                         <PaddingBottom>2pt</PaddingBottom>
-                      </Style>
+                      <VerticalAlign>Middle</VerticalAlign></Style>
                     </Textbox>
                   </CellContents>
                 </TablixCell>
@@ -108,7 +52,7 @@
                           <TextRuns>
                             <TextRun>
                               <Value>Tên bàn</Value>
-                              <Style />
+                              <Style><FontFamily>Times New Roman</FontFamily><FontSize>11pt</FontSize><FontWeight>Bold</FontWeight></Style>
                             </TextRun>
                           </TextRuns>
                           <Style />
@@ -117,14 +61,14 @@
                       <rd:DefaultName>Textbox4</rd:DefaultName>
                       <Style>
                         <Border>
-                          <Color>LightGrey</Color>
+                          <Color>Black</Color>
                           <Style>Solid</Style>
-                        </Border>
-                        <PaddingLeft>2pt</PaddingLeft>
-                        <PaddingRight>2pt</PaddingRight>
+                        <Width>0.5pt</Width></Border>
+                        <PaddingLeft>3pt</PaddingLeft>
+                        <PaddingRight>3pt</PaddingRight>
                         <PaddingTop>2pt</PaddingTop>
                         <PaddingBottom>2pt</PaddingBottom>
-                      </Style>
+                      <VerticalAlign>Middle</VerticalAlign></Style>
                     </Textbox>
                   </CellContents>
                 </TablixCell>
@@ -138,7 +82,7 @@
                           <TextRuns>
                             <TextRun>
                               <Value>Khu vực</Value>
-                              <Style />
+                              <Style><FontFamily>Times New Roman</FontFamily><FontSize>11pt</FontSize><FontWeight>Bold</FontWeight></Style>
                             </TextRun>
                           </TextRuns>
                           <Style />
@@ -147,14 +91,14 @@
                       <rd:DefaultName>Textbox6</rd:DefaultName>
                       <Style>
                         <Border>
-                          <Color>LightGrey</Color>
+                          <Color>Black</Color>
                           <Style>Solid</Style>
-                        </Border>
-                        <PaddingLeft>2pt</PaddingLeft>
-                        <PaddingRight>2pt</PaddingRight>
+                        <Width>0.5pt</Width></Border>
+                        <PaddingLeft>3pt</PaddingLeft>
+                        <PaddingRight>3pt</PaddingRight>
                         <PaddingTop>2pt</PaddingTop>
                         <PaddingBottom>2pt</PaddingBottom>
-                      </Style>
+                      <VerticalAlign>Middle</VerticalAlign></Style>
                     </Textbox>
                   </CellContents>
                 </TablixCell>
@@ -168,7 +112,7 @@
                           <TextRuns>
                             <TextRun>
                               <Value>Sức chứa</Value>
-                              <Style />
+                              <Style><FontFamily>Times New Roman</FontFamily><FontSize>11pt</FontSize><FontWeight>Bold</FontWeight></Style>
                             </TextRun>
                           </TextRuns>
                           <Style />
@@ -177,14 +121,14 @@
                       <rd:DefaultName>Textbox8</rd:DefaultName>
                       <Style>
                         <Border>
-                          <Color>LightGrey</Color>
+                          <Color>Black</Color>
                           <Style>Solid</Style>
-                        </Border>
-                        <PaddingLeft>2pt</PaddingLeft>
-                        <PaddingRight>2pt</PaddingRight>
+                        <Width>0.5pt</Width></Border>
+                        <PaddingLeft>3pt</PaddingLeft>
+                        <PaddingRight>3pt</PaddingRight>
                         <PaddingTop>2pt</PaddingTop>
                         <PaddingBottom>2pt</PaddingBottom>
-                      </Style>
+                      <VerticalAlign>Middle</VerticalAlign></Style>
                     </Textbox>
                   </CellContents>
                 </TablixCell>
@@ -198,7 +142,7 @@
                           <TextRuns>
                             <TextRun>
                               <Value>Số lượt phục vụ</Value>
-                              <Style />
+                              <Style><FontFamily>Times New Roman</FontFamily><FontSize>11pt</FontSize><FontWeight>Bold</FontWeight></Style>
                             </TextRun>
                           </TextRuns>
                           <Style />
@@ -207,21 +151,21 @@
                       <rd:DefaultName>Textbox3</rd:DefaultName>
                       <Style>
                         <Border>
-                          <Color>LightGrey</Color>
+                          <Color>Black</Color>
                           <Style>Solid</Style>
-                        </Border>
-                        <PaddingLeft>2pt</PaddingLeft>
-                        <PaddingRight>2pt</PaddingRight>
+                        <Width>0.5pt</Width></Border>
+                        <PaddingLeft>3pt</PaddingLeft>
+                        <PaddingRight>3pt</PaddingRight>
                         <PaddingTop>2pt</PaddingTop>
                         <PaddingBottom>2pt</PaddingBottom>
-                      </Style>
+                      <VerticalAlign>Middle</VerticalAlign></Style>
                     </Textbox>
                   </CellContents>
                 </TablixCell>
               </TablixCells>
             </TablixRow>
             <TablixRow>
-              <Height>0.6cm</Height>
+              <Height>0.62cm</Height>
               <TablixCells>
                 <TablixCell>
                   <CellContents>
@@ -233,7 +177,7 @@
                           <TextRuns>
                             <TextRun>
                               <Value>=RowNumber(Nothing)</Value>
-                              <Style />
+                              <Style><FontFamily>Times New Roman</FontFamily><FontSize>11pt</FontSize></Style>
                             </TextRun>
                           </TextRuns>
                           <Style />
@@ -242,14 +186,14 @@
                       <rd:DefaultName>MaSP</rd:DefaultName>
                       <Style>
                         <Border>
-                          <Color>LightGrey</Color>
+                          <Color>Black</Color>
                           <Style>Solid</Style>
-                        </Border>
-                        <PaddingLeft>2pt</PaddingLeft>
-                        <PaddingRight>2pt</PaddingRight>
+                        <Width>0.5pt</Width></Border>
+                        <PaddingLeft>3pt</PaddingLeft>
+                        <PaddingRight>3pt</PaddingRight>
                         <PaddingTop>2pt</PaddingTop>
                         <PaddingBottom>2pt</PaddingBottom>
-                      </Style>
+                      <VerticalAlign>Middle</VerticalAlign></Style>
                     </Textbox>
                   </CellContents>
                 </TablixCell>
@@ -263,7 +207,7 @@
                           <TextRuns>
                             <TextRun>
                               <Value>=Fields!TenBan.Value</Value>
-                              <Style />
+                              <Style><FontFamily>Times New Roman</FontFamily><FontSize>11pt</FontSize></Style>
                             </TextRun>
                           </TextRuns>
                           <Style />
@@ -272,14 +216,14 @@
                       <rd:DefaultName>TenSP</rd:DefaultName>
                       <Style>
                         <Border>
-                          <Color>LightGrey</Color>
+                          <Color>Black</Color>
                           <Style>Solid</Style>
-                        </Border>
-                        <PaddingLeft>2pt</PaddingLeft>
-                        <PaddingRight>2pt</PaddingRight>
+                        <Width>0.5pt</Width></Border>
+                        <PaddingLeft>3pt</PaddingLeft>
+                        <PaddingRight>3pt</PaddingRight>
                         <PaddingTop>2pt</PaddingTop>
                         <PaddingBottom>2pt</PaddingBottom>
-                      </Style>
+                      <VerticalAlign>Middle</VerticalAlign></Style>
                     </Textbox>
                   </CellContents>
                 </TablixCell>
@@ -293,7 +237,7 @@
                           <TextRuns>
                             <TextRun>
                               <Value>=Fields!TenKhuVuc.Value</Value>
-                              <Style />
+                              <Style><FontFamily>Times New Roman</FontFamily><FontSize>11pt</FontSize></Style>
                             </TextRun>
                           </TextRuns>
                           <Style />
@@ -302,14 +246,14 @@
                       <rd:DefaultName>DonGia</rd:DefaultName>
                       <Style>
                         <Border>
-                          <Color>LightGrey</Color>
+                          <Color>Black</Color>
                           <Style>Solid</Style>
-                        </Border>
-                        <PaddingLeft>2pt</PaddingLeft>
-                        <PaddingRight>2pt</PaddingRight>
+                        <Width>0.5pt</Width></Border>
+                        <PaddingLeft>3pt</PaddingLeft>
+                        <PaddingRight>3pt</PaddingRight>
                         <PaddingTop>2pt</PaddingTop>
                         <PaddingBottom>2pt</PaddingBottom>
-                      </Style>
+                      <VerticalAlign>Middle</VerticalAlign></Style>
                     </Textbox>
                   </CellContents>
                 </TablixCell>
@@ -323,7 +267,7 @@
                           <TextRuns>
                             <TextRun>
                               <Value>=Fields!SucChua.Value</Value>
-                              <Style />
+                              <Style><FontFamily>Times New Roman</FontFamily><FontSize>11pt</FontSize></Style>
                             </TextRun>
                           </TextRuns>
                           <Style />
@@ -332,14 +276,14 @@
                       <rd:DefaultName>MaLoai</rd:DefaultName>
                       <Style>
                         <Border>
-                          <Color>LightGrey</Color>
+                          <Color>Black</Color>
                           <Style>Solid</Style>
-                        </Border>
-                        <PaddingLeft>2pt</PaddingLeft>
-                        <PaddingRight>2pt</PaddingRight>
+                        <Width>0.5pt</Width></Border>
+                        <PaddingLeft>3pt</PaddingLeft>
+                        <PaddingRight>3pt</PaddingRight>
                         <PaddingTop>2pt</PaddingTop>
                         <PaddingBottom>2pt</PaddingBottom>
-                      </Style>
+                      <VerticalAlign>Middle</VerticalAlign></Style>
                     </Textbox>
                     <rd:Selected>true</rd:Selected>
                   </CellContents>
@@ -354,7 +298,7 @@
                           <TextRuns>
                             <TextRun>
                               <Value>=Fields!SoLuot.Value</Value>
-                              <Style />
+                              <Style><FontFamily>Times New Roman</FontFamily><FontSize>11pt</FontSize></Style>
                             </TextRun>
                           </TextRuns>
                           <Style />
@@ -363,21 +307,21 @@
                       <rd:DefaultName>TenLoai</rd:DefaultName>
                       <Style>
                         <Border>
-                          <Color>LightGrey</Color>
+                          <Color>Black</Color>
                           <Style>Solid</Style>
-                        </Border>
-                        <PaddingLeft>2pt</PaddingLeft>
-                        <PaddingRight>2pt</PaddingRight>
+                        <Width>0.5pt</Width></Border>
+                        <PaddingLeft>3pt</PaddingLeft>
+                        <PaddingRight>3pt</PaddingRight>
                         <PaddingTop>2pt</PaddingTop>
                         <PaddingBottom>2pt</PaddingBottom>
-                      </Style>
+                      <VerticalAlign>Middle</VerticalAlign></Style>
                     </Textbox>
                   </CellContents>
                 </TablixCell>
               </TablixCells>
             </TablixRow>
           <TablixRow>
-              <Height>0.6cm</Height>
+              <Height>0.78cm</Height>
               <TablixCells>
                 <TablixCell>
                   <CellContents>
@@ -389,7 +333,7 @@
                           <TextRuns>
                             <TextRun>
                               <Value />
-                              <Style />
+                              <Style><FontFamily>Times New Roman</FontFamily><FontSize>11pt</FontSize><FontWeight>Bold</FontWeight></Style>
                             </TextRun>
                           </TextRuns>
                           <Style />
@@ -398,14 +342,14 @@
                       <rd:DefaultName>Total0</rd:DefaultName>
                       <Style>
                         <Border>
-                          <Color>LightGrey</Color>
+                          <Color>Black</Color>
                           <Style>Solid</Style>
-                        </Border>
-                        <PaddingLeft>2pt</PaddingLeft>
-                        <PaddingRight>2pt</PaddingRight>
+                        <Width>0.5pt</Width></Border>
+                        <PaddingLeft>3pt</PaddingLeft>
+                        <PaddingRight>3pt</PaddingRight>
                         <PaddingTop>2pt</PaddingTop>
                         <PaddingBottom>2pt</PaddingBottom>
-                      </Style>
+                      <VerticalAlign>Middle</VerticalAlign></Style>
                     </Textbox>
                   </CellContents>
                 </TablixCell>
@@ -419,7 +363,7 @@
                           <TextRuns>
                             <TextRun>
                               <Value>Tổng cộng</Value>
-                              <Style />
+                              <Style><FontFamily>Times New Roman</FontFamily><FontSize>11pt</FontSize><FontWeight>Bold</FontWeight></Style>
                             </TextRun>
                           </TextRuns>
                           <Style />
@@ -428,14 +372,14 @@
                       <rd:DefaultName>Total1</rd:DefaultName>
                       <Style>
                         <Border>
-                          <Color>LightGrey</Color>
+                          <Color>Black</Color>
                           <Style>Solid</Style>
-                        </Border>
-                        <PaddingLeft>2pt</PaddingLeft>
-                        <PaddingRight>2pt</PaddingRight>
+                        <Width>0.5pt</Width></Border>
+                        <PaddingLeft>3pt</PaddingLeft>
+                        <PaddingRight>3pt</PaddingRight>
                         <PaddingTop>2pt</PaddingTop>
                         <PaddingBottom>2pt</PaddingBottom>
-                      </Style>
+                      <VerticalAlign>Middle</VerticalAlign></Style>
                     </Textbox>
                   </CellContents>
                 </TablixCell>
@@ -449,7 +393,7 @@
                           <TextRuns>
                             <TextRun>
                               <Value />
-                              <Style />
+                              <Style><FontFamily>Times New Roman</FontFamily><FontSize>11pt</FontSize><FontWeight>Bold</FontWeight></Style>
                             </TextRun>
                           </TextRuns>
                           <Style />
@@ -458,14 +402,14 @@
                       <rd:DefaultName>Total2</rd:DefaultName>
                       <Style>
                         <Border>
-                          <Color>LightGrey</Color>
+                          <Color>Black</Color>
                           <Style>Solid</Style>
-                        </Border>
-                        <PaddingLeft>2pt</PaddingLeft>
-                        <PaddingRight>2pt</PaddingRight>
+                        <Width>0.5pt</Width></Border>
+                        <PaddingLeft>3pt</PaddingLeft>
+                        <PaddingRight>3pt</PaddingRight>
                         <PaddingTop>2pt</PaddingTop>
                         <PaddingBottom>2pt</PaddingBottom>
-                      </Style>
+                      <VerticalAlign>Middle</VerticalAlign></Style>
                     </Textbox>
                   </CellContents>
                 </TablixCell>
@@ -479,7 +423,7 @@
                           <TextRuns>
                             <TextRun>
                               <Value />
-                              <Style />
+                              <Style><FontFamily>Times New Roman</FontFamily><FontSize>11pt</FontSize><FontWeight>Bold</FontWeight></Style>
                             </TextRun>
                           </TextRuns>
                           <Style />
@@ -488,14 +432,14 @@
                       <rd:DefaultName>Total3</rd:DefaultName>
                       <Style>
                         <Border>
-                          <Color>LightGrey</Color>
+                          <Color>Black</Color>
                           <Style>Solid</Style>
-                        </Border>
-                        <PaddingLeft>2pt</PaddingLeft>
-                        <PaddingRight>2pt</PaddingRight>
+                        <Width>0.5pt</Width></Border>
+                        <PaddingLeft>3pt</PaddingLeft>
+                        <PaddingRight>3pt</PaddingRight>
                         <PaddingTop>2pt</PaddingTop>
                         <PaddingBottom>2pt</PaddingBottom>
-                      </Style>
+                      <VerticalAlign>Middle</VerticalAlign></Style>
                     </Textbox>
                   </CellContents>
                 </TablixCell>
@@ -509,7 +453,7 @@
                           <TextRuns>
                             <TextRun>
                               <Value>=Sum(Fields!SoLuot.Value)</Value>
-                              <Style />
+                              <Style><FontFamily>Times New Roman</FontFamily><FontSize>11pt</FontSize><FontWeight>Bold</FontWeight></Style>
                             </TextRun>
                           </TextRuns>
                           <Style />
@@ -518,14 +462,14 @@
                       <rd:DefaultName>Total4</rd:DefaultName>
                       <Style>
                         <Border>
-                          <Color>LightGrey</Color>
+                          <Color>Black</Color>
                           <Style>Solid</Style>
-                        </Border>
-                        <PaddingLeft>2pt</PaddingLeft>
-                        <PaddingRight>2pt</PaddingRight>
+                        <Width>0.5pt</Width></Border>
+                        <PaddingLeft>3pt</PaddingLeft>
+                        <PaddingRight>3pt</PaddingRight>
                         <PaddingTop>2pt</PaddingTop>
                         <PaddingBottom>2pt</PaddingBottom>
-                      </Style>
+                      <VerticalAlign>Middle</VerticalAlign></Style>
                     </Textbox>
                   </CellContents>
                 </TablixCell>
@@ -554,32 +498,32 @@
           <TablixMember><KeepWithGroup>Before</KeepWithGroup></TablixMember></TablixMembers>
         </TablixRowHierarchy>
         <DataSetName>DataSetLuotPhucVu</DataSetName>
-        <Top>2.2cm</Top>
+        <Top>0cm</Top>
         <Left>0cm</Left>
-        <Height>1.8cm</Height>
-        <Width>16cm</Width>
+        <Height>2.18cm</Height>
+        <Width>18cm</Width>
         <ZIndex>1</ZIndex>
         <Style>
           <Border>
             <Style>None</Style>
           </Border>
         </Style>
-      </Tablix>
+      <NoRowsMessage>Không có dữ liệu phù hợp trong khoảng ngày đã chọn.</NoRowsMessage></Tablix>
     </ReportItems>
-    <Height>2in</Height>
+    <Height>2.18cm</Height>
     <Style />
   </Body>
-  <Width>16cm</Width>
+  <Width>18cm</Width>
   <Page>
     <PageHeight>29.7cm</PageHeight>
     <PageWidth>21cm</PageWidth>
-    <LeftMargin>2cm</LeftMargin>
-    <RightMargin>2cm</RightMargin>
-    <TopMargin>2cm</TopMargin>
-    <BottomMargin>2cm</BottomMargin>
+    <LeftMargin>1.4cm</LeftMargin>
+    <RightMargin>1.4cm</RightMargin>
+    <TopMargin>1.4cm</TopMargin>
+    <BottomMargin>1.4cm</BottomMargin>
     <ColumnSpacing>0.13cm</ColumnSpacing>
     <Style />
-  </Page>
+  <PageHeader><Height>1.9cm</Height><PrintOnFirstPage>true</PrintOnFirstPage><PrintOnLastPage>true</PrintOnLastPage><ReportItems><Textbox Name="TieuDe"><CanGrow>true</CanGrow><Paragraphs><Paragraph><TextRuns><TextRun><Value>BÁO CÁO LƯỢT PHỤC VỤ THEO BÀN</Value><Style><FontFamily>Times New Roman</FontFamily><FontSize>16pt</FontSize><FontWeight>Bold</FontWeight></Style></TextRun></TextRuns><Style><TextAlign>Center</TextAlign></Style></Paragraph></Paragraphs><Top>0cm</Top><Left>0cm</Left><Height>0.8cm</Height><Width>18cm</Width></Textbox><Textbox Name="KyBaoCao"><CanGrow>true</CanGrow><Paragraphs><Paragraph><TextRuns><TextRun><Value>=Parameters!KhoangNgay.Value</Value><Style><FontFamily>Times New Roman</FontFamily><FontSize>11pt</FontSize></Style></TextRun></TextRuns><Style><TextAlign>Center</TextAlign></Style></Paragraph></Paragraphs><Top>0.92cm</Top><Left>0cm</Left><Height>0.56cm</Height><Width>18cm</Width></Textbox></ReportItems></PageHeader></Page>
   <AutoRefresh>0</AutoRefresh>
   <DataSources>
     <DataSource Name="QLBHDataSet">

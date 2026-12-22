@@ -29,7 +29,7 @@ namespace RestaurantManagement.GUI
             //
             this.labelTuNgay.Location = new System.Drawing.Point(16, 20);
             this.labelTuNgay.Name = "labelTuNgay";
-            this.labelTuNgay.Size = new System.Drawing.Size(62, 24);
+            this.labelTuNgay.Size = new System.Drawing.Size(76, 24);
             this.labelTuNgay.TabIndex = 0;
             this.labelTuNgay.Text = "Từ ngày";
             //
@@ -37,16 +37,16 @@ namespace RestaurantManagement.GUI
             //
             this.dateTuNgay.CustomFormat = "dd/MM/yyyy";
             this.dateTuNgay.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
-            this.dateTuNgay.Location = new System.Drawing.Point(82, 17);
+            this.dateTuNgay.Location = new System.Drawing.Point(100, 17);
             this.dateTuNgay.Name = "dateTuNgay";
             this.dateTuNgay.Size = new System.Drawing.Size(137, 26);
             this.dateTuNgay.TabIndex = 1;
             //
             // labelDenNgay
             //
-            this.labelDenNgay.Location = new System.Drawing.Point(237, 20);
+            this.labelDenNgay.Location = new System.Drawing.Point(250, 20);
             this.labelDenNgay.Name = "labelDenNgay";
-            this.labelDenNgay.Size = new System.Drawing.Size(66, 24);
+            this.labelDenNgay.Size = new System.Drawing.Size(76, 24);
             this.labelDenNgay.TabIndex = 2;
             this.labelDenNgay.Text = "Đến ngày";
             //
@@ -54,14 +54,14 @@ namespace RestaurantManagement.GUI
             //
             this.dateDenNgay.CustomFormat = "dd/MM/yyyy";
             this.dateDenNgay.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
-            this.dateDenNgay.Location = new System.Drawing.Point(308, 17);
+            this.dateDenNgay.Location = new System.Drawing.Point(334, 17);
             this.dateDenNgay.Name = "dateDenNgay";
             this.dateDenNgay.Size = new System.Drawing.Size(137, 26);
             this.dateDenNgay.TabIndex = 3;
             //
             // buttonXemBaoCao
             //
-            this.buttonXemBaoCao.Location = new System.Drawing.Point(463, 15);
+            this.buttonXemBaoCao.Location = new System.Drawing.Point(489, 15);
             this.buttonXemBaoCao.Name = "buttonXemBaoCao";
             this.buttonXemBaoCao.Size = new System.Drawing.Size(134, 32);
             this.buttonXemBaoCao.TabIndex = 4;
@@ -70,7 +70,7 @@ namespace RestaurantManagement.GUI
             //
             // buttonQuayLai
             //
-            this.buttonQuayLai.Location = new System.Drawing.Point(615, 15);
+            this.buttonQuayLai.Location = new System.Drawing.Point(641, 15);
             this.buttonQuayLai.Name = "buttonQuayLai";
             this.buttonQuayLai.Size = new System.Drawing.Size(188, 32);
             this.buttonQuayLai.TabIndex = 5;
@@ -89,9 +89,9 @@ namespace RestaurantManagement.GUI
             this.reportViewer1.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
             | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.reportViewer1.Location = new System.Drawing.Point(16, 88);
+            this.reportViewer1.Location = new System.Drawing.Point(16, 122);
             this.reportViewer1.Name = "reportViewer1";
-            this.reportViewer1.Size = new System.Drawing.Size(818, 435);
+            this.reportViewer1.Size = new System.Drawing.Size(818, 401);
             this.reportViewer1.TabIndex = 7;
             //
             // BaoCaoControl

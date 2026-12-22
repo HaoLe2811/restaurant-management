@@ -31,7 +31,7 @@ namespace RestaurantManagement.GUI
             //
             this.labelTuNgay.Location = new System.Drawing.Point(16, 20);
             this.labelTuNgay.Name = "labelTuNgay";
-            this.labelTuNgay.Size = new System.Drawing.Size(80, 24);
+            this.labelTuNgay.Size = new System.Drawing.Size(76, 24);
             this.labelTuNgay.TabIndex = 0;
             this.labelTuNgay.Text = "Từ ngày";
             //
@@ -48,7 +48,7 @@ namespace RestaurantManagement.GUI
             //
             this.labelDenNgay.Location = new System.Drawing.Point(250, 20);
             this.labelDenNgay.Name = "labelDenNgay";
-            this.labelDenNgay.Size = new System.Drawing.Size(80, 24);
+            this.labelDenNgay.Size = new System.Drawing.Size(76, 24);
             this.labelDenNgay.TabIndex = 2;
             this.labelDenNgay.Text = "Đến ngày";
             //
@@ -82,7 +82,7 @@ namespace RestaurantManagement.GUI
             //
             // buttonXemBaoCao
             //
-            this.buttonXemBaoCao.Location = new System.Drawing.Point(489, 52);
+            this.buttonXemBaoCao.Location = new System.Drawing.Point(489, 15);
             this.buttonXemBaoCao.Name = "buttonXemBaoCao";
             this.buttonXemBaoCao.Size = new System.Drawing.Size(134, 32);
             this.buttonXemBaoCao.TabIndex = 6;
@@ -92,7 +92,7 @@ namespace RestaurantManagement.GUI
             //
             // buttonQuayLai
             //
-            this.buttonQuayLai.Location = new System.Drawing.Point(641, 52);
+            this.buttonQuayLai.Location = new System.Drawing.Point(641, 15);
             this.buttonQuayLai.Name = "buttonQuayLai";
             this.buttonQuayLai.Size = new System.Drawing.Size(188, 32);
             this.buttonQuayLai.TabIndex = 7;
