@@ -53,14 +53,6 @@ namespace RestaurantManagement.DAL
                 return Convert.ToString(LayMot(c, null, "SELECT v.TenVaiTro FROM dbo.TaiKhoan a JOIN dbo.VaiTro v ON v.MaVaiTro=a.MaVaiTro WHERE a.MaTaiKhoan=@ma AND a.DangHoatDong=1", P("@ma", ma)));
             }
         }
-        public int LayTaiKhoanDemo(string ten)
-        {
-            using (var c = TaoKetNoi())
-            {
-                c.Open();
-                return Convert.ToInt32(LayMot(c, null, "SELECT MaTaiKhoan FROM dbo.TaiKhoan WHERE TenDangNhap=@ten AND DangHoatDong=1", P("@ten", ten)));
-            }
-        }
         public List<DonThanhToanDTO> LayDonDangMo()
         {
             var ds = new List<DonThanhToanDTO>();
@@ -109,26 +101,12 @@ WHERE d.MaDon=@don AND d.ThoiDiemDong IS NULL AND b.TrangThai=N'Đang phục v�
                 if(m.BepChuaXong)
                     throw new InvalidOperationException("Còn món bếp chưa làm xong.");
         }
-        private GiaoDichThanhToanDTO LayGiaoDichMo(SqlConnection c,SqlTransaction t,int maHoaDon)
-        {
-            using(var cmd=Lenh(c,t,"SELECT MaGiaoDich,MaHoaDon,SoTien,HetHan,TrangThai,ThoiDiemKetQua FROM dbo.GiaoDichThanhToan WHERE MaHoaDon=@hd AND DangMo=1",P("@hd",maHoaDon)))
-            using(var r=cmd.ExecuteReader()) return r.Read()?DocGiaoDich(r):null;
-        }
-        private GiaoDichThanhToanDTO DocGiaoDich(SqlDataReader r)
-        {
-            return new GiaoDichThanhToanDTO{MaGiaoDich=r.GetGuid(0),MaHoaDon=r.GetInt32(1),SoTien=r.GetDecimal(2),HetHan=r.GetDateTime(3),TrangThai=r.GetString(4),ThoiDiemKetQua=r.IsDBNull(5)?(DateTime?)null:r.GetDateTime(5)};
-        }
-        public GiaoDichThanhToanDTO LayGiaoDichMo(int maHoaDon)
-        {
-            using(var c=TaoKetNoi()){c.Open();return LayGiaoDichMo(c,null,maHoaDon);}
-        }
         public HoaDonDTO MoHoaDon(int maDon,int maThuNgan)
         {
             return GiaoDich((c,t)=>{
                 var h=DocDon(c,t,maDon);
                 var cu=LayHoaDon(c,t,maDon);
                 if(cu!=null && cu.TrangThai=="Đã thanh toán") throw new InvalidOperationException("Đơn đã thanh toán.");
-                if(cu!=null && LayGiaoDichMo(c,t,cu.MaHoaDon)!=null) return cu;
                 // Chỉ tạo hóa đơn nháp khi tất cả món đã ở trạng thái kết thúc.
                 try { KiemTraMon(h); } catch(InvalidOperationException) { return h; }
                 if(cu==null)
@@ -161,63 +139,7 @@ WHERE d.MaDon=@don AND d.ThoiDiemDong IS NULL AND b.TrangThai=N'Đang phục v�
         {
             return GiaoDich((c,t)=>{
                 var cu=KiemTraLai(c,t,h);
-                if(LayGiaoDichMo(c,t,cu.MaHoaDon)!=null) throw new InvalidOperationException("Còn giao dịch ví. Kiểm tra kết quả trước khi đổi phương thức.");
                 DongDon(c,t,cu,nv,tien,"Tiền mặt");return cu.MaHoaDon;
-            });
-        }
-        public GiaoDichThanhToanDTO TaoGiaoDich(HoaDonDTO h)
-        {
-            return GiaoDich((c,t)=>{
-                var cu=KiemTraLai(c,t,h);
-                var gd=LayGiaoDichMo(c,t,cu.MaHoaDon); if(gd!=null) return gd;
-                if(cu.CanThu<=0) throw new InvalidOperationException("Không cần thu thêm tiền.");
-                var id=Guid.NewGuid();
-                Ghi(c,t,@"INSERT dbo.GiaoDichThanhToan(MaGiaoDich,MaHoaDon,SoTien,ThoiDiemTao,HetHan,TrangThai,DangMo)
-SELECT @id,@hd,@tien,SYSDATETIME(),DATEADD(minute,HanQRPhut,SYSDATETIME()),N'Đang chờ',1 FROM dbo.CaiDatThanhToan WHERE Ma=1;
-INSERT dbo.CongThanhToanMoPhong(MaGiaoDich,MaHoaDon,SoTien,HetHan) SELECT MaGiaoDich,MaHoaDon,SoTien,HetHan FROM dbo.GiaoDichThanhToan WHERE MaGiaoDich=@id;",P("@id",id),P("@hd",cu.MaHoaDon),P("@tien",cu.CanThu));
-                return LayGiaoDichMo(c,t,cu.MaHoaDon);
-            });
-        }
-        // Dữ liệu phía cổng mô phỏng, tách khỏi trạng thái hóa đơn của ứng dụng.
-        public GiaoDichThanhToanDTO DocCongMoPhong(Guid id,string ketQua)
-        {
-            return GiaoDich((c,t)=>{
-                Ghi(c,t,"UPDATE dbo.CongThanhToanMoPhong SET TrangThai=N'Hết hạn',ThoiDiemKetQua=SYSDATETIME() WHERE MaGiaoDich=@id AND TrangThai=N'Đang chờ' AND HetHan<=SYSDATETIME()",P("@id",id));
-                if(ketQua!=null) Ghi(c,t,"UPDATE dbo.CongThanhToanMoPhong SET TrangThai=@kq,ThoiDiemKetQua=SYSDATETIME() WHERE MaGiaoDich=@id AND TrangThai=N'Đang chờ' AND HetHan>SYSDATETIME()",P("@id",id),P("@kq",ketQua));
-                using(var cmd=Lenh(c,t,"SELECT MaGiaoDich,MaHoaDon,SoTien,HetHan,TrangThai,ThoiDiemKetQua FROM dbo.CongThanhToanMoPhong WHERE MaGiaoDich=@id",P("@id",id)))
-                using(var r=cmd.ExecuteReader()) {if(!r.Read()) throw new InvalidOperationException("Cổng không tìm thấy giao dịch.");return DocGiaoDich(r);}
-            });
-        }
-        public bool NhanKetQua(HoaDonDTO h,int nv,GiaoDichThanhToanDTO kq)
-        {
-            return GiaoDich((c,t)=>{
-                // Khóa đơn trước như luồng tiền mặt và tạo QR, kể cả khi đơn đã đóng.
-                LayMot(c,t,"SELECT MaDon FROM dbo.DonGoiMon WITH (UPDLOCK,HOLDLOCK) WHERE MaDon=@don",P("@don",h.MaDon));
-                var cu=LayHoaDon(c,t,h.MaDon);
-                if(cu==null || cu.MaHoaDon!=kq.MaHoaDon) throw new InvalidOperationException("Sai mã hóa đơn.");
-                GiaoDichThanhToanDTO gd;
-                using(var cmd=Lenh(c,t,@"SELECT MaGiaoDich,MaHoaDon,SoTien,HetHan,TrangThai,ThoiDiemKetQua
-FROM dbo.GiaoDichThanhToan WHERE MaGiaoDich=@id AND MaHoaDon=@hd",P("@id",kq.MaGiaoDich),P("@hd",cu.MaHoaDon)))
-                using(var r=cmd.ExecuteReader()) gd=r.Read()?DocGiaoDich(r):null;
-                if(gd==null || gd.SoTien!=kq.SoTien || gd.HetHan!=kq.HetHan)
-                    throw new InvalidOperationException("Kết quả không khớp giao dịch của hóa đơn.");
-                if(gd.TrangThai!="Đang chờ")
-                {
-                    if(gd.TrangThai!=kq.TrangThai || gd.ThoiDiemKetQua!=kq.ThoiDiemKetQua)
-                        throw new InvalidOperationException("Kết quả không khớp trạng thái đã ghi nhận.");
-                    return gd.TrangThai=="Thành công";
-                }
-                if(kq.TrangThai=="Đang chờ") return false;
-                if(kq.TrangThai=="Thành công")
-                {
-                    if(!kq.ThoiDiemKetQua.HasValue || kq.ThoiDiemKetQua.Value>gd.HetHan) throw new InvalidOperationException("Giao dịch thành công ngoài thời hạn; cần đối soát.");
-                    cu=KiemTraLai(c,t,h);
-                    if(cu.CanThu!=kq.SoTien) throw new InvalidOperationException("Số tiền giao dịch không đúng.");
-                    DongDon(c,t,cu,nv,kq.SoTien,"Ví điện tử");
-                }
-                else if(kq.TrangThai!="Thất bại" && kq.TrangThai!="Hết hạn") throw new InvalidOperationException("Kết quả không hợp lệ.");
-                Ghi(c,t,"UPDATE dbo.GiaoDichThanhToan SET TrangThai=@kq,DangMo=@mo,ThoiDiemKetQua=@luc WHERE MaGiaoDich=@id AND TrangThai=N'Đang chờ'",P("@kq",kq.TrangThai),P("@mo",kq.TrangThai=="Thành công"),P("@luc",(object)kq.ThoiDiemKetQua??DBNull.Value),P("@id",kq.MaGiaoDich));
-                return kq.TrangThai=="Thành công";
             });
         }
         public List<HoaDonDTO> LichSu(DateTime tu,DateTime den,int? ma)
@@ -229,14 +151,6 @@ FROM dbo.GiaoDichThanhToan WHERE MaGiaoDich=@id AND MaHoaDon=@hd",P("@id",kq.MaG
                 using(var r=cmd.ExecuteReader()) while(r.Read()) ids.Add(r.GetInt32(0));
                 foreach(int id in ids) ds.Add(LayHoaDon(c,null,id));
             }return ds;
-        }
-        public int LayHanQR()
-        {
-            using (var c = TaoKetNoi()) { c.Open(); return Convert.ToInt32(LayMot(c,null,"SELECT HanQRPhut FROM dbo.CaiDatThanhToan WHERE Ma=1")); }
-        }
-        public void CaiDatHanQR(int phut)
-        {
-            using(var c=TaoKetNoi()){c.Open();Ghi(c,null,"UPDATE dbo.CaiDatThanhToan SET HanQRPhut=@p WHERE Ma=1",P("@p",phut));}
         }
     }
 }

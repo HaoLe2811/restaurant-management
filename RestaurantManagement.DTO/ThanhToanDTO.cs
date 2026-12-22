@@ -39,14 +39,4 @@ namespace RestaurantManagement.DTO
         public decimal CocDu { get { return Math.Max(0, TienCoc - TongTien); } }
         public List<MonThanhToanDTO> DanhSachMon { get; set; } = new List<MonThanhToanDTO>();
     }
-    public class GiaoDichThanhToanDTO
-    {
-        public Guid MaGiaoDich { get; set; }
-        public int MaHoaDon { get; set; }
-        public decimal SoTien { get; set; }
-        public DateTime HetHan { get; set; }
-        public string TrangThai { get; set; }
-        public DateTime? ThoiDiemKetQua { get; set; }
-        public string ChuKy { get; set; }
-    }
 }
