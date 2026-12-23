@@ -83,12 +83,12 @@ DECLARE @kichBan table (TenBan nvarchar(60), TrangThaiBan nvarchar(30), TrangTha
 INSERT @kichBan VALUES
     (N'Bàn phòng riêng 01',N'Sẵn sàng',NULL,0),
     (N'Bàn phòng riêng 02',N'Sẵn sàng',NULL,0),
-    (N'Bàn phòng riêng 03',N'Đang phục vụ',N'Đã gửi bếp',0),
+    (N'Bàn phòng riêng 03',N'Đang phục vụ',N'Đang chế biến',0),
     (N'Bàn phòng riêng 04',N'Đang phục vụ',N'Đang chế biến',0),
     (N'Bàn phòng riêng 05',N'Đang phục vụ',N'Sẵn sàng phục vụ',0),
     (N'Bàn phòng riêng 06',N'Đang phục vụ',N'Đã phục vụ',0),
     (N'Bàn phòng riêng 07',N'Chờ dọn',N'Đã phục vụ',1),
-    (N'Bàn phòng riêng 08',N'Đang phục vụ',N'Đã gửi bếp',0);
+    (N'Bàn phòng riêng 08',N'Đang phục vụ',N'Đang chế biến',0);
 
 DECLARE @banMoi table (MaBan int,TenBan nvarchar(60));
 INSERT dbo.BanAn(MaKhuVuc,TenBan,SucChua,TrangThai)

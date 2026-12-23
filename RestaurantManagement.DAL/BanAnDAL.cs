@@ -7,6 +7,15 @@ namespace RestaurantManagement.DAL
 {
     public class BanAnDAL
     {
+        // Trạng thái của bàn b khi vừa trống: có phiếu hẹn gần giờ thì giữ "Đã đặt", không thì "Sẵn sàng".
+        // Dùng chung cho dọn bàn, trả bàn và hủy phiếu.
+        internal const string TrangThaiKhiTrong = @"CASE
+                    WHEN EXISTS (SELECT 1 FROM dbo.PhieuDatBan p WITH (UPDLOCK,HOLDLOCK)
+                                 WHERE p.MaBan = b.MaBan AND p.TrangThai = N'Đã đặt'
+                                   AND p.GioHen >= DATEADD(minute,-15,SYSDATETIME())
+                                   AND p.GioHen <= DATEADD(minute,30,SYSDATETIME()))
+                    THEN N'Đã đặt' ELSE N'Sẵn sàng' END";
+
         public List<BanAnDTO> LayDanhSachBan()
         {
             var danhSach = new List<BanAnDTO>();
@@ -96,13 +105,7 @@ namespace RestaurantManagement.DAL
         {
             using (var ketNoi = KetNoi.Tao())
             using (var lenh = new SqlCommand(@"
-                DECLARE @hienTai datetime2 = SYSDATETIME();
-                UPDATE b SET TrangThai = CASE
-                    WHEN EXISTS (SELECT 1 FROM dbo.PhieuDatBan p WITH (UPDLOCK,HOLDLOCK)
-                                 WHERE p.MaBan = b.MaBan AND p.TrangThai = N'Đã đặt'
-                                   AND p.GioHen >= DATEADD(minute,-15,@hienTai)
-                                   AND p.GioHen <= DATEADD(minute,30,@hienTai))
-                    THEN N'Đã đặt' ELSE N'Sẵn sàng' END
+                UPDATE b SET TrangThai = " + TrangThaiKhiTrong + @"
                 OUTPUT inserted.TrangThai
                 FROM dbo.BanAn b WITH (UPDLOCK,HOLDLOCK)
                 WHERE b.MaBan = @ban AND b.TrangThai = N'Chờ dọn'
@@ -111,6 +114,37 @@ namespace RestaurantManagement.DAL
                 lenh.Parameters.Add("@ban", System.Data.SqlDbType.Int).Value = maBan;
                 ketNoi.Open();
                 return lenh.ExecuteScalar() as string;
+            }
+        }
+
+        // Khách đã nhận bàn nhưng về mà không gọi món: hủy phiếu và trả bàn.
+        // Trả về trạng thái mới của bàn, null nếu bàn đang có đơn.
+        public string TraBan(int maBan)
+        {
+            using (var ketNoi = KetNoi.Tao())
+            {
+                ketNoi.Open();
+                using (var giaoDich = ketNoi.BeginTransaction())
+                using (var lenh = new SqlCommand(@"
+                    UPDATE b SET TrangThai = " + TrangThaiKhiTrong + @"
+                    FROM dbo.BanAn b WITH (UPDLOCK,HOLDLOCK)
+                    WHERE b.MaBan = @ban AND b.TrangThai = N'Đang phục vụ'
+                      AND NOT EXISTS (SELECT 1 FROM dbo.DonGoiMon WHERE MaBan = @ban AND ThoiDiemDong IS NULL);
+                    IF @@ROWCOUNT = 1
+                    BEGIN
+                        UPDATE p SET TrangThai = N'Đã hủy'
+                        FROM dbo.PhieuDatBan p
+                        WHERE p.MaBan = @ban AND p.TrangThai = N'Đã nhận bàn'
+                          AND CAST(p.GioHen AS date) = CAST(SYSDATETIME() AS date)
+                          AND NOT EXISTS (SELECT 1 FROM dbo.DonGoiMon d WHERE d.MaPhieu = p.MaPhieu);
+                        SELECT TrangThai FROM dbo.BanAn WHERE MaBan = @ban;
+                    END", ketNoi, giaoDich))
+                {
+                    lenh.Parameters.Add("@ban", System.Data.SqlDbType.Int).Value = maBan;
+                    string trangThai = lenh.ExecuteScalar() as string;
+                    giaoDich.Commit();
+                    return trangThai;
+                }
             }
         }
 

@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Data.SqlClient;
 using System.Windows.Forms;
 using RestaurantManagement.BLL;
 using RestaurantManagement.DTO;
@@ -9,17 +8,20 @@ namespace RestaurantManagement.GUI
 {
     public partial class ThucDonControl : UserControl
     {
-        private readonly ThucDonBLL thucDonBll = new ThucDonBLL();
+        private readonly ThucDonBLL thucDonBll;
         private bool dangTaiDuLieu = false;
 
+        // Constructor không tham số dùng để mở được màn hình trong Designer.
         public ThucDonControl()
         {
             InitializeComponent();
-            if (!DesignMode)
-            {
-                comboTinhTrang.SelectedIndex = 0;
-                TaiDuLieuBanDau();
-            }
+            comboTinhTrang.SelectedIndex = 0;
+        }
+
+        public ThucDonControl(PhienDangNhap phien) : this()
+        {
+            thucDonBll = new ThucDonBLL(phien);
+            TaiDuLieuBanDau();
         }
 
         private void TaiDuLieuBanDau()
@@ -29,10 +31,9 @@ namespace RestaurantManagement.GUI
                 TaiDanhSachNhomMon();
                 TaiDanhSachMonAn();
             }
-            catch (SqlException ex)
+            catch (Exception loi)
             {
-                MessageBox.Show("Không đọc được dữ liệu thực đơn từ SQL Server.\n\n" + ex.Message,
-                    "Kết nối SQL Server", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                ThongBao.HienThiLoi(this, loi);
             }
         }
 
@@ -105,9 +106,9 @@ namespace RestaurantManagement.GUI
             {
                 TaiDanhSachMonAn();
             }
-            catch (SqlException ex)
+            catch (Exception loi)
             {
-                MessageBox.Show("Lỗi tìm kiếm món ăn: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                ThongBao.HienThiLoi(this, loi);
             }
         }
 
@@ -120,9 +121,9 @@ namespace RestaurantManagement.GUI
             {
                 TaiDanhSachMonAn();
             }
-            catch (SqlException ex)
+            catch (Exception loi)
             {
-                MessageBox.Show("Lỗi lọc món ăn: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                ThongBao.HienThiLoi(this, loi);
             }
         }
 
@@ -131,6 +132,7 @@ namespace RestaurantManagement.GUI
             if (gridNhomMon.CurrentRow?.DataBoundItem is NhomMonDTO nhom)
             {
                 textTenNhom.Text = nhom.TenNhom;
+                checkNuocUong.Checked = nhom.LaNuocUong;
             }
         }
 
@@ -138,7 +140,7 @@ namespace RestaurantManagement.GUI
         {
             try
             {
-                string loi = thucDonBll.ThemNhomMon(textTenNhom.Text);
+                string loi = thucDonBll.ThemNhomMon(textTenNhom.Text, checkNuocUong.Checked);
                 if (!string.IsNullOrEmpty(loi))
                 {
                     MessageBox.Show(loi, "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
@@ -149,9 +151,9 @@ namespace RestaurantManagement.GUI
                 TaiDanhSachNhomMon();
                 TaiDanhSachMonAn();
             }
-            catch (SqlException ex)
+            catch (Exception loi)
             {
-                MessageBox.Show("Lỗi thêm nhóm món: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                ThongBao.HienThiLoi(this, loi);
             }
         }
 
@@ -165,7 +167,7 @@ namespace RestaurantManagement.GUI
 
             try
             {
-                string loi = thucDonBll.SuaNhomMon(nhom.MaNhomMon, textTenNhom.Text);
+                string loi = thucDonBll.SuaNhomMon(nhom.MaNhomMon, textTenNhom.Text, checkNuocUong.Checked);
                 if (!string.IsNullOrEmpty(loi))
                 {
                     MessageBox.Show(loi, "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
@@ -175,9 +177,9 @@ namespace RestaurantManagement.GUI
                 TaiDanhSachNhomMon();
                 TaiDanhSachMonAn();
             }
-            catch (SqlException ex)
+            catch (Exception loi)
             {
-                MessageBox.Show("Lỗi sửa nhóm món: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                ThongBao.HienThiLoi(this, loi);
             }
         }
 
@@ -206,9 +208,9 @@ namespace RestaurantManagement.GUI
                 TaiDanhSachNhomMon();
                 TaiDanhSachMonAn();
             }
-            catch (SqlException ex)
+            catch (Exception loi)
             {
-                MessageBox.Show("Lỗi xóa nhóm món: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                ThongBao.HienThiLoi(this, loi);
             }
         }
 
@@ -253,9 +255,9 @@ namespace RestaurantManagement.GUI
                 numericGiaBan.Value = 0;
                 TaiDanhSachMonAn();
             }
-            catch (SqlException ex)
+            catch (Exception loi)
             {
-                MessageBox.Show("Lỗi thêm món ăn: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                ThongBao.HienThiLoi(this, loi);
             }
         }
 
@@ -278,9 +280,9 @@ namespace RestaurantManagement.GUI
 
                 TaiDanhSachMonAn();
             }
-            catch (SqlException ex)
+            catch (Exception loi)
             {
-                MessageBox.Show("Lỗi sửa món ăn: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                ThongBao.HienThiLoi(this, loi);
             }
         }
 
@@ -315,9 +317,9 @@ namespace RestaurantManagement.GUI
 
                 TaiDanhSachMonAn();
             }
-            catch (SqlException ex)
+            catch (Exception loi)
             {
-                MessageBox.Show("Lỗi xóa món ăn: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                ThongBao.HienThiLoi(this, loi);
             }
         }
 

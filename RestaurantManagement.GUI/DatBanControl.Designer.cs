@@ -21,6 +21,8 @@ namespace RestaurantManagement.GUI
         private Label nhan2;
         private Label nhan3;
         private Label nhan4;
+        private Label nhan5;
+        private TextBox textGhiChu;
         private Label labelTim;
         private TextBox textTim;
         private System.Windows.Forms.ComboBox comboLoc;
@@ -56,6 +58,8 @@ namespace RestaurantManagement.GUI
             this.nhan2 = new System.Windows.Forms.Label();
             this.nhan3 = new System.Windows.Forms.Label();
             this.nhan4 = new System.Windows.Forms.Label();
+            this.nhan5 = new System.Windows.Forms.Label();
+            this.textGhiChu = new System.Windows.Forms.TextBox();
             ((System.ComponentModel.ISupportInitialize)(this.numericSoKhach)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.gridPhieu)).BeginInit();
             this.labelTim = new Label();
@@ -70,7 +74,7 @@ namespace RestaurantManagement.GUI
             this.textTim.Enter += new System.EventHandler(this.OSo_Enter);
             this.textTim.Location = new System.Drawing.Point(150, 239);
             this.textTim.Size = new System.Drawing.Size(220, 26);
-            this.textTim.TabIndex = 6;
+            this.textTim.TabIndex = 7;
             this.textTim.TextChanged += this.textTim_TextChanged;
             // 
             // textTenKhach
@@ -135,7 +139,7 @@ namespace RestaurantManagement.GUI
             this.buttonLuu.Location = new System.Drawing.Point(150, 199);
             this.buttonLuu.Name = "buttonLuu";
             this.buttonLuu.Size = new System.Drawing.Size(120, 30);
-            this.buttonLuu.TabIndex = 5;
+            this.buttonLuu.TabIndex = 6;
             this.buttonLuu.Text = "Lưu đặt bàn";
             this.buttonLuu.UseVisualStyleBackColor = true;
             this.buttonLuu.Click += new System.EventHandler(this.ButtonLuu_Click);
@@ -157,7 +161,8 @@ namespace RestaurantManagement.GUI
                     DefaultCellStyle = new DataGridViewCellStyle { Format = "dd/MM/yyyy HH:mm" } },
                 new DataGridViewTextBoxColumn { DataPropertyName = "SoKhach", HeaderText = "Số khách", FillWeight = 65 },
                 new DataGridViewTextBoxColumn { DataPropertyName = "TenBan", HeaderText = "Bàn", FillWeight = 75 },
-                new DataGridViewTextBoxColumn { DataPropertyName = "TrangThai", HeaderText = "Trạng thái" }
+                new DataGridViewTextBoxColumn { DataPropertyName = "TrangThai", HeaderText = "Trạng thái" },
+                new DataGridViewTextBoxColumn { DataPropertyName = "GhiChu", HeaderText = "Ghi chú" }
             });
             this.gridPhieu.Location = new System.Drawing.Point(16, 275);
             this.gridPhieu.Name = "gridPhieu";
@@ -167,7 +172,7 @@ namespace RestaurantManagement.GUI
             this.gridPhieu.RowHeadersVisible = false;
             this.gridPhieu.RowHeadersWidth = 62;
             this.gridPhieu.Size = new System.Drawing.Size(648, 169);
-            this.gridPhieu.TabIndex = 6;
+            this.gridPhieu.TabIndex = 8;
             this.gridPhieu.CurrentCellChanged += this.gridPhieu_CurrentCellChanged;
             // 
             // nhan0
@@ -209,6 +214,23 @@ namespace RestaurantManagement.GUI
             this.nhan4.Size = new System.Drawing.Size(125, 24);
             this.nhan4.TabIndex = 11;
             this.nhan4.Text = "Bàn";
+            //
+            // nhan5
+            //
+            this.nhan5.Location = new System.Drawing.Point(414, 24);
+            this.nhan5.Name = "nhan5";
+            this.nhan5.Size = new System.Drawing.Size(160, 24);
+            this.nhan5.TabIndex = 12;
+            this.nhan5.Text = "Ghi chú của khách";
+            //
+            // textGhiChu
+            //
+            this.textGhiChu.Location = new System.Drawing.Point(414, 50);
+            this.textGhiChu.MaxLength = 250;
+            this.textGhiChu.Multiline = true;
+            this.textGhiChu.Name = "textGhiChu";
+            this.textGhiChu.Size = new System.Drawing.Size(250, 70);
+            this.textGhiChu.TabIndex = 5;
             // 
             // DatBanControl
             // 
@@ -263,6 +285,8 @@ namespace RestaurantManagement.GUI
             this.Controls.Add(this.nhan2);
             this.Controls.Add(this.nhan3);
             this.Controls.Add(this.nhan4);
+            this.Controls.Add(this.nhan5);
+            this.Controls.Add(this.textGhiChu);
             this.Name = "DatBanControl";
             this.Size = new System.Drawing.Size(680, 460);
             this.Load += new System.EventHandler(this.DatBanControl_Load);

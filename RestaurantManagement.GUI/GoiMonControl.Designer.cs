@@ -11,6 +11,8 @@ namespace RestaurantManagement.GUI
         private Panel panelGoiMon;
         private Button buttonQuayLai;
         private Label labelDon;
+        private Label labelTimMon;
+        private TextBox textTimMon;
         private FlowLayoutPanel flowMenu;
         private DataGridView gridChiTiet;
         private Button buttonSua;
@@ -40,6 +42,8 @@ namespace RestaurantManagement.GUI
             this.panelGoiMon = new Panel();
             this.buttonQuayLai = new Button();
             this.labelDon = new Label();
+            this.labelTimMon = new Label();
+            this.textTimMon = new TextBox();
             this.flowMenu = new FlowLayoutPanel();
             this.gridChiTiet = new DataGridView();
             this.buttonSua = new Button();
@@ -86,9 +90,19 @@ namespace RestaurantManagement.GUI
             this.labelDon.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             this.labelDon.AutoEllipsis = true;
 
+            this.labelTimMon.Name = "labelTimMon";
+            this.labelTimMon.Location = new Point(8, 51);
+            this.labelTimMon.Size = new Size(76, 24);
+            this.labelTimMon.Text = "Tìm món";
+
+            this.textTimMon.Name = "textTimMon";
+            this.textTimMon.Location = new Point(88, 48);
+            this.textTimMon.Size = new Size(270, 26);
+            this.textTimMon.TextChanged += this.textTimMon_TextChanged;
+
             this.flowMenu.Name = "flowMenu";
-            this.flowMenu.Location = new Point(8, 48);
-            this.flowMenu.Size = new Size(350, 470);
+            this.flowMenu.Location = new Point(8, 82);
+            this.flowMenu.Size = new Size(350, 436);
             this.flowMenu.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left;
             this.flowMenu.AutoScroll = true;
             this.flowMenu.FlowDirection = FlowDirection.TopDown;
@@ -168,7 +182,7 @@ namespace RestaurantManagement.GUI
             this.buttonGui.Anchor = AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             this.buttonGui.Click += this.buttonGui_Click;
 
-            this.panelGoiMon.Controls.AddRange(new Control[] { this.buttonQuayLai, this.labelDon, this.flowMenu, this.gridChiTiet, this.buttonSua, this.buttonXoa, this.buttonPhucVu, this.labelTong, this.buttonGui });
+            this.panelGoiMon.Controls.AddRange(new Control[] { this.buttonQuayLai, this.labelDon, this.labelTimMon, this.textTimMon, this.flowMenu, this.gridChiTiet, this.buttonSua, this.buttonXoa, this.buttonPhucVu, this.labelTong, this.buttonGui });
 
             this.timerCapNhat.Interval = 5000;
             this.timerCapNhat.Tick += this.timerCapNhat_Tick;

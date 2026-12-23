@@ -53,14 +53,14 @@ namespace RestaurantManagement.GUI
             List<PhieuDatBanDTO> danhSach = new List<PhieuDatBanDTO>();
             foreach (PhieuDatBanDTO p in datBan.LayDanhSach())
             {
-                bool dungTuKhoa = tuKhoa == "" || CoChua(p.TenKhach, tuKhoa) || p.SoDienThoai.Contains(tuKhoa);
+                bool dungTuKhoa = tuKhoa == "" || TimKiem.CoChua(p.TenKhach, tuKhoa) || p.SoDienThoai.Contains(tuKhoa);
                 bool dungTrangThai = comboLoc.SelectedIndex <= 0 || p.TrangThai == comboLoc.Text;
                 if (dungTuKhoa && dungTrangThai)
                     danhSach.Add(p);
             }
             string duLieu = "";
             foreach (PhieuDatBanDTO p in danhSach)
-                duLieu += p.MaPhieu + "|" + p.TenKhach + "|" + p.GioHen + "|" + p.SoKhach + "|" + p.TenBan + "|" + p.TrangThai + ";";
+                duLieu += p.MaPhieu + "|" + p.TenKhach + "|" + p.GioHen + "|" + p.SoKhach + "|" + p.TenBan + "|" + p.TrangThai + "|" + p.GhiChu + ";";
             if (duLieu == duLieuCu) return;
             duLieuCu = duLieu;
 
@@ -82,22 +82,13 @@ namespace RestaurantManagement.GUI
         // Thu ngân: chỉ xem và tra cứu, ẩn phần nhập phiếu.
         public void ChiTraCuu()
         {
-            Control[] phanNhap = { nhan0, nhan1, nhan2, nhan3, nhan4, textTenKhach, textSoDienThoai, dateGioHen,
+            Control[] phanNhap = { nhan0, nhan1, nhan2, nhan3, nhan4, nhan5, textGhiChu, textTenKhach, textSoDienThoai, dateGioHen,
                 numericSoKhach, comboBan, buttonLuu, buttonNhanBan, buttonXacNhanPhieu,
                 buttonHuyPhieu, buttonKhongDen };
             foreach (Control o in phanNhap) o.Visible = false;
             int dich = textTim.Top - nhan0.Top;
             labelTim.Top -= dich; textTim.Top -= dich; comboLoc.Top -= dich;
             gridPhieu.Top -= dich; gridPhieu.Height += dich;
-        }
-
-        // So tên không phân biệt hoa thường và dấu: gõ "tran" vẫn ra "Trần".
-        private bool CoChua(string ten, string tuKhoa)
-        {
-            var boQua = System.Globalization.CompareOptions.IgnoreCase | System.Globalization.CompareOptions.IgnoreNonSpace;
-            ten = ten.Replace('Đ', 'D').Replace('đ', 'd');
-            tuKhoa = tuKhoa.Replace('Đ', 'D').Replace('đ', 'd');
-            return System.Globalization.CultureInfo.InvariantCulture.CompareInfo.IndexOf(ten, tuKhoa, boQua) >= 0;
         }
 
         private void comboLoc_SelectedIndexChanged(object sender, EventArgs e)
@@ -194,7 +185,7 @@ namespace RestaurantManagement.GUI
             try
             {
                 loi = datBan.DatBan(textTenKhach.Text, textSoDienThoai.Text, hen,
-                    (int)numericSoKhach.Value, comboBan.SelectedItem as BanAnDTO);
+                    (int)numericSoKhach.Value, comboBan.SelectedItem as BanAnDTO, textGhiChu.Text);
             }
             catch (Exception ngoaiLe)
             {
@@ -210,6 +201,7 @@ namespace RestaurantManagement.GUI
             TaiPhieu();
             textTenKhach.Clear();
             textSoDienThoai.Clear();
+            textGhiChu.Clear();
             textTenKhach.Focus();
         }
 

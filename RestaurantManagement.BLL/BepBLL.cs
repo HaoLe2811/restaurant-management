@@ -25,7 +25,7 @@ namespace RestaurantManagement.BLL
         public bool HoanThanh(MonBepDTO mon)
         {
             phien.KiemTra("Quản lý", "Bếp");
-            if (mon == null || (mon.TrangThaiMon != "Đã gửi bếp" && mon.TrangThaiMon != "Đang chế biến"))
+            if (mon == null || mon.TrangThaiMon != "Đang chế biến")
                 throw new InvalidOperationException("Món này không còn chờ chế biến.");
             return bep.HoanThanh(mon);
         }

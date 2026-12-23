@@ -120,6 +120,7 @@
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <ItemGroup>
+    <Compile Include="TimKiem.cs" />
     <Compile Include="ThongBao.cs">
       <SubType>Form</SubType>
     </Compile>

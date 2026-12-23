@@ -57,6 +57,9 @@ CREATE TABLE dbo.PhieuDatBan
         OR (TrangThai IN (N'Đã đặt', N'Đã nhận bàn') AND MaBan IS NOT NULL)
         OR TrangThai IN (N'Đã hủy', N'Không đến'))
 );
+-- Ghi chú của khách khi đặt bàn.
+IF COL_LENGTH(N'dbo.PhieuDatBan', N'GhiChu') IS NULL
+    ALTER TABLE dbo.PhieuDatBan ADD GhiChu nvarchar(250) NOT NULL DEFAULT N'';
 IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE object_id = OBJECT_ID(N'dbo.PhieuDatBan') AND name = N'IX_PhieuDatBan_Ban_GioHen')
 CREATE INDEX IX_PhieuDatBan_Ban_GioHen
     ON dbo.PhieuDatBan(MaBan, GioHen);
@@ -110,8 +113,8 @@ CREATE TABLE dbo.ChiTietDon
     SoLuong int NOT NULL CHECK (SoLuong > 0),
     DonGiaLucGoi decimal(18,2) NOT NULL CHECK (DonGiaLucGoi >= 0),
     GhiChu nvarchar(250) NULL,
-    TrangThaiMon nvarchar(30) NOT NULL DEFAULT N'Đã gửi bếp'
-        CHECK (TrangThaiMon IN (N'Đã gửi bếp', N'Đang chế biến',
+    TrangThaiMon nvarchar(30) NOT NULL DEFAULT N'Đang chế biến'
+        CHECK (TrangThaiMon IN (N'Đang chế biến',
             N'Sẵn sàng phục vụ', N'Đã phục vụ', N'Đã hủy', N'Bị từ chối')),
     ThoiDiemGuiBep datetime2(0) NOT NULL DEFAULT SYSDATETIME(),
     ThoiDiemHuyHoacTuChoi datetime2(0) NULL,

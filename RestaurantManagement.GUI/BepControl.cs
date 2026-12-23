@@ -111,7 +111,7 @@ namespace RestaurantManagement.GUI
                 buttonMon.MaximumSize = new Size(260, 0);
                 buttonMon.TextAlign = ContentAlignment.MiddleLeft;
 
-                if (mon.TrangThaiMon != "Đã gửi bếp" && mon.TrangThaiMon != "Đang chế biến")
+                if (mon.TrangThaiMon != "Đang chế biến")
                 {
                     // Món đã xong: tô tối.
                     buttonMon.FlatStyle = FlatStyle.Flat;
@@ -187,7 +187,7 @@ namespace RestaurantManagement.GUI
                 bool thanhCong = true;
                 foreach (MonBepDTO mon in monCuaDon)
                 {
-                    if (mon.TrangThaiMon == "Đã gửi bếp" || mon.TrangThaiMon == "Đang chế biến")
+                    if (mon.TrangThaiMon == "Đang chế biến")
                     {
                         if (!bep.HoanThanh(mon)) thanhCong = false;
                     }

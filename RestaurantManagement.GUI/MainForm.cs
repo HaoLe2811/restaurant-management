@@ -61,7 +61,7 @@ namespace RestaurantManagement.GUI
         {
             if (!CoQuyen("Quản lý"))
                 return;
-            DoiTrang("Thực đơn", new ThucDonControl { Dock = DockStyle.Fill });
+            DoiTrang("Thực đơn", new ThucDonControl(phien) { Dock = DockStyle.Fill });
         }
 
         private void buttonGoiMon_Click(object sender, System.EventArgs e)

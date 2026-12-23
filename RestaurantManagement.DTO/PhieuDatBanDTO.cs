@@ -12,5 +12,6 @@ namespace RestaurantManagement.DTO
         public DateTime GioHen { get; set; }
         public int SoKhach { get; set; }
         public string TenBan { get; set; }
+        public string GhiChu { get; set; }
     }
 }

@@ -15,14 +15,22 @@ namespace RestaurantManagement.BLL
         };
 
         private readonly ThucDonDAL dal = new ThucDonDAL();
+        private readonly PhienDangNhap phien;
+
+        public ThucDonBLL(PhienDangNhap phien)
+        {
+            this.phien = phien;
+        }
 
         public List<NhomMonDTO> LayDanhSachNhomMon()
         {
+            phien.KiemTra("Quản lý");
             return dal.LayDanhSachNhomMon();
         }
 
-        public string ThemNhomMon(string tenNhom)
+        public string ThemNhomMon(string tenNhom, bool laNuocUong)
         {
+            phien.KiemTra("Quản lý");
             if (string.IsNullOrWhiteSpace(tenNhom))
                 return "Tên nhóm món không được để trống.";
 
@@ -30,12 +38,13 @@ namespace RestaurantManagement.BLL
             if (dal.KiemTraTenNhomTonTai(tenSach))
                 return "Tên nhóm món đã tồn tại.";
 
-            dal.ThemNhomMon(tenSach);
+            dal.ThemNhomMon(tenSach, laNuocUong);
             return string.Empty;
         }
 
-        public string SuaNhomMon(int maNhomMon, string tenNhom)
+        public string SuaNhomMon(int maNhomMon, string tenNhom, bool laNuocUong)
         {
+            phien.KiemTra("Quản lý");
             if (maNhomMon <= 0)
                 return "Vui lòng chọn nhóm món cần sửa.";
             if (string.IsNullOrWhiteSpace(tenNhom))
@@ -45,12 +54,13 @@ namespace RestaurantManagement.BLL
             if (dal.KiemTraTenNhomTonTai(tenSach, maNhomMon))
                 return "Tên nhóm món đã tồn tại.";
 
-            dal.SuaNhomMon(maNhomMon, tenSach);
+            dal.SuaNhomMon(maNhomMon, tenSach, laNuocUong);
             return string.Empty;
         }
 
         public string XoaNhomMon(int maNhomMon)
         {
+            phien.KiemTra("Quản lý");
             if (maNhomMon <= 0)
                 return "Vui lòng chọn nhóm món cần xóa.";
 
@@ -63,33 +73,41 @@ namespace RestaurantManagement.BLL
 
         public List<MonAnDTO> LayDanhSachMonAn(string tuKhoa = null, int? maNhomMon = null)
         {
+            phien.KiemTra("Quản lý");
             return dal.LayDanhSachMonAn(tuKhoa, maNhomMon);
         }
 
         public string ThemMonAn(MonAnDTO mon)
         {
+            phien.KiemTra("Quản lý");
             string loi = KiemTraMonAn(mon, kiemTraMaMon: false);
             if (!string.IsNullOrEmpty(loi))
                 return loi;
 
             mon.TenMon = mon.TenMon.Trim();
+            if (dal.KiemTraTenMonTonTai(mon))
+                return "Nhóm này đã có món " + mon.TenMon + ".";
             dal.ThemMonAn(mon);
             return string.Empty;
         }
 
         public string SuaMonAn(MonAnDTO mon)
         {
+            phien.KiemTra("Quản lý");
             string loi = KiemTraMonAn(mon, kiemTraMaMon: true);
             if (!string.IsNullOrEmpty(loi))
                 return loi;
 
             mon.TenMon = mon.TenMon.Trim();
+            if (dal.KiemTraTenMonTonTai(mon))
+                return "Nhóm này đã có món " + mon.TenMon + ".";
             dal.SuaMonAn(mon);
             return string.Empty;
         }
 
         public string XoaHoacNgungBanMon(int maMon, out bool daChuyenNgungBan)
         {
+            phien.KiemTra("Quản lý");
             daChuyenNgungBan = false;
             if (maMon <= 0)
                 return "Vui lòng chọn món ăn cần xóa.";
